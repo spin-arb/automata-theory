@@ -15,5 +15,5 @@ question = "Current leads (owner commissioning, 8 December 2026): docs/campaigns
 why = "Make finite-state computation on words operative and composable; see docs/REMIT.md."
 stop_test = "Before substantive work, state the bounded question, hypotheses, source pins, finite effort budget and proof or checking obligations in the investigation log. Freeze decision rules before measured comparisons. Record counterexamples and precise obstructions as findings."
 done_when = "Integrate a locally intelligible construction, derivation, correspondence, realisation, generalisation, counterexample or precise obstruction with evidence and a delta; otherwise preserve an exact legitimate handoff. Follow applicable independent scrutiny (docs/team/RULES.md)."
-premises = ["sources/registry.tsv#pin-mfat", "docs/REMIT.md", "library/README.md", "sources/registry.tsv", "frontier/CAPABILITIES.md"]
+premises = ["docs/REMIT.md", "library/README.md", "sources/registry.tsv", "frontier/CAPABILITIES.md"]
 links = ["docs/campaigns/2026-12-08.md"]
