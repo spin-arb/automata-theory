@@ -65,10 +65,10 @@ These are starting points that researchers may take, reformulate or set aside.
 
 ## Admitted sources
 
-Seed results are admitted by commit (sources/registry.tsv). A foundational text for the general
-theory awaits the owner's admission (docs/journal/decisions.md; the `automata-foundations`
-programme's `needs_louis`). Until then, researchers develop the seed questions from first
-principles and may consult legitimately accessible literature, recording each work relied on as
+Seed results are admitted by commit (sources/registry.tsv). The reference text for the general
+theory is Jean-Éric Pin's *Mathematical Foundations of Automata Theory* (registry `pin-mfat`,
+admitted by the owner on 8 December 2026), pinned by SHA-256 at first retrieval. Researchers may
+also consult legitimately accessible literature, recording each work relied on as
 evidence in the registry before use, with its bibliographic identity, availability and, where the
 exact bytes are publicly retrievable, a SHA-256 pin.
 

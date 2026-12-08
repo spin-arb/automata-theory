@@ -11,5 +11,5 @@ before it is relied on as evidence. Fetched copies of pinned bytes live under th
 and register the new version separately. Freely available copies only; no transcription of
 copyrighted text.
 
-Admission of a foundational text for the general theory is an open owner decision
-(docs/journal/decisions.md).
+Pin's *Mathematical Foundations of Automata Theory* is admitted (registry `pin-mfat`); the first
+session to retrieve it records its SHA-256 and version in a new row, keeping this one as history.

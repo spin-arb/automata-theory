@@ -14,7 +14,7 @@ conservative initial configuration of the sibling bootstraps is retained: 16 liv
 target of eight, a Claude sibling ceiling of eight, flux and pulse disabled. No swarm is launched
 during setup, and no substantive mathematical extraction is performed by the bootstrap.
 
-**Open owner decision.** Admission of a foundational text for the general theory. Recommended:
+**Decided 13:45Z: admitted.** The owner admitted Pin's notes as the reference text (registry `pin-mfat`). Original question: admission of a foundational text for the general theory. Recommended:
 Jean-Éric Pin, *Mathematical Foundations of Automata Theory* (lecture notes, freely available from
 the author's page), to be pinned by SHA-256 at first retrieval. The alternative is to develop the
 seed questions from first principles and admit texts one by one as investigations need them.

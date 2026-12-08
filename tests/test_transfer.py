@@ -89,7 +89,7 @@ class RepositoryState(unittest.TestCase):
 
     def claim_investigation(self, repo, slug, mechanism, *paths):
         extra = [a for p in paths for a in ("--path", p)]
-        return self.run_tool(repo, "frontier.py", "claim", "structural-identities", "--investigation",
+        return self.run_tool(repo, "frontier.py", "claim", "monoids-and-congruences", "--investigation",
                              slug, "--mechanism", mechanism, "--question",
                              f"Establish the construction of {mechanism}", "--by", "test", *extra)
 
@@ -149,7 +149,7 @@ class RepositoryState(unittest.TestCase):
                                          "library/constructions/cycle-sorts/")
         self.assertNotEqual(clash.returncode, 0, clash.stdout)
         # The holder verifies; a wrong session does not.
-        hid = "structural-identities--cycle-sorts-front"
+        hid = "monoids-and-congruences--cycle-sorts-front"
         ok = self.run_tool(winner, "frontier.py", "verify", hid, "--session", sess)
         self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
         bad = self.run_tool(loser, "frontier.py", "verify", hid, "--session", "0" * 12)
