@@ -1,0 +1,10 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+.pytest_cache/
+
+# The frontier status page is generated locally (python3 frontier/tools/frontier.py status)
+frontier/STATUS.md
+
+# Fetched, digest-checked copies of pinned sources (sources/registry.tsv); never committed
+sources/cache/

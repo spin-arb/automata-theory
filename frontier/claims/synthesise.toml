@@ -1,0 +1,25 @@
+id = "synthesise"
+title = "Synthesis: what the library now enables (recurring)"
+kind = "synthesise"
+zone = "smooth"
+needs = ["long-context"]
+priority = 2
+status = "open"
+owned_paths = []
+mechanisms = []
+needs_louis = ""
+question = """
+Current leads (owner commissioning, 8 December 2026): docs/campaigns/2026-12-08.md.
+Read new deltas and mathematical records for reusable relationships, shared constructions, unresolved hypotheses and composition opportunities, including with the sibling libraries (word-algebra, automata-theory) and the seed results pinned in sources/registry.tsv. Re-read the pinned evidence. Record substantive connections and their arguments; recurring only while new mathematics arrives.
+"""
+why = """
+Discover mathematical relationships across independent contributions.
+"""
+stop_test = """
+None: a synthesis is reported, not gated. Each implied claim brings its own stop test.
+"""
+done_when = """
+A delta naming the deltas and records read and the relations found. New claims at idea.
+"""
+premises = []
+links = ["docs/campaigns/2026-12-08.md"]

@@ -1,0 +1,47 @@
+# The swarm's launch and recruitment ceilings (frontier/SWARM.md). Anyone may lower these numbers;
+# raising them is Louis's decision (spending). Read from origin/master at every checkpoint
+# (`brief`, `claim`) and by `frontier/tools/swarm.py`. Reservation capacity is limits.toml's.
+
+# Fresh independent sibling sessions to request for one explicit `swarm` or `re-swarm`, each told
+# only `take one`. A launch target, not a pool to refill or a quota of tasks to invent. 0 disables
+# launching peers. Independent of max_live_holds (limits.toml): siblings beyond the hold ceiling
+# consolidate, review, explore or synthesise. Owner commissioning, 8 December 2026: target 8 and Claude ceiling 8. Native headroom and other admission gates
+# still apply.
+swarm_size = 8
+
+# Claude Code cloud sibling ceiling per invocation, including siblings launched and archived during
+# it. The harness refused sibling 50 in another repository ("too many tasks at once", 28 November
+# 2026); this project's own ceiling starts at its conservative launch target.
+# The launch target is the smaller of this and swarm_size.
+claude_swarm_size = 8
+
+# Experimental flux: one explicit owner command per bounded run. 0 disables recruitment even
+# during a run; increases never extend a run already started. Attempts are charged before each
+# creation, refusals included. Off at transfer: turning it on is Louis's decision, since it uses more of his Claude usage.
+flux_enabled = 0
+flux_max_live = 8
+flux_max_launches = 8
+flux_minutes = 30
+flux_check_minutes = 5
+# Admissions per checkpoint window, at most (SWARM.md, "Flux"). A ceiling on the rate, not an
+# allowance: it never raises max_live or max_launches.
+flux_max_rate = 4
+
+# Pulsed flux (SWARM.md, "Pulse"): one explicit owner command (`pulse`) per bounded run of
+# synchronised generations, each opening only after the previous one has departed and been
+# archived, its work integrated or handed off, and every runnable queued workstation pin has
+# returned exact-pin evidence (this repository has no workstation queue, so that barrier is
+# vacuous). Off at transfer: turning it on is Louis's decision, since it uses more of his Claude usage.
+pulse_enabled = 0
+pulse_max_concurrent = 1
+pulse_generations = 3
+pulse_wave_size = 6
+pulse_max_launches = 18
+pulse_minutes = 240
+pulse_reserve_minutes = 30
+pulse_check_minutes = 5
+
+# When the swarm goes quiet (UTC). Before it, every checkpoint shows the minutes left; after it,
+# pencils down (SWARM.md, "Going quiet"), and `claim` refuses. Anyone may set or bring forward a
+# quiet time; reopening is Louis's. An unreadable value is read as quiet.
+# quiet_at = "2026-11-28T23:00Z"
