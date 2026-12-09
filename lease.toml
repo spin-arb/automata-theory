@@ -11,4 +11,4 @@ question = "For deterministic additive-weight finite-state transducers (with bzi
 draws_on = ["sources/registry.tsv@0502c66654e39bcc3bf8ecaaf550abd1c00a7507", "docs/REMIT.md@0502c66654e39bcc3bf8ecaaf550abd1c00a7507", "library/laws/weighted-transducer-affine-sampling.md@0502c66654e39bcc3bf8ecaaf550abd1c00a7507"]
 checkpoint = "work/wfst-affine-bit-bounds-and-inversion"
 base = "0502c66654e39bcc3bf8ecaaf550abd1c00a7507"
-released = false
+released = true
