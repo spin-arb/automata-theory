@@ -540,6 +540,34 @@ def rle1_run(state: RleState, word: Sequence[int]) -> Tuple[RleState, Tuple[int,
     return cur, tuple(out)
 
 
+def rle1_run_steps(
+    state: RleState, word: Sequence[int]
+) -> Tuple[RleState, Tuple[Tuple[int, ...], ...], Tuple[int, ...]]:
+    """Run RLE1 and return (exit_state, per_step_emissions, total_output)."""
+    steps: List[Tuple[int, ...]] = []
+    out: List[int] = []
+    cur = state
+    for b in word:
+        cur, emit = rle1_step(cur, b)
+        steps.append(emit)
+        out.extend(emit)
+    return cur, tuple(steps), tuple(out)
+
+
+def canonical_rle1_encode(raw: Sequence[int]) -> Tuple[int, ...]:
+    """Canonical bzip2 RLE1 encoder (max 8-bit count 255, chunk size 4 + 255 = 259)."""
+    enc: List[int] = []
+    for sym, grp in itertools.groupby(raw):
+        cnt = len(list(grp))
+        while cnt > 0:
+            chunk = min(cnt, 259)
+            enc.extend([sym] * min(chunk, 4))
+            if chunk >= 4:
+                enc.append(chunk - 4)
+            cnt -= chunk
+    return tuple(enc)
+
+
 def rle1_trace(word: Sequence[int]):
     """Trace RLE1 entering state, emitted chunk, output offset, and count-byte
     positions on a word starting from S. Returns valid flag (False if ends in P(c))."""
@@ -965,10 +993,12 @@ def check_4_primary_seam_and_run_end_obstructions() -> Tuple[str, Dict]:
 
 def check_5_rle1_entering_state_reduction() -> Tuple[str, Dict]:
     """Exhaustively check RLE1 entering-state equivalence on shared factor w:
-    - tau_a sufficiency (output AND exit state)
+    - tau_a sufficiency (per-step emissions, total output, AND exit state)
     - h-dependent SafeLit collapse for m <= 3 - h
-    - witnesses: equal decoded length != equal bytes; equal bytes != equal exit;
-      zero-count-byte out_pos(q) == out_pos(p) behaviour."""
+    - canonical witnesses: equal decoded length != equal bytes; continuation
+      (equal output + equal exit) != interior-cut per-step equality (000001111001);
+      per-step equality != exit state (canonical 00 inside 000, and 11);
+      zero-count-byte out_pos(q) == out_pos(p) (valid 0^10 and canonical 1111000000)."""
     # Check tau_a sufficiency for q=3 over all words of length 1..6 and all 4q+1=13 states
     q = 3
     all_states: List[RleState] = [("S",)] + [
@@ -984,38 +1014,66 @@ def check_5_rle1_entering_state_reduction() -> Tuple[str, Dict]:
             h = 1
             while h < L and w[h] == a:
                 h += 1
-            by_tag: Dict[Tuple, Tuple[RleState, Tuple[int, ...]]] = {}
+            by_tag: Dict[Tuple, Tuple[RleState, Tuple[Tuple[int, ...], ...], Tuple[int, ...]]] = {}
             for st in all_states:
-                res = rle1_run(st, w)
+                res = rle1_run_steps(st, w)
                 tag = rle1_entering_tag(st, a)
                 if tag in by_tag:
                     assert by_tag[tag] == res, f"tau_a failed on w={w}, st={st}, tag={tag}"
                 else:
                     by_tag[tag] = res
                 tau_checks += 1
-            # SafeLit collapse when h < L: all Lit(m) with m <= 3 - h give identical (exit, out)
+            # SafeLit collapse when h < L: all Lit(m) with m <= 3 - h give identical (exit, steps, out)
             if h < L:
                 ref_res = by_tag[("Lit", 0)]
                 for m in range(1, 4 - h):
                     assert by_tag[("Lit", m)] == ref_res
                     safelit_checks += 1
 
-    # Witness 5a: equal decoded length, different decoded bytes (from 2225-chatgpt.md)
+    # Witness 5a: equal decoded length, different decoded bytes (canonical bzip2, from 2225-chatgpt.md)
     w_5a = tuple(map(int, "1112222112"))
     valid, states, emits, out_pos, kpos = rle1_trace(w_5a)
-    assert valid and w_5a[1:4] == w_5a[7:10] == (1, 1, 2)
+    assert valid and canonical_rle1_encode([b for em in emits for b in em]) == w_5a
+    assert w_5a[1:4] == w_5a[7:10] == (1, 1, 2)
     out_q = rle1_run(states[1], w_5a[1:4])[1]
     out_p = rle1_run(states[7], w_5a[7:10])[1]
     assert len(out_q) == len(out_p) == 3 and out_q == (1, 1, 2) and out_p == (2, 1, 2)
 
-    # Witness 5b: equal decoded bytes, different exit state
+    # Witness 5b: continuation (equal output + equal exit) does NOT determine interior cut offsets (canonical)
+    # Canonical raw = 0^4 1^4 0 1 -> enc = 000001111001; w = 001 at zero-based 3 and 9
+    w_5b_cont = tuple(map(int, "000001111001"))
+    v_c, st_c, em_c, op_c, _ = rle1_trace(w_5b_cont)
+    assert v_c and canonical_rle1_encode([b for em in em_c for b in em]) == w_5b_cont
+    assert w_5b_cont[3:6] == w_5b_cont[9:12] == (0, 0, 1)
+    ex_3, steps_3, tot_3 = rle1_run_steps(st_c[3], (0, 0, 1))
+    ex_9, steps_9, tot_9 = rle1_run_steps(st_c[9], (0, 0, 1))
+    assert tot_3 == tot_9 == (0, 1) and ex_3 == ex_9 == ("L", 1, 1)
+    assert steps_3 == ((0,), (), (1,)) and steps_9 == ((), (0,), (1,)) and steps_3 != steps_9
+    assert (op_c[4] - op_c[3]) == 1 != 0 == (op_c[10] - op_c[9])
+
+    # Witness 5b-converse: equal per-step emissions do NOT determine exit state (canonical 00 inside 000, and 11)
+    w_5b_conv = (0, 0, 0)
+    v_0, st_0, em_0, _, _ = rle1_trace(w_5b_conv)
+    assert v_0 and canonical_rle1_encode([b for em in em_0 for b in em]) == w_5b_conv
+    ex_0, steps_0, tot_0 = rle1_run_steps(st_0[0], (0, 0))
+    ex_1, steps_1, tot_1 = rle1_run_steps(st_0[1], (0, 0))
+    assert steps_0 == steps_1 == ((0,), (0,)) and tot_0 == tot_1 == (0, 0)
+    assert ex_0 == ("L", 0, 2) and ex_1 == ("L", 0, 3) and ex_0 != ex_1
     out_s1, em_s1 = rle1_run(("S",), (1, 1))
     out_s2, em_s2 = rle1_run(("L", 1, 2), (1, 1))
     assert em_s1 == em_s2 == (1, 1) and out_s1 == ("L", 1, 2) and out_s2 == ("P", 1)
 
     # Witness 5c: Can out_pos(q) == out_pos(p) with q < p and w = T[q..q+L) = T[p..p+L)
     # ALSO have equal decoded bytes lambda(s(q), w) == lambda(s(p), w)?
-    # Check exhaustively over all valid RLE1 words over {0, 1, 2} up to length 10!
+    # Check exhaustively over all valid RLE1 words over {0, 1, 2} up to length 10,
+    # and verify canonical bzip2 witness raw = 1^4 0^4 -> enc = 1111000000 (q=4, p=5, L=5)!
+    w_5c_canon = canonical_rle1_encode((1,) * 4 + (0,) * 4)
+    assert w_5c_canon == (1, 1, 1, 1, 0, 0, 0, 0, 0, 0)
+    v_z, st_z, _, op_z, _ = rle1_trace(w_5c_canon)
+    assert v_z and op_z[4] == op_z[5] == 4
+    assert w_5c_canon[4:9] == w_5c_canon[5:10] == (0, 0, 0, 0, 0)
+    assert rle1_run(st_z[4], (0,) * 5)[1] == rle1_run(st_z[5], (0,) * 5)[1] == (0, 0, 0, 0)
+
     zero_progress_witness = None
     for n in range(6, 11):
         for w in itertools.product((0, 1, 2), repeat=n):
@@ -1043,21 +1101,17 @@ def check_5_rle1_entering_state_reduction() -> Tuple[str, Dict]:
     }
     return (
         f"PASS: {tau_checks} tau_a checks, {safelit_checks} SafeLit checks, "
-        f"witnesses 5a/5b verified, zero-progress equal-output (n<=10): {zero_progress_witness}",
+        f"canonical witnesses (1112222112, 000001111001, 000, 1111000000) verified, "
+        f"zero-progress equal-output (n<=10): {zero_progress_witness}",
         info,
     )
 
 
 def check_6_rle1_obstructions() -> Tuple[str, Dict]:
     """Verify:
-    (6a) Unbounded-context mod-5 obstruction for RLE1 entering state
+    (6a) Unbounded-context mod-5 obstruction for RLE1 entering state (valid 1^{5m} & canonical 255^{5m})
     (6b) Minimal primitive cyclic witness for Wheeler non-convexity of RLE1 entering
          state inside a single length-L prefix class (A, B, A interleaving)."""
-    # 6a: For any context length k >= 1, compare prefixes 1^{5m} vs 1^{5m+4} before w = 1 2
-    # Wait: both end with 1^k (identical k-byte backward context!) when 5m >= k,
-    # yet s(5m) = S (Lit(0)) while s(5m+4) = P(1) (Cnt(1))!
-    # Even better, on w = 1 0 2: from S -> (1, 0, 2); from P(1) -> (1, 0, 2)? No, P(1) on 1 emits 1, goes S, on 0 emits 0, on 2 emits 2 (same!).
-    # On w = 2 1: from S -> (2, 1); from P(1) -> (1, 1, 1) (DIFFERENT!).
     mod5_verified = []
     for k in (4, 8, 16, 32):
         m = (k // 5) + 1
@@ -1071,9 +1125,19 @@ def check_6_rle1_obstructions() -> Tuple[str, Dict]:
         _, o1 = rle1_run(s1, w_test)
         _, o2 = rle1_run(s2, w_test)
         assert o1 == (2, 1) and o2 == (1, 1, 1) and o1 != o2
+        # Canonical bzip2 version via max-chunk byte 255 (259 raw bytes -> 255^5)
+        c_raw = (0,) + (255,) * (259 * m + 1) + (1, 2, 0) + (255,) * (259 * (m + 1)) + (1, 2)
+        c_enc = canonical_rle1_encode(c_raw)
+        v_c, st_c, _, _, _ = rle1_trace(c_enc)
+        q_c = 1 + 5 * m
+        p_c = 1 + 5 * m + 4 + 5 * m + 4
+        assert v_c and c_enc[q_c - k : q_c] == c_enc[p_c - k : p_c] == (255,) * k
+        assert c_enc[q_c : q_c + 3] == c_enc[p_c : p_c + 3] == (255, 1, 2)
+        assert st_c[q_c] == ("S",) and st_c[p_c] == ("P", 255)
+        assert rle1_run(st_c[q_c], (255, 1, 2))[1] != rle1_run(st_c[p_c], (255, 1, 2))[1]
         mod5_verified.append((k, len(p1), len(p2)))
 
-    # 6b: Search minimal primitive valid RLE1 cyclic word over {0, 1} (and {0, 1, 2})
+    # 6b: Search minimal primitive valid RLE1 cyclic word over {0, 1}
     # where a single length-L (L >= 2) prefix class I_L(w) has RLE1 entering-state outputs
     # interleaved as A, B, A in Wheeler (suffix) order!
     nonconvex_witness = None
@@ -1105,7 +1169,6 @@ def check_6_rle1_obstructions() -> Tuple[str, Dict]:
                                 ranks_nw.append((r_idx, p, states[p], o))
                         # Check for A, B, A pattern (non-convexity of output equivalence in Wheeler order!)
                         if len(outs) >= 3:
-                            # Count transitions
                             runs_o = [k for k, _ in itertools.groupby(outs)]
                             if len(runs_o) > len(set(outs)):
                                 nonconvex_witness = {
@@ -1129,7 +1192,7 @@ def check_6_rle1_obstructions() -> Tuple[str, Dict]:
 
     assert nonconvex_witness is not None, "Expected Wheeler non-convexity witness for RLE1"
     return (
-        f"PASS: mod-5 unbounded context verified for k=4,8,16,32; "
+        f"PASS: mod-5 unbounded context (valid & canonical 255^5k) verified for k=4,8,16,32; "
         f"min Wheeler non-convexity witness: T={nonconvex_witness['word']} "
         f"(n={nonconvex_witness['n']}, L={nonconvex_witness['L']}, factor={nonconvex_witness['factor']})",
         {"mod5": mod5_verified, "nonconvex": nonconvex_witness},
@@ -1138,14 +1201,15 @@ def check_6_rle1_obstructions() -> Tuple[str, Dict]:
 
 def check_7_rle1_hazard_mask_theorem() -> str:
     """Exhaustive + random verification of the Universal 4*zeta-Support RLE1
-    Hazard Mask Theorem AND its exact execution inside M_trop."""
+    Hazard Mask Theorem (including per-step/interior-cut agreement) AND its
+    exact execution inside M_trop."""
     checked_words = 0
     checked_pairs = 0
     checked_monoid_runs = 0
 
     def test_valid_word(w: Sequence[int], run_monoid: bool = False):
         nonlocal checked_words, checked_pairs, checked_monoid_runs
-        valid, states, _, out_pos, kpos = rle1_trace(w)
+        valid, states, emits, out_pos, kpos = rle1_trace(w)
         if not valid:
             return
         n = len(w)
@@ -1167,11 +1231,15 @@ def check_7_rle1_hazard_mask_theorem() -> str:
                 if len(ps) < 2:
                     continue
                 q0 = ps[0]
-                exit0, out0 = rle1_run(states[q0], fac)
+                exit0, steps0, out0 = rle1_run_steps(states[q0], fac)
+                non_mono = len(set(fac)) > 1
                 for p in ps[1:]:
-                    exitp, outp = rle1_run(states[p], fac)
+                    exitp, stepsp, outp = rle1_run_steps(states[p], fac)
+                    assert steps0 == stepsp, f"RLE1 safe per-step mismatch on {w} L={L} q={q0} p={p}"
                     assert out0 == outp, f"RLE1 safe output mismatch on {w} L={L} q={q0} p={p}"
-                    if L >= 3:
+                    for j in range(1, L):
+                        assert (out_pos[q0 + j] - out_pos[q0]) == (out_pos[p + j] - out_pos[p])
+                    if L >= 3 or non_mono:
                         assert exit0 == exitp, f"RLE1 safe exit mismatch on {w} L={L} q={q0} p={p}"
                     # Also verify decoded output offset is strictly earlier!
                     assert out_pos[q0] < out_pos[p]
@@ -1190,9 +1258,9 @@ def check_7_rle1_hazard_mask_theorem() -> str:
                     assert mu_safe not in haz_set
                     fac = tuple(w[p : p + L])
                     assert tuple(w[mu_safe : mu_safe + L]) == fac
-                    e_q, o_q = rle1_run(states[mu_safe], fac)
-                    e_p, o_p = rle1_run(states[p], fac)
-                    assert o_q == o_p and (L < 3 or e_q == e_p)
+                    e_q, st_q, o_q = rle1_run_steps(states[mu_safe], fac)
+                    e_p, st_p, o_p = rle1_run_steps(states[p], fac)
+                    assert st_q == st_p and o_q == o_p and (L < 3 or e_q == e_p)
             checked_monoid_runs += 1
         checked_words += 1
 
@@ -1209,26 +1277,16 @@ def check_7_rle1_hazard_mask_theorem() -> str:
     # Random valid RLE1 blocks over {0..7} with frequent runs (high zeta)
     rng = random.Random(20261209)
     for _ in range(100):
-        # Generate random raw bytes with runs and canonical RLE1-encode them
         raw: List[int] = []
         while len(raw) < 70:
             sym = rng.randrange(4)
             run_len = rng.choice([1, 1, 2, 3, 4, 5, 6, 9])
             raw.extend([sym] * run_len)
-        enc: List[int] = []
-        for sym, grp in itertools.groupby(raw):
-            cnt = len(list(grp))
-            while cnt > 0:
-                chunk = min(cnt, 259)
-                enc.extend([sym] * min(chunk, 4))
-                if chunk >= 4:
-                    enc.append(chunk - 4)
-                cnt -= chunk
-        test_valid_word(tuple(enc), run_monoid=True)
+        test_valid_word(canonical_rle1_encode(raw), run_monoid=True)
 
     return (
         f"PASS: {checked_words} valid RLE1 blocks, {checked_pairs} safe factor pairs "
-        f"(0 output mismatches all L>=1, 0 exit mismatches all L>=3), "
+        f"(0 per-step/interior-cut/output mismatches all L>=1, 0 exit mismatches all L>=3 or non-mono), "
         f"{checked_monoid_runs} H_RLE1-masked M_trop contractions"
     )
 

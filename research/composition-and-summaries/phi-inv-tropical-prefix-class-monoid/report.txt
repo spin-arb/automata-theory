@@ -6,10 +6,10 @@
   Witness 2a (0 run ends in class): {'word': '0001001', 'n': 7, 'L': 2, 'target_p': 5, 'source_q': 2, 'class_ranks': [3, 4], 'class_sa': [5, 2], 'bwt': '1100000', 'primary_rank': 0}
   Witness 2b (run ends all > p, interior q < p): {'word': '0101001', 'n': 7, 'L': 2, 'target_p': 3, 'source_q': 1, 'class_ranks': [4, 5, 6], 'class_sa': [3, 1, 6], 'run_end_ranks_in_class': [6], 'run_end_sa_in_class': [6], 'bwt': '1110000', 'primary_rank': 2}
   k-local blindness (k, n, target_rank, src_rank, rank_dist): [(1, 16, 6, 4, 2), (2, 24, 9, 6, 3), (4, 40, 15, 10, 5)]
-[Check 5: RLE1 entering-state reduction] PASS: 14196 tau_a checks, 1692 SafeLit checks, witnesses 5a/5b verified, zero-progress equal-output (n<=10): ((0, 0, 0, 0, 0, 0, 0, 0, 0, 0), 4, 5, 5, (0, 0, 0, 0))
-[Check 6: RLE1 mod-5 & Wheeler non-convexity obstructions] PASS: mod-5 unbounded context verified for k=4,8,16,32; min Wheeler non-convexity witness: T=00000001 (n=8, L=2, factor=00)
+[Check 5: RLE1 entering-state reduction] PASS: 14196 tau_a checks, 1692 SafeLit checks, canonical witnesses (1112222112, 000001111001, 000, 1111000000) verified, zero-progress equal-output (n<=10): ((0, 0, 0, 0, 0, 0, 0, 0, 0, 0), 4, 5, 5, (0, 0, 0, 0))
+[Check 6: RLE1 mod-5 & Wheeler non-convexity obstructions] PASS: mod-5 unbounded context (valid & canonical 255^5k) verified for k=4,8,16,32; min Wheeler non-convexity witness: T=00000001 (n=8, L=2, factor=00)
   Non-convexity witness: {'word': '00000001', 'n': 8, 'L': 2, 'factor': '00', 'entries': [(0, 0, ('S',), '00'), (1, 1, ('L', 0, 1), '00'), (2, 2, ('L', 0, 2), '00'), (3, 3, ('L', 0, 3), '0'), (4, 4, ('P', 0), '0'), (5, 5, ('S',), '00')]}
-[Check 7: Universal 4*zeta RLE1 hazard mask inside M_trop] PASS: 13396 valid RLE1 blocks, 108249 safe factor pairs (0 output mismatches all L>=1, 0 exit mismatches all L>=3), 448 H_RLE1-masked M_trop contractions
+[Check 7: Universal 4*zeta RLE1 hazard mask inside M_trop] PASS: 13396 valid RLE1 blocks, 108249 safe factor pairs (0 per-step/interior-cut/output mismatches all L>=1, 0 exit mismatches all L>=3 or non-mono), 448 H_RLE1-masked M_trop contractions
 [Check 8: Acquisition & coverage sweep comparison] PASS: 5 benchmark families compared (M_trop exact >= run-end and k=1,2,4 sweeps)
   name                |   n |   r | IET | ref | steps | ph | marks | M_trop | run-end | k=1 | k=2 | k=4
   json_proxy_600      | 600 | 124 | 124 | 147 |   405 |  1 |    75 |     46 |      27 |  36 |  43 |  46
@@ -17,4 +17,4 @@
   rle1_records_738    | 738 | 145 | 146 | 210 |   395 |  0 |    92 |     62 |      21 |  44 |  58 |  60
   fibonacci_233       | 233 |   2 |   3 |   5 |    21 |  2 |    29 |     28 |       4 |  17 |  22 |  24
   fibonacci_987       | 987 |   2 |   3 |   4 |    27 |  4 |   123 |    122 |      22 |  75 |  93 | 105
-=== ALL 8 CHECKS PASSED in 3.63s ===
+=== ALL 8 CHECKS PASSED in 3.74s ===

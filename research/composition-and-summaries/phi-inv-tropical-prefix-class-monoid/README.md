@@ -49,3 +49,14 @@ At one fixed copy length $L$ and a sparse set of writer marks $M \subseteq [0, n
   - **Check 7:** Exhaustive and random verification of the Universal $4\zeta$-Support RLE1 Hazard Mask Theorem ($H_{\mathrm{RLE1}}$ masked inside $\mathcal{M}_{\mathrm{trop}}$) across all valid RLE1 primitive words of small lengths ($q=2,3$) and random valid RLE1 byte blocks (verifying 0 output-byte mismatches for all $L \ge 1$ and 0 exit-state mismatches for all $L \ge 3$, plus exact match with the $\Phi^{-1}$ tropical monoid contraction).
   - **Check 8:** Acquisition & coverage comparison (number of IET pieces, Rauzy steps/phases, copy-eligible marks recovered vs $k$-local run-boundary neighbour sweep for $k = 1, 2, 4$) on structured repetitive and random families.
 - **Decision rule (frozen):** Every check must pass with zero mismatches; any counterexample discovered to H1–H5 is preserved verbatim as a finding rather than hidden or relaxed.
+
+## Independent second-reading audit (2026-12-09)
+
+- **Scope:** Second-reader audit of all proofs, witnesses, and checker assertions on `work/phi-inv-tropical-prefix-class-monoid` (PR #24, initial head `041d09229b3bcb125c814e6f85befa2ca3220d2c`), with particular scrutiny of RLE1 copy-certificate equivalences against the canonical bzip2 RLE1 encoder.
+- **Findings:**
+  1. Propositions 1–3, Theorem 1, Laws 1–5, and the 8-check verifier contain **no** false implication between continuation (`output + exit`) and interior-cut per-step equality (unlike the narrowed claim in #22).
+  2. Minor documentation typo fixed: `library/constructions/phi-inv-tropical-prefix-class-monoid.md` standing cited `Propositions 1–4` instead of `Propositions 1–3`.
+  3. Law 3 sharpened to state separately what a **whole copy**, **continuation**, and **interior encoded cuts** each require, with canonical bzip2 witnesses `000001111001` (`q=3, p=9, w=001`: equal output+exit, unequal interior offsets) and `000` (`q=0, p=1, w=00`: equal per-step, unequal exits) plus canonical zero-progress `1111000000` (`raw = 1^4 0^4`) verified directly against `canonical_rle1_encode` in Check 5; Law 4's valid vs canonical boundary clarified with canonical `255^{5m}` verified in Check 6.
+  4. Law 5's existing proof establishes **per-step emission equality** (hence identical interior decoded offsets at every cut $1 \le j < L$) for all safe pairs and all $L \ge 1$, plus exit-state equality for all $L \ge 3$ or non-monochromatic $w$; durable regressions added in Check 7 (108,249 safe pairs, 0 mismatches).
+  5. PR #24's sole CI failure (`frontier` run `48216322867`, incident `2026-12-09T025800Z-f4a9c2.md`) was lowercase `claim:` on line 1 of the PR body; repaired to `Claim: composition-and-summaries--phi-inv-tropical-prefix-class-monoid`.
+
