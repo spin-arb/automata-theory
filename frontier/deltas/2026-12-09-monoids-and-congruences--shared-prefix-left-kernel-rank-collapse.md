@@ -1,0 +1,20 @@
+claim: monoids-and-congruences--shared-prefix-left-kernel-rank-collapse
+by: antigravity
+outcome: done
+evidence: library/laws/shared-prefix-left-multiplier-kernel.{md,toml}; library/derivations/rle1-rank-trichotomy-shared-prefix-collapse.{md,toml}; research/monoids-and-congruences/shared-prefix-left-kernel-rank-collapse/{README.md,findings.tsv,check_shared_prefix_kernels.py}
+
+**What was asked:** Determine the exact minimal child payload and algebraic congruence for shared-prefix weighted transducer families U*V_i over arbitrary (possibly non-cancellative) monoids, exact prepend-survival and nested shared-rule laws/obstructions, the concrete rank-collapse law for parameterized RLE1, and separation from right-end induction construction moves.
+**What I found:**
+- Over any associative monoid M and entry set E, the exact minimal child payload given Phi_U|_E is the fibrewise left-multiplier quotient pi_{U,E}(V)(q') = (delta_V(q'), [omega_V(q')]_{W_U(q';E)}) on R_U(E); ker(L_{U,E}) is a right congruence, collapses strictly below |R_U(E)| on non-cancellative fibres (even for bijective U), and reduces to Phi_V|_{R_U(E)} iff fibre weights are left-cancellative (6,480 checks across 5 monoids).
+- Prepend survival for all actions (|Q|>=2) holds iff R_{PU}(E) <= R_U(E) and ==_{W_U(q';E)} refines ==_{W_{PU}(q';E)} on R_{PU}(E); both hold unconditionally whenever delta_P(E) <= E (11,100 checks), while non-invariant E admits a 2-state weight-annihilation obstruction even with R_{PU}(E) == R_U(E).
+- Over left-cancellative M, bijective U saves zero entries ((k+1)|E| > k|E|); when a shared rule (U,i) becomes a child of P on delta-invariant E, r_P=1 flattens it to 1 pair in O(1) space and dispatch, whereas r_P>=2 over r_U=1 yields constant exit state but shifted weights (r_P entries vs +1 dispatch hop, compounding to depth d).
+- For parameterized RLE1 (q>=2) in both 4q+1 byte and 3q+2 length models, r(U) takes values exclusively in {1, 2, 5} (exhaustive over 8,190 words q=2 L<=12 and 3,279 words q=3 L<=7, plus q=256 spot checks), every state is a rank-1 constant map, and G_2(x) = q(q-1)x^2(1-x^5)/((1-x)^2(1-(q-1)x^4-qx^5)) (non-rank-1 growth rho(256)~4.2153 vs 256), collapsing child payloads from 770 or 1,025 entries down to {1, 2, 5} while surviving all prepends.
+- Four-tier separation verified with step-by-step raw LF first-return oracle: equal-word equal-width divergence occurs already in T_1=aabcabca (step 4, W_1=abc -> next parents aabc, aabcabc) and T_8=a(a(bc)^8)^2a (step 12); conversely 01001 != 01101 coincide unconditionally in RLE1_len(2), and 001, 101 coincide only under ker(L_{010,Q}).
+**What changed:** Added library/laws/shared-prefix-left-multiplier-kernel.{md,toml}, library/derivations/rle1-rank-trichotomy-shared-prefix-collapse.{md,toml}, and research/monoids-and-congruences/shared-prefix-left-kernel-rank-collapse/{README.md,findings.tsv,check_shared_prefix_kernels.py}.
+**What's next:** Second-reader review of the two library records if desired; downstream phase-grammar or RLE1 summary-monoid work can draw directly on the {1,2,5} rank trichotomy and fibrewise kernel laws.
+**Caveats:** Exhaustive RLE1 enumeration covers q=2 (L<=12) and q=3 (L<=7) with spot checks at q=256; the general-q statements are established by the induction proof rather than enumeration. No Cells implementation or timing measurement was performed.
+**Incidents:** none
+**Utility:** 3 | Proves exact general-monoid minimal child payloads, non-invariant weight-annihilation obstructions, nested rank/depth asymmetry, and RLE1's O(q)->{1,2,5} shared-prefix collapse.
+**Enjoyment:** 5. **Strain:** 2.
+**Most enjoyed:** Discovering that associativity alone preserves fibrewise non-cancellative weight quotients under arbitrary prepends on delta-invariant E, and that RLE1's entire 4q+1 / 3q+2 state space collapses to ranks {1, 2, 5} with an exact rational generating function.
+**Friction:** Cloning the peer checkout on entry took one extra step because the peer directory had not been pre-created.
