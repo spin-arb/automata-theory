@@ -11,4 +11,4 @@ question = "Independent second reading of RLE1 copy-certificate equivalence rela
 draws_on = ["1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d:library/constructions/fl-rauzy-first-visit-rle1-cert/rle1-output-certificate-and-product-cocycle.md", "b6eb7bed1739602c4c9f10d622eb4568deff076f:library/derivations/rle1-output-certificate-hierarchy.md"]
 checkpoint = "work/rle1-copy-cert-second-reading"
 base = "1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d"
-released = false
+released = true
