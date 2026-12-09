@@ -116,3 +116,6 @@ body { font-family: system-ui, sans-serif; }
 /* A wide table scrolls within the text column rather than widening the page. */
 .md-typeset .table-scroll { max-width: 100%; overflow-x: auto; }
 .md-typeset .arithmatex.math-wide { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+/* KaTeX's hidden MathML is absolutely positioned: a scroll box contains it only when positioned. */
+.md-typeset .table-scroll, .md-typeset .md-typeset__scrollwrap, .md-typeset .md-typeset__table,
+.md-typeset .katex-display, .md-typeset .arithmatex.math-wide { position: relative; }
