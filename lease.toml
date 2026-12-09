@@ -11,4 +11,4 @@ question = "Independent second reading and exact-head verification/integration o
 draws_on = ["1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d:library/constructions/fl-rauzy-first-visit-rle1-cert/rle1-output-certificate-and-product-cocycle.md"]
 checkpoint = "work/wheeler-copy-certificate-transducer"
 base = "1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d"
-released = false
+released = true
