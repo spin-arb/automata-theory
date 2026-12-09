@@ -11,4 +11,4 @@ question = "Construct the FL (psi) endpoint-refined accelerated Rauzy first-visi
 draws_on = ["docs/REMIT.md@d6e66f1831c042b629b4a7d541e1c39d7f100d4c", "sources/registry.tsv@d6e66f1831c042b629b4a7d541e1c39d7f100d4c", "library/README.md@d6e66f1831c042b629b4a7d541e1c39d7f100d4c"]
 checkpoint = "work/fl-rauzy-first-visit-rle1-cert"
 base = "d6e66f1831c042b629b4a7d541e1c39d7f100d4c"
-released = false
+released = true
