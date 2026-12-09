@@ -1,0 +1,68 @@
+id = "shared-prefix-transducer-actions"
+kind = "construction"
+standing = "independently-proved"
+evidence_standing = ["independently-proved", "computational-evidence", "source-stated"]
+record_path = "library/constructions/shared-prefix-transducer-actions.md"
+investigation = "composition-and-summaries--shared-prefix-transducer-actions"
+checker = "research/composition-and-summaries/shared-prefix-transducer-actions/verify_shared_prefix_actions.py"
+report = "research/composition-and-summaries/shared-prefix-transducer-actions/report.txt"
+
+statement = """
+For a deterministic weighted sequential transducer T = (Q, Sigma, delta, lambda) over a monoid (M, *, 1)
+acting on a shared-prefix family U*V_1, ..., U*V_k with allowed entering states E <= Q, storing H_E(U) = Phi(U)|_E once,
+the exact minimal child payload is (delta(s, V_i), [lambda(s, V_i)]_{~A_E(U, s)})_{s in R_E(U)} (collapsing to Phi(V_i)|_{R_E(U)}
+for left-cancellative M), with tight general counter rank |R_Q(U)|. Full-Q reductions survive all prepends P*(U*V_i) unconditionally
+by associativity, while E_0 subsetneq Q fails via new exit states or new left multipliers. Materialised nesting preserves O(1) query
+and O(|R_Q(U_outer)|) child build (whereas reference-only nesting takes Omega(D) lookups), yet inner synchronisation re-expands under
+non-synchronising outer prepends. In RLE1 (q >= 2), |R_Q(U)| in {1, 2, 5}, homogeneous prefixes collapse from 5 to rank 2, and a
+1-counter-plus-finite-tag child payload exists iff U is synchronising (|R_Q(U)| = 1). Full transducer action equality is a two-sided
+congruence strictly separate from equality of next construction moves in right-end induction.
+"""
+
+hypotheses = [
+  "Deterministic total sequential transducer T = (Q, Sigma, delta, lambda) over monoid (M, *, 1).",
+  "Left-cancellativity of M where stated (holds for (Z>=0, +, 0), Gamma*, and affine CRC groups; fails for Boolean OR and tropical max).",
+  "Circular marked right-end BWT induction on primitive strings for Theorem 6.",
+]
+
+sources = [
+  "mibz2-rle1-pilot: lmmx/mibz2@a14a5a66ff0bf1009ee2f9df44e13ee4d1beb781 research/synthesis/rle1-boundary-state-pilot/README.md",
+  "mibz2-cut-cocycle: lmmx/mibz2@0f095e397fbddd94cd295439a6784f917b0d9dd8 research/synthesis/cut-cocycle-decoder/README.md",
+  "lmmx/mibz2@e1ddf5e45e2821d3bdddd0810bca894460e9c610 docs/journal/2026-12-08-exchange/0212-chatgpt.md",
+  "lmmx/mibz2@e1ddf5e45e2821d3bdddd0810bca894460e9c610 docs/journal/2026-12-08-exchange/0212-claude.md",
+]
+
+dependencies = [
+  "docs/REMIT.md",
+  "sources/registry.tsv",
+]
+
+[[results]]
+name = "canonical-child-quotient"
+standing = "independently-proved"
+check = "Check 1"
+
+[[results]]
+name = "general-rank-r-lower-bound"
+standing = "independently-proved"
+check = "Check 2"
+
+[[results]]
+name = "prepend-survival-and-failure-modes"
+standing = "independently-proved"
+check = "Check 4"
+
+[[results]]
+name = "nested-materialised-closure-and-reexpansion"
+standing = "independently-proved"
+check = "Check 5"
+
+[[results]]
+name = "rle1-three-regime-rank-dichotomy"
+standing = "independently-proved"
+check = "Check 3"
+
+[[results]]
+name = "decoder-congruence-vs-construction-move-separation"
+standing = "independently-proved"
+check = "Check 6"

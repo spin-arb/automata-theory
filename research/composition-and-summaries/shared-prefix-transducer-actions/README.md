@@ -55,4 +55,28 @@ One bounded session; checker runtime under 60 CPU seconds using Python standard 
 
 ## Investigation log
 
-*(Results appended below after running the frozen checker.)*
+### 2026-12-09 — Execution, bug caught and fixed, and full verification
+
+1. **Initial run failure (preserved):** On the first execution of `verify_shared_prefix_actions.py`, Check 3b failed at `assert rle1_is_equal_or_adjacent(exits[0], exits[1])`. Root cause: the helper `rle1_is_equal_or_adjacent` checked linear phase gaps `(I, (c,1))` and `((c,k), (c,k+1))` for $k \in \{1, 2, 3\}$ (4 gaps per byte) and omitted the wrap-around cyclic gap `{(c, 4), I}` arising when `{(c, 3), (c, 4)}` reads another byte $c$.
+2. **Fix and scope tightening:** Added the 5th cyclic gap `{(c, 4), I}` to `rle1_is_equal_or_adjacent` and extended Check 3d to test all $256 \times 5 = 1{,}280$ cyclic adjacent exit pairs via $c^{(3-k)\bmod 5} d (d^3 c^4 d)^x (d^5)^y c$. Also expanded Check 4a from $|P|, |U|, |V| \le 3$ to full $|P|, |U|, |V| \le 4$ ($29{,}791$ triples) and added a 4-state general transducer alternating child/winner nesting test to Check 5a so all six checks match the frozen protocol verbatim.
+3. **Passing run & reproducibility:** `python3 verify_shared_prefix_actions.py > report.txt` completed in 2.64 s (well inside the 60 s budget) with all 6 checks passing, and a second run matched `report.txt` byte for byte (`cmp` exit 0).
+
+### Summary of settled outcomes
+
+- **H1 confirmed (Theorems 1–2):** Exact canonical child payload $\Pi_{E, U}(V_i)$ via reachable exits $R_E(U)$ and left-multiplier classes $\sim_{A_E(U, s)}$; collapses to $\Phi(V_i)|_{R_E(U)}$ for left-cancellative $M$, strictly smaller for Boolean OR / tropical max, and tight to full counter rank $r = |R_Q(U)|$ in general ($r = 2, 3, 4$ verified).
+- **H2 confirmed (Theorem 3):** Full-$Q$ reachable-exit and left-multiplier reductions survive all prepends $P \cdot (U \cdot V_i)$ unconditionally by associativity ($29{,}791$ RLE1 triples + $13{,}392$ Boolean-OR tests). Entering-state restrictions $E_0 \subsetneq Q$ fail via two distinct modes: new exit state (RLE1 binary witness $U=01, V_1=11100, V_2=0110, P=000$) and new left multiplier with unchanged exit set (2-state Boolean-OR witness).
+- **H3 confirmed (Theorem 4):** Reference-only nesting loses $O(1)$ query ($\Omega(D)$ lookup depth on 2-state parity chain); materialised nesting keeps strictly 2-lookup $O(1)$ query and $O(|R_Q(U_{\mathrm{outer}})|)$ child build (verified to depth 12 on RLE1 and 4-state transducers), but inner synchronisation ($|R_Q(U_{\mathrm{inner}})| = 1$) re-expands to rank 2 under non-synchronising outer prefix $U_{\mathrm{outer}} = 01$ despite constant exit state.
+- **H4 confirmed (Theorem 5):** In RLE1 ($q \ge 2$), $|R_Q(U)| \in \{1, 2, 5\}$, homogeneous prefixes ($|R_Q(b^m)| = 5$) collapse to rank 2 in the realisable image, and a 1-counter-plus-finite-tag child payload exists iff $U$ is synchronising ($|R_Q(U)| = 1$); every non-synchronising $U$ requires 2 counters even for synchronising suffixes ($1{,}280$ cyclic adjacent pairs checked).
+- **H5 confirmed (Theorem 6):** Full transducer action equality $\equiv_\Phi$ is a two-sided congruence strictly coarser than byte spelling ($01001 \equiv_\Phi 01101$ in RLE1 $q=2$), whereas even equal byte spelling + width fails to determine next construction parents in right-end induction (reproducing $T = \texttt{a}WW\texttt{a}$ with $W = \texttt{a}(\texttt{bc})^8$, plus minimal ternary $T = \texttt{aabcabca}$, $W = \texttt{abc}$ and binary $T = \texttt{001010}$, $W = \texttt{01}$).
+
+### Library records landed
+
+- `library/constructions/shared-prefix-transducer-actions.md`
+- `library/constructions/shared-prefix-transducer-actions.toml`
+
+### Reproduce
+
+```sh
+python3 research/composition-and-summaries/shared-prefix-transducer-actions/verify_shared_prefix_actions.py | cmp - research/composition-and-summaries/shared-prefix-transducer-actions/report.txt
+```
+
