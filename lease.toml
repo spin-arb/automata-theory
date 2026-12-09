@@ -10,4 +10,4 @@ programmes = ["transducers-and-sequential-functions"]
 question = "Independent second reading, soundness verification, and integration (or minimal repair) of PR #30 (transducers-and-sequential-functions--wfst-skip-monoid-and-rank-obstruction at ec671fb80e4f3c7d0cca517be435929ff68ec0f9): verify stepwise-agreement partition monoid for exact interior-cut skip discovery, RLE1 reachable partitions, two-loop obstruction, candidate-count recurrence, and checker regressions."
 checkpoint = "work/wfst-skip-monoid-and-rank-obstruction"
 base = "1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d"
-released = false
+released = true
