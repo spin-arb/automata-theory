@@ -11,4 +11,4 @@ question = "Independent second reading, canonical-RLE1 soundness audit (includin
 draws_on = ["docs/REMIT.md@1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d", "sources/registry.tsv@1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d", "library/README.md@1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d"]
 checkpoint = "work/phi-inv-tropical-prefix-class-monoid"
 base = "1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d"
-released = false
+released = true
