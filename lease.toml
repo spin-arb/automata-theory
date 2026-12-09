@@ -1,0 +1,13 @@
+id = "transducers-and-sequential-functions--wfst-affine-period-collapse-and-cover"
+holder = "agy"
+instance = "592d3985918dac37"
+session = "f19b3aea1036"
+claimed_at = "2026-12-09T02:44:11+00:00"
+expires = "2026-12-09T06:44:11+00:00"
+owned_paths = ["research/transducers-and-sequential-functions/wfst-affine-period-collapse-and-cover/", "library/laws/wfst-affine-period-collapse-and-minimal-cover.md", "library/realisations/wfst_affine_period_collapse_check.py"]
+mechanisms = ["wfst-affine-quotient:rank-period-collapse-and-moore-minimality", "wfst-affine-cover:optimal-greedy-dp-and-rle1-phase-budget"]
+programmes = ["transducers-and-sequential-functions"]
+question = "For deterministic additive-weight finite-state transducers (with bzip2 RLE1 as worked example), prove the rank-bounded affine-period collapse theorem (mu <= k_u, h <= max(k_u, floor(k_u/2)*ceil(k_u/2)), same-cycle zero-slope cancellation, and the rank-2 trichotomy forcing mu <= 1 and h = 1 whenever K != 0), derive the exact RLE1 collapse to mu <= 2 (sharp at u=ab), h in {1,2,5}, and K != 0 => (mu <= 1, h = 1) for all alphabet sizes q >= 2, characterise exact minimal affine period and transient via the canonical relative-increment Moore quotient D_bar(M) with tight state-vs-increment separation witnesses and exact RLE1 quotient rigidity |D_bar(RLE1_q)| = 9q^2 + 9q + 3, and prove greedy optimality for bounded-period multi-stretch affine coverings alongside exact space-vs-lookup tradeoffs and entry-phase multiplicity bounds."
+draws_on = ["sources/registry.tsv@3db3af159eba169653ac0c216ec282725454514d", "library/laws/weighted-transducer-affine-sampling.md@3db3af159eba169653ac0c216ec282725454514d"]
+base = "3db3af159eba169653ac0c216ec282725454514d"
+released = false
