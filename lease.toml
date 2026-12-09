@@ -1,14 +1,14 @@
-id = "order-and-geometry--floor-fragmentation-trichotomy"
+id = "transducers-and-sequential-functions--shared-prefix-output-core-factorization"
 holder = "agy"
-instance = "a9ac88acc9d8fa36"
-session = "1ecff4e17c92"
-claimed_at = "2026-12-09T02:30:17+00:00"
-expires = "2026-12-09T06:30:17+00:00"
-owned_paths = ["research/order-and-geometry/floor-fragmentation-trichotomy/", "library/laws/coloured-finite-convex-refinement.md", "library/laws/floor-fragmentation-trichotomy.md", "library/derivations/rle-convex-coarsening-and-head-spine.md", "library/laws/fragmentation-vs-colex-width.md", "library/constructions/floor-fragmentation-trichotomy-checker/"]
-mechanisms = ["fragmentation:coloured-finite-chi-criterion", "fragmentation:floor-growth-trichotomy-and-order-invariance", "fragmentation:rle-convex-coarsening-and-head-spine", "fragmentation:colex-width-separation"]
-programmes = ["order-and-geometry"]
-question = "Turn the founding fragmentation-growth, convex-coarsening, and co-lex-width leads into standalone reusable automata-theory records usable without bzip2 knowledge, reconciling against newer mibz2 journal results (14:01Z-15:07Z): (1) prove and exhaustively verify the coloured minimal-automaton iff criterion for finite convex refinement |chi|; (2) prove the complete-floor fragmentation growth trichotomy (Theta(1), Theta(d^m), Theta(rho^d)) via the productive subgraph and order-invariance of exponential growth and degree-within-1; (3) prove the finest convex coarsening collapse and linear palindromic head-spine law (2(q-1)d-q+2 vs exponential tail/full fragmentation) for the abstract m-run escape evaluation (pilot m=4); (4) prove the two-way separation between fragmentation Gamma and co-lexicographic width with explicit minimal witnesses and a standalone checker."
-draws_on = ["docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "docs/campaigns/2026-12-08.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"]
-checkpoint = "work/floor-fragmentation-trichotomy"
+instance = "f181fc4f65881bc0"
+session = "6e8adde90aab"
+claimed_at = "2026-12-09T02:30:39+00:00"
+expires = "2026-12-09T06:30:39+00:00"
+owned_paths = ["research/transducers-and-sequential-functions/shared-prefix-output-core-factorization/", "library/laws/shared-prefix-output-core-factorization.md", "library/laws/shared-prefix-output-core-factorization.toml", "library/constructions/shared-core-transducer-factorization.md", "library/realisations/shared-core-transducer-checker/"]
+mechanisms = ["shared-prefix-transducer:output-copy-multiplicity-and-rank-separation", "shared-prefix-transducer:head-core-lcs-cosynchronization-dichotomy"]
+programmes = ["transducers-and-sequential-functions"]
+question = "For word-valued deterministic sequential transducers acting on shared-prefix families U*V_i across an entering-state set S, determine the exact atomic output-copy multiplicity kappa_S(U) versus exit-state rank r_S(U), prove their full four-corner independence on minimal transducers, establish the optimal longest-common-suffix head-core factorization omega_U(q) = h_U(q)*c_U with an exact decidable pair-cycle co-synchronization dichotomy for bounded versus unbounded unshared head H_S(U), characterise prepend monotonicity and nested append/interior-core obstructions when a shared rule becomes a child of another, instantiate on the pinned RLE1 transducer, and verify all theorems and minimal witnesses with a self-contained exhaustive Python checker."
+draws_on = ["docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"]
+checkpoint = "work/shared-prefix-output-core-factorization"
 base = "d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"
 released = false
