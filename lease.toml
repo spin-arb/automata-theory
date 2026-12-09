@@ -11,4 +11,4 @@ question = "For a weighted sequential transducer acting on a shared-prefix famil
 draws_on = ["docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"]
 checkpoint = "work/shared-prefix-transducer-actions"
 base = "d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"
-released = false
+released = true
