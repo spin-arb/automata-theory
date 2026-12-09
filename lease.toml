@@ -1,0 +1,14 @@
+id = "transducers-and-sequential-functions--shared-prefix-exit-poset-and-rle1"
+holder = "antigravity"
+instance = "054060f7e55ce212"
+session = "3f3cbacc53fb"
+claimed_at = "2026-12-09T02:31:31+00:00"
+expires = "2026-12-09T06:31:31+00:00"
+owned_paths = ["research/transducers-and-sequential-functions/shared-prefix-exit-poset-and-rle1/", "library/laws/restricted-action-congruence-and-cross-phase-reuse.md", "library/realisations/rle1-shared-prefix-exit-poset.md"]
+mechanisms = ["weighted-transducer:restricted-right-congruence-and-cross-phase-poset", "rle1:shared-prefix-rank-stratification-and-prepend-collapse"]
+programmes = ["transducers-and-sequential-functions"]
+question = "For shared-prefix weighted transducer families U*V_i, characterise the R_U-restricted action right-congruence (when distinct children coincide locally, when child payloads transfer across distinct winners via reachable-exit inclusion R_{U'} <= R_U, and joint image-kernel compression), and compute and verify the complete RLE1 reachable-exit poset (for both the 4q+1 counting and 3q+2 minimal length transducers), exact 3x3 prepend rank-collapse law, nested RLE1 phase-rule payload trade-offs, and minimal action-vs-word collision witnesses."
+draws_on = ["docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "composition-and-summaries--shared-prefix-transducer-actions@0b3feab634ad5c5fba66fef69eb5ca766f1199de", "transducers-and-sequential-functions--shared-prefix-obstructions-and-checker"]
+checkpoint = "work/rle1-shared-prefix-exit-poset"
+base = "d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"
+released = false
