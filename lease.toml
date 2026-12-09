@@ -1,0 +1,14 @@
+id = "transducers-and-sequential-functions--wfst-affine-bit-bounds-and-inversion"
+holder = "agy"
+instance = "9ca4244f46576a46"
+session = "3305a6545061"
+claimed_at = "2026-12-09T02:46:14+00:00"
+expires = "2026-12-09T10:46:14+00:00"
+owned_paths = ["research/transducers-and-sequential-functions/wfst-affine-bit-bounds-and-inversion/", "library/laws/wfst-affine-bit-bounds-and-bwt-cochain.md", "library/constructions/wfst-output-offset-inversion.md", "library/realisations/wfst_affine_bit_bounds_and_inversion_check.py"]
+mechanisms = ["wfst-affine-bounds:multi-stretch-bit-and-comparison-lower-bounds", "wfst-affine-bounds:bwt-suspension-boundary-cochain-and-zero-excess", "wfst-affine-bounds:output-offset-inversion-and-rle1-floor-inverse"]
+programmes = ["transducers-and-sequential-functions"]
+question = "For deterministic additive-weight finite-state transducers (with bzip2 RLE1 as worked example), establish: (1) exact information-theoretic bit lower bounds (Omega(M log(L/M)) bits) and comparison-model probe lower bounds (ceil(log_2 M)) charging stretch endpoint encoding and stretch/lap location on multi-stretch chains versus O(1) arithmetic on a single known stretch; (2) the BWT-suspension Veech endpoint-cycle stratum bound (kappa <= q-1, sharp via 3q-2 surgery), letter-weight peripheral spanning, exact boundary-support formula for extra weighted cuts, and an explicit RLE1 cohomological separation witness with nonzero drift-invariant peripheral obstruction yet zero intra-run weighted excess (r_hat - r = 0); and (3) exact output-offset-to-cut inversion laws across positive, non-negative (with O(1) closed-form RLE1 unary floor inverse and zero-count plateau bounds), and signed-weight transducers."
+draws_on = ["sources/registry.tsv@0502c66654e39bcc3bf8ecaaf550abd1c00a7507", "docs/REMIT.md@0502c66654e39bcc3bf8ecaaf550abd1c00a7507", "library/laws/weighted-transducer-affine-sampling.md@0502c66654e39bcc3bf8ecaaf550abd1c00a7507"]
+checkpoint = "work/wfst-affine-bit-bounds-and-inversion"
+base = "0502c66654e39bcc3bf8ecaaf550abd1c00a7507"
+released = false
