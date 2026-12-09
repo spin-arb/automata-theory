@@ -1,0 +1,28 @@
+id = "wheeler-tropical-rauzy-copy-laws"
+kind = "law"
+standing = "independently-proved"
+evidence = [
+  "library/laws/wheeler-tropical-rauzy-copy-acquisition/README.md",
+  "library/constructions/wheeler-tropical-rauzy-copy-acquisition/README.md",
+  "research/composition-and-summaries/wheeler-tropical-rauzy-copy-acquisition/verify_wheeler_tropical.py",
+  "research/composition-and-summaries/wheeler-tropical-rauzy-copy-acquisition/report.txt",
+]
+notation = "Primitive cyclic T[0..n-1] with primary seam 0; length-L Wheeler prefix class C=I(w); class minimum m(C); BWT run-end + primary set E_end; RLE1 count-byte set Z (|Z|=zeta), trigger set B_RLE1 (|B_RLE1|<=4*zeta), clean minimum m_clean(C)."
+statement = "Proves (1) primary-seam invariance and exactness/minimality of m(C) for both overlap and ordinary fixed-L encoded queries across distinct grammar boundaries; (2) exact n=7 binary minimality of both Mode A (aaabaab) and Mode B (ababbab) run-end insufficiency obstructions and parametric Mode C (T_{k,L}) separation against radius-k neighbour sweeps; and (3) the 4*zeta RLE1 seam-trigger theorem (universal output equality for all L>=1, sharp exit-state synchronization for all L>=3, exact decoded non-overlap iff outside B_RLE1) plus all four RLE1 obstruction/sharpness witnesses."
+hypotheses = [
+  "T in Sigma^n is a primitive cyclic word (n >= 2) anchored at primary seam 0",
+  "For Law 3 and Obstructions 3A-3D, T is a valid bzip2 RLE1 stream starting at (bot, 0) and not ending at run == 4",
+]
+sources = [
+  "appendens/exp@c90ffe52222528f1523a02a92bc271a3bc1ae80a:2026/12/mus-staircase.md#post-9",
+  "lmmx/mibz2@5a0146ee89a5aa7a59e857f7fbfb3a1baee21568:docs/journal/2026-12-08-exchange/2225-chatgpt.md",
+  "lmmx/mibz2@5a0146ee89a5aa7a59e857f7fbfb3a1baee21568:docs/journal/2026-12-08-exchange/0029-chatgpt.md",
+  "lmmx/mibz2@5a0146ee89a5aa7a59e857f7fbfb3a1baee21568:docs/journal/2026-12-08-routing-and-spelling/k_local_emitter_witnesses.py",
+  "mibz2-rle1-pilot",
+  "mibz2-cut-cocycle",
+]
+dependencies = [
+  "docs/REMIT.md",
+  "sources/registry.tsv",
+  "library/constructions/wheeler-tropical-rauzy-copy-acquisition/README.md",
+]
