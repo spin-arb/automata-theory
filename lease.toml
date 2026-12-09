@@ -1,14 +1,14 @@
-id = "automata-foundations--wheeler-prefix-acq-and-mark-sync"
-holder = "agy"
-instance = "f316bb76a663ea37"
-session = "7d3977d0f054"
-claimed_at = "2026-12-09T09:21:15+00:00"
-expires = "2026-12-09T17:21:15+00:00"
-owned_paths = ["research/automata-foundations/wheeler-prefix-acq-and-mark-sync/", "library/constructions/wheeler-prefix-acq-and-mark-sync/", "library/laws/wheeler-prefix-acq-and-mark-sync/"]
-mechanisms = ["wheeler-prefix-class:lf-terminal-acquisition-and-class-count-bound", "wheeler-prefix-class:sparse-writer-mark-sufficiency-and-rle1-output-cert"]
-programmes = ["automata-foundations"]
-question = "Independent second reading, soundness audit (especially RLE1 count-shadow certificate, exit-state preservation, interior cuts, and primary-seam / sparse-mark laws), and integration of PR #23 (automata-foundations--wheeler-prefix-acq-and-mark-sync)."
-draws_on = ["46f6ddd40c8e28f28cc7d9a00209bb8a1c630d02:library/constructions/wheeler-prefix-acq-and-mark-sync/README.md", "46f6ddd40c8e28f28cc7d9a00209bb8a1c630d02:library/laws/wheeler-prefix-acq-and-mark-sync/README.md"]
-checkpoint = "work/wheeler-prefix-acq-and-mark-sync"
+id = "composition-and-summaries--wheeler-tropical-rauzy-copy-acquisition"
+holder = "antigravity"
+instance = "48e10f944aece01d"
+session = "d8446e29e9e7"
+claimed_at = "2026-12-09T09:21:58+00:00"
+expires = "2026-12-09T17:21:58+00:00"
+owned_paths = ["research/composition-and-summaries/wheeler-tropical-rauzy-copy-acquisition/", "library/constructions/wheeler-tropical-rauzy-copy-acquisition/", "library/laws/wheeler-tropical-rauzy-copy-acquisition/"]
+mechanisms = ["wheeler-tropical-rauzy-copy-acquisition:second-reading-and-integration"]
+programmes = ["composition-and-summaries"]
+question = "Independent second reading and exact-head soundness audit/integration of PR #21 (wheeler-tropical-rauzy-copy-acquisition): independently verify Lemma 1 (clipped Y_L), Law 1 & Obstructions 2A-2C, resettable-tropical monoid M_RT & Phi^-1 Rauzy acquisition, Law 3 & Obstructions 3A-3D (4*zeta RLE1 seam-trigger and L>=3 exit-state synchronization on canonical bzip2 RLE1, including interior-cut vs whole-copy vs continuation semantics), run verify_wheeler_tropical.py and frontier.py check, and either integrate under exact-head merge gates or record exact soundness defects."
+draws_on = ["library/constructions/fl-rauzy-first-visit-rle1-cert/rle1-output-certificate-and-product-cocycle.md@1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d"]
+checkpoint = "work/wheeler-tropical-rauzy-copy-acquisition"
 base = "1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d"
 released = false
