@@ -5,11 +5,11 @@
   "custodian": "18b8304f4e232542",
   "custody_deadline": "2026-12-09T11:11:58Z",
   "mode": "swarm",
-  "reason": "pref swarm (independent second reading of RLE1 copy certificate on #22 and #29): peers 4 (#29 f5bf424f & #31 910f1f57), 7 (#32 81e2c0ef), 1 (#3 5324093), 5 (#23 06cd7f4d), 2 (#21 3610eb6c), 6 (#24 0829263f) merged, holds released, depart=0, retired; native archives=0; verified terminal retirements=6; outstanding custody=2",
+  "reason": "pref swarm (independent second reading of RLE1 copy certificate on #22 and #29): peers 4 (#29 f5bf424f & #31 910f1f57), 7 (#32 81e2c0ef), 1 (#3 5324093), 5 (#23 06cd7f4d), 2 (#21 3610eb6c), 6 (#24 0829263f), 8 (#30 d15ce66) merged, holds released, depart=0, retired; native archives=0; verified terminal retirements=7; outstanding custody=1",
   "requested": 8,
   "started": 8,
   "started_at": "2026-12-09T09:11:58Z",
   "state": "active",
   "unarchived": 8,
-  "updated_at": "2026-12-09T09:32:48Z"
+  "updated_at": "2026-12-09T09:33:17Z"
 }
