@@ -5,11 +5,11 @@
   "custodian": "024156b0e0f353ce",
   "custody_deadline": "2026-12-09T04:20:33Z",
   "mode": "swarm",
-  "reason": "pref swarm (founding RLE1 reusable automata-theory records, smallest composable interval summary); preflight peer 1 launched in own clone; native archives=0; verified terminal retirements=0; outstanding custody=1",
+  "reason": "pref swarm (founding RLE1 reusable automata-theory records, smallest composable interval summary); 5 peers launched in own clones after peer 1 preflight verified; native archives=0; verified terminal retirements=0; outstanding custody=5",
   "requested": 5,
-  "started": 1,
+  "started": 5,
   "started_at": "2026-12-09T02:20:33Z",
-  "state": "launching",
-  "unarchived": 1,
-  "updated_at": "2026-12-09T02:21:05Z"
+  "state": "active",
+  "unarchived": 5,
+  "updated_at": "2026-12-09T02:25:22Z"
 }
