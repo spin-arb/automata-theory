@@ -11,9 +11,9 @@
   Min run-end fail (active, ord): (7, 2, 2, b'\x00\x01\x00\x01\x01\x00\x01', 4, 1, (3, 5), [4, 6, 1], [1, 0, 0], [4, 6])
   Min run-end fail (passive, ov): (7, 2, 2, b'\x00\x00\x00\x01\x00\x00\x01', 5, 2, (3, 4), [5, 2], [0, 0], [])
   Grammar-crossing witness:       (b'10011010011000110101', 4, [0, 4, 8, 12, 16], 1, 7, [3], [1], b'0011', [12])
-[Suite 4 PASS] 5038 canonical RLE1 streams, 81,868 matched pairs, 29826 shadow checks
+[Suite 4 PASS] 5074 canonical RLE1 streams, 81,901 matched pairs, 29925 shadow checks, 363 all-state words
   Min encoded==decoded!= witness: (5, 1, b'\x00\x00\x00\x00\x00', 0, 4, b'\x00', (None, 0), (0, 4), b'\x00', b'')
-  Min output==exit!= (all L):     (4, 1, b'\x00\x00\x00\x01', 0, 1, b'\x00', (None, 0), (0, 1), b'\x00', (0, 1), (0, 2), ('FRESH',), ('FRESH',))
+  Min output==exit!= (all L):     (2, 1, b'\x00\x00', 0, 1, b'\x00', (None, 0), (0, 1), b'\x00', (0, 1), (0, 2), ('FRESH',), ('FRESH',))
   Min output==exit!= (L>=4):      (5, 4, b'\x01\x01\x01\x01\x01', 0, 1, b'\x01\x01\x01\x01', (None, 0), (1, 1), b'\x01\x01\x01\x01', (1, 4), (None, 0), ('FRESH',), ('RUN', 1))
   Min overlap dec-shift witness:  (10, 4, b'\x01\x01\x01\x01\x00\x00\x00\x00\x00\x00', 4, 6, b'\x00\x00\x00\x00', 2, 1, b'\x00\x00\x00')
 [Suite 5 PASS] Sweep comparison:
@@ -29,5 +29,5 @@
     k-local cov/M_k: k=1: 1321/263, k=2: 1388/106, k=4: 1459/63
     Wheeler full (K_L=897, LF_steps=698): fixed=1456 (91c), ext=1569 (66c)
     Wheeler active (|A_L|=38): fixed=1104 (69c), ext=1485 (65c)
-[Explicit Witnesses PASS] 0101101 run-end table & 1112222112 RLE1 shadow table verified
+[Explicit Witnesses PASS] 0101101 run-end table, 1112222112 RLE1 shadow table, and canonical RLE1 separation regressions verified
 ALL 5 SUITES + EXPLICIT WITNESSES PASSED

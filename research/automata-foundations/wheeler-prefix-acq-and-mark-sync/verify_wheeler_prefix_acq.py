@@ -744,10 +744,10 @@ def suite_4_rle1_certificate():
 
     # Generate all canonical RLE1 streams from raw strings over {0, 1, 2} (plus targeted streams with counts)
     raw_pool = set()
-    for raw_len in range(4, 11):
+    for raw_len in range(2, 11):
         for tup in product((0, 1), repeat=raw_len):
             raw_pool.add(bytes(tup))
-    for raw_len in range(4, 8):
+    for raw_len in range(2, 8):
         for tup in product((0, 1, 2), repeat=raw_len):
             raw_pool.add(bytes(tup))
     # Add targeted raw streams producing count bytes 0, 1, 2, 3, 4, 5 and the 22:25 witness
@@ -806,29 +806,38 @@ def suite_4_rle1_certificate():
                     continue
                 for idx_q in range(len(positions)):
                     q = positions[idx_q]
-                    dec_q = b"".join(tr["emitted"][q:q + L])
+                    emit_q = tr["emitted"][q:q + L]
+                    dec_q = b"".join(emit_q)
                     tag_q = effective_entry_tag(tr["entry"][q], w)
                     exit_q = tr["entry"][q + L]
                     for idx_p in range(idx_q + 1, len(positions)):
                         p = positions[idx_p]
-                        dec_p = b"".join(tr["emitted"][p:p + L])
+                        emit_p = tr["emitted"][p:p + L]
+                        dec_p = b"".join(emit_p)
                         tag_p = effective_entry_tag(tr["entry"][p], w)
                         exit_p = tr["entry"][p + L]
                         pairs_checked += 1
 
-                        # Law 4A: Same effective entry tag ALWAYS implies identical decoded output bytes
+                        # Law 4A: Same effective entry tag ALWAYS implies per-step emission equality
+                        # (hence whole decoded-byte equality and interior encoded-cut offset equality)
+                        # AND strict decoded progress out_pos(q) < out_pos(p) whenever q < p.
                         if tag_q == tag_p:
+                            assert emit_q == emit_p, f"Per-step mismatch with same tag on {enc!r} L={L} q={q} p={p}"
                             assert dec_q == dec_p, f"Tag collision on {enc!r} L={L} q={q} p={p}"
+                            assert tr["out_pos"][q] < tr["out_pos"][p], (
+                                f"Zero-lag overlap under same tag on {enc!r} L={L} q={q} p={p}"
+                            )
                             # Law 4A+: Whenever L >= 4 OR w is non-monochromatic, same effective entry tag
                             # ALSO unconditionally preserves the RLE1 exit state s(q+L) == s(p+L)!
                             if L >= 4 or len(set(w)) >= 2:
                                 assert exit_q == exit_p, (
                                     f"Exit state mismatch with same tag on {enc!r} L={L} q={q} p={p}"
                                 )
-                        # Law 4B: Outside shadow_L ALWAYS implies FRESH & identical decoded output bytes
+                        # Law 4B: Outside shadow_L ALWAYS implies FRESH, per-step equality & strict progress
                         if q not in shadow_L and p not in shadow_L:
                             assert tag_q == ("FRESH",) and tag_p == ("FRESH",)
-                            assert dec_q == dec_p
+                            assert emit_q == emit_p and dec_q == dec_p
+                            assert tr["out_pos"][q] < tr["out_pos"][p]
                             if L >= 4 or len(set(w)) >= 2:
                                 assert exit_q == exit_p
                         # Law 4C: Encoded ordinary (q + L <= p) ALWAYS implies decoded ordinary
@@ -860,6 +869,37 @@ def suite_4_rle1_certificate():
                                 if min_overlap_period_trap is None or (n, L) < min_overlap_period_trap[:2]:
                                     min_overlap_period_trap = rec
 
+    # Exhaustive all-state-pair check over Q_RLE1 (sigma=3, L<=5) confirming Theorem 4 holds
+    # for arbitrary valid RLE1 entry states (not just those reachable in short canonical blocks)
+    q_states = [(None, 0)] + [(a, r) for a in range(3) for r in (1, 2, 3, 4)]
+    all_state_word_checks = 0
+    for L in range(1, 6):
+        for wtup in product(range(3), repeat=L):
+            w = bytes(wtup)
+            mono = (len(set(w)) == 1)
+            traces = []
+            for s in q_states:
+                last, run = s
+                emits = []
+                for b in w:
+                    if run == 4:
+                        emits.append(bytes([last]) * b)
+                        last, run = None, 0
+                    else:
+                        run = run + 1 if b == last else 1
+                        last = b
+                        emits.append(bytes([b]))
+                traces.append((effective_entry_tag(s, w), tuple(emits), (last, run)))
+            for i in range(len(q_states)):
+                t1, em1, ex1 = traces[i]
+                for j in range(i + 1, len(q_states)):
+                    t2, em2, ex2 = traces[j]
+                    if t1 == t2:
+                        assert em1 == em2
+                        if L >= 4 or not mono:
+                            assert ex1 == ex2
+            all_state_word_checks += 1
+
     assert min_encoded_vs_decoded_fail is not None
     assert min_output_vs_exit_sep is not None
     assert min_output_vs_exit_sep_L4 is not None
@@ -868,6 +908,7 @@ def suite_4_rle1_certificate():
         "streams_checked": streams_checked,
         "pairs_checked": pairs_checked,
         "shadow_bound_checks": shadow_bound_checks,
+        "all_state_word_checks": all_state_word_checks,
         "min_encoded_vs_decoded_fail": min_encoded_vs_decoded_fail,
         "min_output_vs_exit_sep": min_output_vs_exit_sep,
         "min_output_vs_exit_sep_L4": min_output_vs_exit_sep_L4,
@@ -1044,6 +1085,71 @@ def verify_explicit_witnesses():
     assert b"".join(tr["emitted"][2:4]) == b"".join(tr["emitted"][8:10]) == bytes([1, 2])
 
 
+    # 3. Canonical RLE1 whole-copy / continuation / interior-cut / tau_w / overlap regressions:
+    # 3a. (dec, exit) equal, per-step & interior cut offsets UNEQUAL (L=3, canonical 000001111001):
+    enc_a = rle1_encode_canonical(bytes([0, 0, 0, 0, 1, 1, 1, 1, 0, 1]))
+    assert enc_a == bytes([0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1])
+    tr_a = rle1_trace(enc_a)
+    assert enc_a[3:6] == enc_a[9:12] == bytes([0, 0, 1])
+    assert tr_a["emitted"][3:6] == [b"\x00", b"", b"\x01"]
+    assert tr_a["emitted"][9:12] == [b"", b"\x00", b"\x01"]
+    assert b"".join(tr_a["emitted"][3:6]) == b"".join(tr_a["emitted"][9:12]) == b"\x00\x01"
+    assert tr_a["entry"][6] == tr_a["entry"][12] == (1, 1)
+    assert (tr_a["out_pos"][4] - tr_a["out_pos"][3]) == 1 != 0 == (tr_a["out_pos"][10] - tr_a["out_pos"][9])
+    assert effective_entry_tag(tr_a["entry"][3], enc_a[3:6]) == ("RUN", 3)
+    assert effective_entry_tag(tr_a["entry"][9], enc_a[9:12]) == ("COUNT", 1)
+
+    # 3b. Same (dec, exit) != per-step separation at L=4 (canonical 000001211110012):
+    enc_b = rle1_encode_canonical(bytes([0, 0, 0, 0, 1, 2, 1, 1, 1, 1, 0, 1, 2]))
+    assert enc_b == bytes([0, 0, 0, 0, 0, 1, 2, 1, 1, 1, 1, 0, 0, 1, 2])
+    tr_b = rle1_trace(enc_b)
+    assert enc_b[3:7] == enc_b[11:15] == bytes([0, 0, 1, 2])
+    assert tr_b["emitted"][3:7] == [b"\x00", b"", b"\x01", b"\x02"]
+    assert tr_b["emitted"][11:15] == [b"", b"\x00", b"\x01", b"\x02"]
+    assert b"".join(tr_b["emitted"][3:7]) == b"".join(tr_b["emitted"][11:15]) == b"\x00\x01\x02"
+    assert tr_b["entry"][7] == tr_b["entry"][15] == (2, 1)
+    assert effective_entry_tag(tr_b["entry"][3], enc_b[3:7]) == ("RUN", 3)
+    assert effective_entry_tag(tr_b["entry"][11], enc_b[11:15]) == ("COUNT", 1)
+
+    # 3c. Strictness of tau_w even when BOTH per-step emissions AND exit match at L=4 (111112341234):
+    enc_c = rle1_encode_canonical(bytes([1, 1, 1, 1, 1, 2, 3, 4, 1, 2, 3, 4]))
+    assert enc_c == bytes([1, 1, 1, 1, 1, 2, 3, 4, 1, 2, 3, 4])
+    tr_c = rle1_trace(enc_c)
+    assert enc_c[4:8] == enc_c[8:12] == bytes([1, 2, 3, 4])
+    assert tr_c["emitted"][4:8] == tr_c["emitted"][8:12] == [b"\x01", b"\x02", b"\x03", b"\x04"]
+    assert tr_c["entry"][8] == tr_c["entry"][12] == (4, 1)
+    assert effective_entry_tag(tr_c["entry"][4], enc_c[4:8]) == ("COUNT", 1)
+    assert effective_entry_tag(tr_c["entry"][8], enc_c[8:12]) == ("FRESH",)
+
+    # 3d. Converse separation (per-step & tau_w equal, exit UNEQUAL) on minimal canonical 00:
+    enc_d = rle1_encode_canonical(bytes([0, 0]))
+    assert enc_d == bytes([0, 0])
+    tr_d = rle1_trace(enc_d)
+    assert tr_d["emitted"][0:1] == tr_d["emitted"][1:2] == [b"\x00"]
+    assert effective_entry_tag(tr_d["entry"][0], enc_d[0:1]) == ("FRESH",)
+    assert effective_entry_tag(tr_d["entry"][1], enc_d[1:2]) == ("FRESH",)
+    assert tr_d["entry"][1] == (0, 1) != (0, 2) == tr_d["entry"][2]
+
+    # 3e. Zero-lag overlap collapse under dec alone (1111000000, L=5, q=4, p=5), rejected by tau_w:
+    enc_e = rle1_encode_canonical(bytes([1, 1, 1, 1, 0, 0, 0, 0]))
+    assert enc_e == bytes([1, 1, 1, 1, 0, 0, 0, 0, 0, 0])
+    tr_e = rle1_trace(enc_e)
+    assert enc_e[4:9] == enc_e[5:10] == bytes([0, 0, 0, 0, 0])
+    assert b"".join(tr_e["emitted"][4:9]) == b"".join(tr_e["emitted"][5:10]) == bytes([0, 0, 0, 0])
+    assert tr_e["out_pos"][4] == tr_e["out_pos"][5] == 4
+    assert effective_entry_tag(tr_e["entry"][4], enc_e[4:9]) == ("COUNT", 1)
+    assert effective_entry_tag(tr_e["entry"][5], enc_e[5:10]) == ("FRESH",)
+
+    # 3f. Same-tau_w encoded overlap shift != decoded overlap shift (canonical 0000011000001100000):
+    enc_f = rle1_encode_canonical(bytes([0] * 4 + [1, 1] + [0] * 4 + [1, 1] + [0] * 4))
+    assert enc_f == bytes([0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0])
+    tr_f = rle1_trace(enc_f)
+    assert enc_f[1:11] == enc_f[8:18]
+    assert effective_entry_tag(tr_f["entry"][1], enc_f[1:11]) == ("RUN", 1)
+    assert effective_entry_tag(tr_f["entry"][8], enc_f[8:18]) == ("RUN", 1)
+    assert (8 - 1) == 7 != 6 == (tr_f["out_pos"][8] - tr_f["out_pos"][1])
+
+
 def main():
     t0 = time.perf_counter()
     s1 = suite_1_acquisition_and_class_count()
@@ -1073,7 +1179,7 @@ def main():
     s4 = suite_4_rle1_certificate()
     t4 = time.perf_counter()
     print(f"[Suite 4 PASS] {s4['streams_checked']} canonical RLE1 streams, {s4['pairs_checked']:,} matched pairs, "
-          f"{s4['shadow_bound_checks']} shadow checks")
+          f"{s4['shadow_bound_checks']} shadow checks, {s4['all_state_word_checks']} all-state words")
     print(f"  Min encoded==decoded!= witness: {s4['min_encoded_vs_decoded_fail']}")
     print(f"  Min output==exit!= (all L):     {s4['min_output_vs_exit_sep']}")
     print(f"  Min output==exit!= (L>=4):      {s4['min_output_vs_exit_sep_L4']}")
@@ -1092,7 +1198,7 @@ def main():
         print(f"    Wheeler active (|A_L|={a['A_L']}): fixed={a['fixed_copied']} ({a['fixed_count']}c), ext={a['ext_copied']} ({a['ext_count']}c)")
 
     verify_explicit_witnesses()
-    print("[Explicit Witnesses PASS] 0101101 run-end table & 1112222112 RLE1 shadow table verified")
+    print("[Explicit Witnesses PASS] 0101101 run-end table, 1112222112 RLE1 shadow table, and canonical RLE1 separation regressions verified")
     print("ALL 5 SUITES + EXPLICIT WITNESSES PASSED")
 
 

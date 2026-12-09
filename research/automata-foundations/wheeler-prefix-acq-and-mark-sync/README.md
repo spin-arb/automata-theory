@@ -32,3 +32,12 @@
 - `research/automata-foundations/wheeler-prefix-acq-and-mark-sync/verify_wheeler_prefix_acq.py`
 - `research/automata-foundations/wheeler-prefix-acq-and-mark-sync/report.txt`
 - `research/automata-foundations/wheeler-prefix-acq-and-mark-sync/findings.tsv`
+
+## Independent Second-Reader Audit (2026-12-09)
+
+Re-read all theorems, proofs, witnesses, and checker assertions in PR #23 (head `46f6ddd40c8e28f28cc7d9a00209bb8a1c630d02`) independently:
+- **Verified sound:** Theorems 1–3, Constructions 1–2, Law 1, Obstructions 1–4, `T_{k,L}` / `T_{k,L}^{bin}` ($r = 2k$ confirmed across $k \in \{1..8\}$), the `0101101`, `0001001`, `1001|1010|0110|0011|0101`, `0010001`, and `000100001` witnesses, and Suite 5 sweep comparisons. Cleaned one stray draft question mark in Theorem 1.4's proof.
+- **Narrowed / corrected in Theorem 4 & Law 2 (Obstruction 5):**
+  1. Replaced the false display biconditional `same (w, tau_w(s)) <=>_{L>=4} same (w, dec, s_exit)` in Law 2 with the exact strict partial order: `same (w, emit)` (per-step emissions / interior encoded cuts) and `same (w, dec, s_exit)` (whole copy + streaming continuation) are strictly incomparable, both strictly finer than `same (w, dec)`. `same (w, tau_w(s))` unconditionally implies `same (w, emit)` and strict overlap progress `out_pos(q) < out_pos(p)` for all $q < p$, and for $L \ge 4$ or non-monochromatic $w$ implies `same (w, emit) ∧ same (w, dec, s_exit)`, while remaining strictly finer than `same (w, emit) ∧ same (w, dec, s_exit)` even at $L \ge 4$.
+  2. Recorded exact canonical regressions against `rle1_encode_canonical`: `000001111001` ($L = 3, w = \mathtt{001}, q = 3, p = 9$) and `000001211110012` ($L = 4, w = \mathtt{0012}, q = 3, p = 11$) for `(dec, exit)` $\not\implies$ `emit` (interior cut offset `+1` vs `+0`), `111112341234` ($L = 4, w = \mathtt{1234}, q = 4, p = 8$) for `emit ∧ exit` $\not\implies$ `tau_w`, true minimal canonical `00` ($n = 2, L = 1$) for `emit` $\not\implies$ `exit` (extending Suite 4 raw lengths down to 2), `1111000000` ($L = 5, q = 4, p = 5$) for zero-lag overlap under `dec` alone vs safety under `tau_w`, and `0000011000001100000` ($L = 10, q = 1, p = 8$) for same-`tau_w` overlap period shift ($7 \ne 6$).
+  3. Clarified that Construction 3 / Theorem 4 holds for all valid RLE1 streams (count bytes $0..255$, verified exhaustively across all 363 words over $\sigma = 3, L \le 5$ and all 13 states of $Q_{\mathrm{RLE1}}$, plus 5,074 canonical streams / 81,901 matched pairs).
