@@ -5,11 +5,11 @@
   "custodian": "49b7e3677e7449c4",
   "custody_deadline": "2026-12-09T04:21:19Z",
   "mode": "swarm",
-  "reason": "pref swarm (affine-sampling question from mibz2 journal); preflight peer 1 launched; native archives=0; verified terminal retirements=0; outstanding custody=1",
+  "reason": "pref swarm (affine-sampling question from mibz2 journal); preflight verified on peer 1, all 8 own-clone peers active; native archives=0; verified physical retirements=0; outstanding custody=8",
   "requested": 8,
-  "started": 1,
+  "started": 8,
   "started_at": "2026-12-09T02:21:19Z",
-  "state": "launching",
-  "unarchived": 1,
-  "updated_at": "2026-12-09T02:21:57Z"
+  "state": "active",
+  "unarchived": 8,
+  "updated_at": "2026-12-09T02:31:14Z"
 }
