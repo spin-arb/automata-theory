@@ -1,0 +1,56 @@
+id = "shared-prefix-left-multiplier-kernel"
+kind = "law"
+title = "Shared-prefix left-multiplier kernel, prepend survival, and nesting asymmetry"
+standing = "proved"
+programme = "monoids-and-congruences"
+investigation = "monoids-and-congruences--shared-prefix-left-kernel-rank-collapse"
+mechanisms = [
+  "shared-prefix-monoid:fibrewise-left-multiplier-kernel",
+  "shared-prefix-monoid:non-cancellative-prepend-and-nesting-laws",
+]
+
+notation = """
+T = (Q, A, delta, omega) deterministic weighted sequential transducer over arbitrary associative monoid (M, *, 1);
+Phi_W = (delta_W, omega_W) in M^Q |> Q^Q;
+E <= Q non-empty allowed entry set; R_U(E) = delta_U(E); r_U(E) = |R_U(E)|;
+W_U(q'; E) = {omega_U(q) : q in E, delta_U(q) = q'};
+m1 ==_{W} m2 iff forall w in W, w * m1 = w * m2;
+pi_{U,E}(Phi_V)(q') = (delta_V(q'), [omega_V(q')]_{W_U(q'; E)}) for q' in R_U(E).
+"""
+
+statement = """
+For any weighted sequential transducer T over an arbitrary monoid M, shared prefix U, and allowed entry set E:
+(1) Phi_{U V1}|_E = Phi_{U V2}|_E iff pi_{U,E}(Phi_{V1}) = pi_{U,E}(Phi_{V2}), making pi_{U,E} the exact minimal child payload and ker(L_{U,E}) a right congruence; under left-cancellativity it reduces to Phi_V|_{R_U(E)}, while non-cancellative monoids permit strict fibrewise weight collapse even for bijective U.
+(2) Given Phi_{PU}|_E, pi_{U,E}(Phi_V) determines Phi_{PUV}|_E for all actions Phi_V (|Q| >= 2) iff R_{PU}(E) <= R_U(E) and ==_{W_U(q'; E)} refines ==_{W_{PU}(q'; E)} on R_{PU}(E); both hold unconditionally for every P and associative M whenever delta_P(E) <= E, and fail independently on minimal 2-state witnesses when E is non-invariant.
+(3) Over left-cancellative M, bijective U saves zero child entries ((k+1)|E| > k|E|); when a shared rule (U, i) becomes a child of P on delta-invariant E, r_P(E) = 1 collapses it to O(1) space and dispatch regardless of r_U(E), whereas r_P(E) >= 2 over r_U(E) = 1 leaves a constant exit state but a varying shifted weight vector (r_P flattened weights vs +1 dispatch hop, compounding to depth d across d nested rank->=2 levels).
+(4) Decoder-action equivalence (ker(Phi) and ker(L_{U,E})) is logically independent of next-parent construction-move equivalence in right-end induction.
+"""
+
+hypotheses = [
+  "(M, *, 1) is an associative monoid with identity 1 (no cancellativity, commutativity, or finiteness assumed unless explicitly stated).",
+  "E <= Q is non-empty; exact semantics require recovering both exit state and output weight on every q in E.",
+  "Necessity of prepend-survival condition (i) assumes |Q| >= 2 and universal quantification over M^Q |> Q^Q.",
+]
+
+sources = [
+  "docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea",
+  "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea#mibz2-rle1-pilot",
+  "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea#mibz2-cut-cocycle",
+  "lmmx/mibz2@e1ddf5e45e2821d3bdddd0810bca894460e9c610:docs/journal/2026-12-08-exchange/0212-chatgpt.md",
+  "lmmx/mibz2@e1ddf5e45e2821d3bdddd0810bca894460e9c610:docs/journal/2026-12-08-exchange/0212-claude.md",
+]
+
+dependencies = []
+
+verification = [
+  "research/monoids-and-congruences/shared-prefix-left-kernel-rank-collapse/check_shared_prefix_kernels.py (H1: 6480 exhaustive checks across 5 monoids; H2: 11100 invariant prepend checks + 2-state obstructions; H3: bijective and nesting witnesses)",
+]
+
+[[relations]]
+from = "shared-prefix-left-multiplier-kernel"
+to = "rle1-rank-trichotomy-shared-prefix-collapse"
+relation = "instantiates_to"
+hypotheses = "T = T_RLE1^len(Sigma) or T_RLE1^byte(Sigma) with E = Q and q = |Sigma| >= 2"
+argument = "Applying Law 1-3 to RLE1's exact {1, 2, 5} rank trichotomy collapses child payloads from 3q+2 or 4q+1 down to {1, 2, 5} entries, surviving all prepends."
+consequences = "Every rank-1 RLE1 winner requires 1 scalar pair per child and composes at O(1) space and dispatch under rank-1 parents."
+evidence = "research/monoids-and-congruences/shared-prefix-left-kernel-rank-collapse/check_shared_prefix_kernels.py (H4)"

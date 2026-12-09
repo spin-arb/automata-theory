@@ -1,0 +1,56 @@
+id = "rle1-rank-trichotomy-shared-prefix-collapse"
+kind = "derivation"
+title = "Parameterized RLE1 rank trichotomy, shared-prefix payload collapse, and construction-move separation"
+standing = "proved"
+programme = "monoids-and-congruences"
+investigation = "monoids-and-congruences--shared-prefix-left-kernel-rank-collapse"
+mechanisms = [
+  "shared-prefix-monoid:rle1-rank-trichotomy-payload-collapse",
+]
+
+notation = """
+Sigma = {0, ..., q-1} (q >= 2);
+T_RLE1^byte(Sigma): (4q+1)-state four-run-plus-count decoding transducer with weights in Sigma*;
+T_RLE1^len(Sigma): (3q+2)-state length-output quotient with weights in (N, +, 0);
+U = a_1^{n_1} ... a_s^{n_s} (a_i != a_{i+1}, n_i >= 1);
+r(U) = |delta_U(Q)|; N_r(L; q) = |{U in Sigma^L : r(U) = r}|.
+"""
+
+statement = """
+For every alphabet size q >= 2 and every non-empty word U = a_1^{n_1}...a_s^{n_s} in Sigma^+, the transformation rank r(U) = |delta_U(Q)| in both T_RLE1^byte(Sigma) (4q+1 states) and T_RLE1^len(Sigma) (3q+2 states) belongs exclusively to {1, 2, 5}:
+  r(U) = 5 iff s = 1;
+  r(U) = 2 iff s >= 2 and every internal run n_2,...,n_{s-1} is congruent to 0 or 4 mod 5;
+  r(U) = 1 iff s >= 3 and some internal run n_i (2 <= i <= s-1) is congruent to 1, 2, or 3 mod 5.
+Every state of Q is achieved as a rank-1 constant map. The exact generating function for rank-2 words is G_2(x) = q(q-1) x^2 (1 - x^5) / ((1 - x)^2 (1 - (q-1)x^4 - q x^5)), so non-synchronizing density decays exponentially as (rho(q)/q)^L (rho(2) ~ 1.2672, rho(3) ~ 1.4236, rho(256) ~ 4.2153).
+Consequently, storing Phi_U once collapses exact child payloads from 3q+2 (770 at q=256) or 4q+1 (1025 at q=256) entries down to r(U) in {1, 2, 5} entries, surviving arbitrary further prepends, and rank-1 parents flatten nested rank-1 children in O(1) space and dispatch.
+In addition, formal run-itinerary, right-end induction next-parent move, byte-word equality, unconditional RLE1 length action ker(Phi), and prefix-conditioned kernel ker(L_{U,Q}) are strictly separated by explicit checked witnesses.
+"""
+
+hypotheses = [
+  "q = |Sigma| >= 2.",
+  "Non-empty prefix U in Sigma^+ and full delta-invariant entry set E = Q.",
+]
+
+sources = [
+  "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea#mibz2-rle1-pilot",
+  "docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea",
+  "lmmx/mibz2@e1ddf5e45e2821d3bdddd0810bca894460e9c610:docs/journal/2026-12-08-exchange/0212-chatgpt.md",
+  "lmmx/mibz2@e1ddf5e45e2821d3bdddd0810bca894460e9c610:docs/journal/2026-12-08-exchange/0212-claude.md",
+]
+
+dependencies = [
+  "shared-prefix-left-multiplier-kernel",
+]
+
+verification = [
+  "research/monoids-and-congruences/shared-prefix-left-kernel-rank-collapse/check_shared_prefix_kernels.py (H4: exhaustive q=2 L<=12 (8190 words) and q=3 L<=7 (3279 words) on both 3q+2 and 4q+1 models + q=256 spot check; H5: LF first-return right-end induction oracle on T1=aabcabca and T8=a(a(bc)^8)^2a + RLE1 collision witnesses)",
+]
+
+[[relations]]
+from = "rle1-rank-trichotomy-shared-prefix-collapse"
+to = "shared-prefix-left-multiplier-kernel"
+relation = "specialises"
+hypotheses = "T_RLE1^len(Sigma) and T_RLE1^byte(Sigma) with E = Q"
+argument = "Derives the exact {1, 2, 5} rank stratification and generating function for RLE1 and applies the general fibrewise kernel and nesting laws."
+consequences = "Quantifies exact O(1) child-payload collapse for RLE1 shared-prefix rules and confirms rank-1 nested composition avoids depth blowup."
+evidence = "research/monoids-and-congruences/shared-prefix-left-kernel-rank-collapse/check_shared_prefix_kernels.py (H4, H5)"
