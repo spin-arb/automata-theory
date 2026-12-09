@@ -1,0 +1,14 @@
+id = "composition-and-summaries--wheeler-tropical-rauzy-copy-acquisition"
+holder = "agy"
+instance = "853bdba77e253090"
+session = "51417c8bf7b8"
+claimed_at = "2026-12-09T02:37:53+00:00"
+expires = "2026-12-09T06:37:53+00:00"
+owned_paths = ["research/composition-and-summaries/wheeler-tropical-rauzy-copy-acquisition/", "library/constructions/wheeler-tropical-rauzy-copy-acquisition/", "library/laws/wheeler-tropical-rauzy-copy-acquisition/"]
+mechanisms = ["wheeler-tropical-rauzy:resettable-min-monoid-over-phi-inv", "wheeler-tropical-rauzy:rle1-4zeta-seam-trigger-certificate", "wheeler-tropical-rauzy:run-end-obstruction-and-sweep-comparison"]
+programmes = ["composition-and-summaries"]
+question = "Constructively solve fixed-length copy discovery on a primitive cyclic word T (primary seam explicit) via Wheeler length-L prefix classes (mus-staircase #post-9) and a resettable-tropical evaluation monoid over weighted Phi^-1 Rauzy induction: prove and verify (1) minimal run-end insufficiency witnesses (both interior-of-run and straddling-run) and the exact class-minimum aggregate m(C); (2) exact single-pass acquisition of (rank, class_id, m(C)) for sparse writer marks across distinct grammar boundaries with accelerated-phase closure and without full SA/LCP or chart overlays; (3) the 4*zeta RLE1 seam-trigger theorem giving exact output-byte (and for L>=4 exit-state) clean-source certificates m_clean(C) plus minimal trigger-class obstructions; and (4) structural and quantitative comparison against the k-local run-boundary neighbour sweep."
+draws_on = ["docs/REMIT.md@16b3266a59a7e5a920115bcfd2295afb428b6863", "sources/registry.tsv@16b3266a59a7e5a920115bcfd2295afb428b6863", "library/README.md@16b3266a59a7e5a920115bcfd2295afb428b6863"]
+checkpoint = "work/wheeler-tropical-rauzy-copy-acquisition"
+base = "16b3266a59a7e5a920115bcfd2295afb428b6863"
+released = false
