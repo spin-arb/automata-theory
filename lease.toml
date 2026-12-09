@@ -1,14 +1,14 @@
-id = "monoids-and-congruences--shared-prefix-green-l-and-state-emission"
+id = "automata-foundations--shared-prefix-rank-spectrum"
 holder = "agy"
-instance = "c13c181c089e957b"
-session = "10aef32973b9"
-claimed_at = "2026-12-09T02:30:00+00:00"
-expires = "2026-12-09T06:30:00+00:00"
-owned_paths = ["research/monoids-and-congruences/shared-prefix-green-l-and-state-emission/", "library/laws/shared-prefix-green-l-and-multiplier-congruences.md", "library/constructions/state-partitioned-one-scan-transducer-emission.md", "library/derivations/transducer-action-output-spelling-move-hierarchy.md", "library/realisations/shared-prefix-green-l-and-emission-checker/"]
-mechanisms = ["shared-prefix:green-l-preorder-and-multiplier-congruences", "shared-prefix:state-partitioned-one-scan-transducer-emission"]
-programmes = ["monoids-and-congruences"]
-question = "Characterise shared-prefix weighted transducer reductions U*V_i algebraically via Green's L-preorder, forward-reachability prepend closure Reach(S), and non-cancellative multiplier-profile right congruences in W wr T_Q; lift one-scan owner-and-copy emission on phase-rule DAGs <U; V_1,...,V_k> to multi-state sequential transducers via the independent prefix-output partition (~_U^out) and suffix-exit rank (delta_U), proving exact emission/copy laws and dual 2-state obstructions; separate the four-level hierarchy (length-action > output-action > spelling+width > construction-move); and verify all theorems and counterexamples with a self-contained Python reference checker."
-draws_on = ["docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "library/README.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"]
-checkpoint = "work/shared-prefix-green-l-and-state-emission"
+instance = "dd774a0389187b48"
+session = "3a063fff2eda"
+claimed_at = "2026-12-09T02:30:11+00:00"
+expires = "2026-12-09T08:30:11+00:00"
+owned_paths = ["research/automata-foundations/shared-prefix-rank-spectrum/", "library/laws/shared-prefix-rank-ideals-and-kernel-floor.md", "library/derivations/rle1-rank-spectrum-and-shared-prefix-collapse.md"]
+mechanisms = ["shared-prefix-transducer:rank-ideals-and-minimal-kernel-floor", "rle1-automaton:exact-rank-spectrum-1-2-5-and-regular-characterization", "shared-prefix-transducer:non-resetting-vs-synchronizing-payload-collapse"]
+programmes = ["automata-foundations"]
+question = "Characterise shared-prefix weighted transducer payload savings r(U)=|Im(delta_U)| via two-sided rank ideals I_k and the minimal ideal K(T) of the transition monoid T, prove the exact {1,2,5} rank spectrum and regular characterization for both RLE1 automata (3q+2 length and 4q+1 byte) with exhaustive checks, establish the Im-inclusion vs Green L-preorder gap via a minimal 3-state counterexample, and separate rank-1 synchronizing decoder-action collapse from future construction-move equivalence."
+draws_on = ["docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "composition-and-summaries--shared-prefix-transducer-actions@0b3feab634ad5c5fba66fef69eb5ca766f1199de", "transducers-and-sequential-functions--shared-prefix-obstructions-and-checker"]
+checkpoint = "work/shared-prefix-rank-spectrum"
 base = "d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"
 released = false
