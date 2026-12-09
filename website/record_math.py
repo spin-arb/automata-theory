@@ -65,14 +65,21 @@ def typeset(body):
     """Keep existing Markdown and TeX, adding TeX for unambiguous legacy spans."""
     lines = []
     fence = None
+    display = None  # the closing delimiter of a display spanning lines
     for line in body.splitlines():
         marker = re.match(r"^\s{0,3}(```+|~~~+)", line)
-        if marker:
+        if marker and not display:
             fence = None if fence == marker[1][0] else marker[1][0]
             lines.append(line)
             continue
-        if fence or "$" in line or r"\(" in line or r"\[" in line:
+        if fence or display or "$" in line or r"\(" in line or r"\[" in line:
             lines.append(line)
+            if not fence:
+                for token in re.findall(r"\$\$|\\\[|\\\]", line):
+                    if display:
+                        display = None if token == display else display
+                    elif token != r"\]":
+                        display = "$$" if token == "$$" else r"\]"
             continue
 
         def inline(match):
