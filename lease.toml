@@ -11,4 +11,4 @@ question = "For fixed copy length L on a primitive cyclic word with explicit pri
 draws_on = ["docs/REMIT.md@59fc83c845025389be4217f1f0f03446e13afea7", "library/README.md@59fc83c845025389be4217f1f0f03446e13afea7", "sources/registry.tsv@59fc83c845025389be4217f1f0f03446e13afea7"]
 checkpoint = "work/wheeler-copy-certificate-transducer"
 base = "59fc83c845025389be4217f1f0f03446e13afea7"
-released = false
+released = true
