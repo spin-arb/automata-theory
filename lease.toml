@@ -11,4 +11,4 @@ question = "For deterministic additive-weight finite-state transducers (with bzi
 draws_on = ["sources/registry.tsv@3db3af159eba169653ac0c216ec282725454514d", "docs/REMIT.md@3db3af159eba169653ac0c216ec282725454514d", "library/laws/weighted-transducer-affine-sampling.md@3db3af159eba169653ac0c216ec282725454514d"]
 checkpoint = "work/wfst-affine-slope-spectrum-and-covers"
 base = "3db3af159eba169653ac0c216ec282725454514d"
-released = false
+released = true
