@@ -1,0 +1,14 @@
+id = "transducers-and-sequential-functions--wheeler-copy-certificate-transducer"
+holder = "agy"
+instance = "8593e43e1b8e3d85"
+session = "d42b394a16ad"
+claimed_at = "2026-12-09T02:42:03+00:00"
+expires = "2026-12-09T06:42:03+00:00"
+owned_paths = ["research/transducers-and-sequential-functions/wheeler-copy-certificate-transducer/", "library/constructions/wheeler-copy-certificate-transducer.md", "library/derivations/rle1-output-certificate-hierarchy.md", "library/realisations/wheeler_copy_cert_check.py"]
+mechanisms = ["wheeler-copy-cert:exact-transducer-equivalence-hierarchy-and-past-obstruction", "wheeler-copy-cert:prefix-class-vs-k-local-sweep-acquisition-and-seam-laws"]
+programmes = ["transducers-and-sequential-functions"]
+question = "For fixed copy length L on a primitive cyclic word with explicit primary seam and sparse writer marks, establish the exact transducer output-byte copy-certificate equivalence hierarchy on a Wheeler length-L prefix class (encoded, BWT-letter, count-flag+prev, output-length, exact output-byte, per-step, composable, entering-state), prove the unbounded-past Wheeler-coherence obstruction and exact minimal extra RLE1 entering-state tag, and characterize minimal witness obstructions for run-end-only source discovery, sparse-mark completeness, and acquisition separation vs the k-local run-boundary neighbour sweep across differing grammar boundaries, with exhaustive checkers."
+draws_on = ["docs/REMIT.md@59fc83c845025389be4217f1f0f03446e13afea7", "library/README.md@59fc83c845025389be4217f1f0f03446e13afea7", "sources/registry.tsv@59fc83c845025389be4217f1f0f03446e13afea7"]
+checkpoint = "work/wheeler-copy-certificate-transducer"
+base = "59fc83c845025389be4217f1f0f03446e13afea7"
+released = false
