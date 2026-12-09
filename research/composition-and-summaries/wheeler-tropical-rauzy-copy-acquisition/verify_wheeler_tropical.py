@@ -138,18 +138,43 @@ def oracle_rle1_decode(T: bytes):
 
 def rle1_word_eval(w: bytes, state=(None, 0)):
     """Evaluate RLE1 on encoded word w starting from entry state."""
+    steps, exit_st = rle1_word_eval_steps(w, state)
+    return b"".join(steps), exit_st
+
+
+def rle1_word_eval_steps(w: bytes, state=(None, 0)):
+    """Evaluate per-encoded-step RLE1 emissions and exit state on w from entry state."""
     last, run = state
-    out = []
+    steps = []
     for b in w:
         if run == 4:
-            out.append(bytes([last]) * b)
+            steps.append(bytes([last]) * b)
             last = None
             run = 0
         else:
             run = run + 1 if b == last else 1
             last = b
-            out.append(bytes([b]))
-    return b"".join(out), (last, run)
+            steps.append(bytes([b]))
+    return steps, (last, run)
+
+
+def rle1_encode_canonical(raw: bytes) -> bytes:
+    """Canonical bzip2 RLE1 encoder (chunks of up to 259 = 4 + 255 identical bytes)."""
+    out = bytearray()
+    i = 0
+    n = len(raw)
+    while i < n:
+        b = raw[i]
+        j = i + 1
+        while j < n and raw[j] == b and j - i < 259:
+            j += 1
+        run_len = j - i
+        if run_len >= 4:
+            out.extend([b, b, b, b, run_len - 4])
+        else:
+            out.extend([b] * run_len)
+        i = j
+    return bytes(out)
 
 
 # ---------------------------------------------------------------------------
@@ -554,13 +579,17 @@ def check_1_cyclic_plcp_and_clipped_yl():
                 if plcp[p] > plcp[(p - 1) % n] - 1:
                     assert isa[p] in run_heads
 
-            # 1c) Terminal gap injection e |-> Psi(e) into BWT run heads (hence <= r)
+            # 1c) Terminal gap injection e |-> Psi(e) into BWT run heads excluding Psi(0) (hence <= r - 1)
             phi_inv_pieces, connections, sa0, r, terminals, psi = oracle_extract_sparse_inputs(T, sa, isa, bwt, lcp, 1)
-            assert len(terminals) <= r
+            assert len(terminals) <= r - 1
             assert len(phi_inv_pieces) <= r + 2
             mapped_heads = [psi[e] for e in terminals]
             assert len(set(mapped_heads)) == len(mapped_heads)
+            assert psi[0] in run_heads and psi[0] not in mapped_heads
             assert all(h in run_heads for h in mapped_heads)
+            # (sa0 - 1) % n always starts its F-bucket, so it is a terminal gap with Y_{e0} == 0
+            e0 = isa[(sa0 - 1) % n]
+            assert e0 in terminals and lcp[e0] == 0
             max_term_ratio = max(max_term_ratio, len(terminals) / r)
 
             # 1d) O(r) low-end clipped Y_L intervals match exact Y_L for all L in 1..n-1
@@ -576,12 +605,17 @@ def check_1_cyclic_plcp_and_clipped_yl():
                 cyc_cnt = len(yl_ints)
                 if cyc_cnt >= 2 and yl_ints[0][0] == 0 and yl_ints[-1][1] == n:
                     cyc_cnt -= 1
-                assert cyc_cnt <= r, f"cyc_cnt={cyc_cnt} > r={r}"
+                assert cyc_cnt <= r - 1, f"cyc_cnt={cyc_cnt} > r-1={r-1}"
                 max_yl_cyc_minus_r = max(max_yl_cyc_minus_r, cyc_cnt - r)
                 pairs_checked += 1
 
+    # Explicit regression for Lemma 1(1) index alignment: PLCP[p] > PLCP[(p-1)%n] - 1 => ISA[p] is a run head
+    sa_aab, isa_aab, bwt_aab, _, plcp_aab = oracle_cyclic_bwt_sa_lcp(b"aab")
+    run_heads_aab = {x for x in range(3) if x == 0 or bwt_aab[x] != bwt_aab[x - 1]}
+    assert plcp_aab[0] > plcp_aab[2] - 1 and isa_aab[0] in run_heads_aab and isa_aab[2] not in run_heads_aab
+
     print(
-        f"[Check 1 PASS] Cyclic PLCP, terminal-gap injection (<= r), and O(r) clipped Y_L: "
+        f"[Check 1 PASS] Cyclic PLCP, terminal-gap injection (<= r-1), and O(r) clipped Y_L: "
         f"{words_checked} primitive binary words (n=2..10), {pairs_checked} (word, L) pairs; "
         f"max |terminals|/r = {max_term_ratio:.3f}, max (|Y_L|_cyc - r) = {max_yl_cyc_minus_r}."
     )
@@ -641,7 +675,7 @@ def check_2_seam_and_run_end_obstructions():
                 continue
             sa, isa, bwt, lcp, plcp = res
             ends = oracle_bwt_run_ends(bwt, sa)
-            for L in range(2, n):
+            for L in range(1, n):
                 classes, cur = [], []
                 for x in range(n):
                     if x == 0 or lcp[x] < L:
@@ -1001,14 +1035,16 @@ def check_6_rle1_4zeta_and_obstructions():
         for L in (1, 2, 3, 4, 6, 8):
             if L >= n:
                 continue
-            # 6a) Output-byte universality (all L >= 1) and exit-state synchronization (all L >= 3)
+            # 6a) Per-step & output-byte universality (all L >= 1) and exit-state synchronization (all L >= 3)
             for p in range(n - L + 1):
                 if p not in b_rle1_set:
                     w = T[p:p + L]
-                    actual_out = b"".join(outputs[p:p + L])
+                    actual_steps = outputs[p:p + L]
+                    actual_out = b"".join(actual_steps)
                     actual_exit = exit_st[p + L - 1]
-                    bot_out, bot_exit = rle1_word_eval(w, (None, 0))
-                    assert actual_out == bot_out
+                    bot_steps, bot_exit = rle1_word_eval_steps(w, (None, 0))
+                    assert actual_steps == bot_steps
+                    assert actual_out == b"".join(bot_steps)
                     if L >= 3:
                         assert actual_exit == bot_exit
                     clean_windows_checked += 1
@@ -1039,6 +1075,7 @@ def check_6_rle1_4zeta_and_obstructions():
                     assert out_clean[p] == (cmin_true, cid_true, isa[p])
                     if p not in b_rle1_set and cmin_true < p:
                         q = cmin_true
+                        assert outputs[q:q + L] == outputs[p:p + L]
                         assert b"".join(outputs[q:q + L]) == b"".join(outputs[p:p + L])
                         if L >= 3:
                             assert exit_st[q + L - 1] == exit_st[p + L - 1]
@@ -1050,12 +1087,16 @@ def check_6_rle1_4zeta_and_obstructions():
                         clean_pairs_iff_checked += 1
         streams_checked += 1
 
-    # 6c) Witness 1: Minimum-position poisoning (ordinary, n=10, L=2, and L=4)
+    # 6c) Witness 1: Minimum-position poisoning (valid n=10 L=2 & L=4, plus canonical n=10 L=2)
     T_p2 = bytes([2, 2, 2, 2, 1, 2, 1, 2, 1, 1])
     outs, _, _, cpos, _ = oracle_rle1_decode(T_p2)
     assert cpos == [4]
     assert T_p2[3:5] == T_p2[5:7] == T_p2[7:9] == bytes([2, 1])
     assert b"".join(outs[3:5]) == bytes([2, 2]) != bytes([2, 1]) == b"".join(outs[5:7]) == b"".join(outs[7:9])
+    sa_p2 = oracle_cyclic_bwt_sa_lcp(T_p2)[0]
+    b_p2 = {j - d for j in cpos for d in range(4) if j - d >= 0}
+    cls_p2 = [sa_p2[x] for x in range(len(T_p2)) if (T_p2[sa_p2[x]:] + T_p2[:sa_p2[x]])[:2] == bytes([2, 1])]
+    assert min(cls_p2) == 3 and min(p for p in cls_p2 if p not in b_p2) == 5
 
     T_p4 = bytes([2, 2, 2, 2, 1, 2, 1, 3, 2, 1, 2, 1, 3, 2, 1, 2, 1, 3])
     outs4, _, _, cpos4, _ = oracle_rle1_decode(T_p4)
@@ -1063,36 +1104,74 @@ def check_6_rle1_4zeta_and_obstructions():
     assert T_p4[3:7] == T_p4[8:12] == T_p4[13:17] == bytes([2, 1, 2, 1])
     assert b"".join(outs4[3:7]) == bytes([2, 2, 2, 1]) != bytes([2, 1, 2, 1]) == b"".join(outs4[8:12]) == b"".join(outs4[13:17])
 
-    # 6d) Witness 2: Sharp exit-state non-synchronization at L=2 outside B_RLE1
+    T_p2_canon = bytes([2, 2, 2, 2, 1, 3, 2, 1, 2, 1])
+    outs_c, _, _, cpos_c, _ = oracle_rle1_decode(T_p2_canon)
+    assert rle1_encode_canonical(b"".join(outs_c)) == T_p2_canon
+    assert cpos_c == [4]
+    assert T_p2_canon[3:5] == T_p2_canon[6:8] == T_p2_canon[8:10] == bytes([2, 1])
+    assert b"".join(outs_c[3:5]) == bytes([2, 2]) != bytes([2, 1]) == b"".join(outs_c[6:8]) == b"".join(outs_c[8:10])
+    sa_pc = oracle_cyclic_bwt_sa_lcp(T_p2_canon)[0]
+    b_pc = {j - d for j in cpos_c for d in range(4) if j - d >= 0}
+    cls_pc = [sa_pc[x] for x in range(len(T_p2_canon)) if (T_p2_canon[sa_pc[x]:] + T_p2_canon[:sa_pc[x]])[:2] == bytes([2, 1])]
+    assert min(cls_pc) == 3 and min(p for p in cls_pc if p not in b_pc) == 6
+
+    # 6d) Witness 2: Sharp exit-state non-synchronization at L=2 outside B_RLE1 (canonical)
     T_l2 = bytes([2, 1, 1, 2, 1, 1, 1, 2])
     outs_l2, ent_l2, ext_l2, cpos_l2, _ = oracle_rle1_decode(T_l2)
+    assert rle1_encode_canonical(b"".join(outs_l2)) == T_l2
     assert cpos_l2 == []  # B_RLE1 is EMPTY!
     assert T_l2[1:3] == T_l2[5:7] == bytes([1, 1])
-    assert b"".join(outs_l2[1:3]) == b"".join(outs_l2[5:7]) == bytes([1, 1])
+    assert outs_l2[1:3] == outs_l2[5:7] == [b"\x01", b"\x01"]
     assert ext_l2[2] == (1, 2) != (1, 3) == ext_l2[6]
 
-    # 6e) Witness 3: Unbounded left-context parity obstruction (period-5 stream 1^{5k})
+    T_00 = bytes([0, 0])
+    outs_00, _, ext_00, cpos_00, _ = oracle_rle1_decode(T_00)
+    assert rle1_encode_canonical(b"".join(outs_00)) == T_00 and cpos_00 == []
+    assert outs_00[0:1] == outs_00[1:2] == [b"\x00"] and ext_00[0] == (0, 1) != (0, 2) == ext_00[1]
+
+    # 6e) Witness 3: Unbounded left-context parity obstruction (valid 1^{5k}2 and canonical 255^{5k}2)
     for d in (5, 15, 50):
-        T_par = bytes([1] * (5 * ((d // 5) + 4)) + [2])
+        k_blk = (d // 5) + 4
+        T_par = bytes([1] * (5 * k_blk) + [2])
         _, ent_par, _, _, _ = oracle_rle1_decode(T_par)
         p1 = 5 * ((d // 5) + 2) + 4  # count byte: state (1, 4)
         p2 = p1 - 1                  # 4th literal: state (1, 3)
         assert T_par[p1 - d:p1] == T_par[p2 - d:p2] == bytes([1] * d)
         assert ent_par[p1] == (1, 4) and ent_par[p2] == (1, 3)
 
-    # 6f) Witness 4: Accidental trigger-equals-clean (B_RLE1 is sufficient-complement, not necessary)
+        T_par_c = bytes([255] * (5 * k_blk) + [2])
+        outs_pc, ent_pc, _, _, _ = oracle_rle1_decode(T_par_c)
+        assert rle1_encode_canonical(b"".join(outs_pc)) == T_par_c
+        assert T_par_c[p1 - d:p1] == T_par_c[p2 - d:p2] == bytes([255] * d)
+        assert ent_pc[p1] == (255, 4) and ent_pc[p2] == (255, 3)
+
+    # 6f) Witness 4: Accidental trigger-equals-clean and canonical trigger-regime interior-cut split
     T_acc = bytes([1, 1, 1, 1, 1, 2, 1, 2])
     outs_acc, _, ext_acc, cpos_acc, _ = oracle_rle1_decode(T_acc)
+    assert rle1_encode_canonical(b"".join(outs_acc)) == T_acc
     assert cpos_acc == [4]  # q=4 is IN B_RLE1 (count byte with count=1 for byte 1)
     assert T_acc[4:6] == T_acc[6:8] == bytes([1, 2])
-    assert b"".join(outs_acc[4:6]) == b"".join(outs_acc[6:8]) == bytes([1, 2])
+    assert outs_acc[4:6] == outs_acc[6:8] == [b"\x01", b"\x02"]
     assert ext_acc[5] == ext_acc[7] == (2, 1)
+
+    T_cut = bytes([0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1])
+    outs_cut, ent_cut, ext_cut, cpos_cut, offs_cut = oracle_rle1_decode(T_cut)
+    assert rle1_encode_canonical(b"".join(outs_cut)) == T_cut
+    assert cpos_cut == [4, 9]
+    b_cut = {j - d for j in cpos_cut for d in range(4) if j - d >= 0}
+    assert 3 in b_cut and 9 in b_cut  # both positions are excluded by B_RLE1
+    assert T_cut[3:6] == T_cut[9:12] == bytes([0, 0, 1])
+    assert ent_cut[3] == (0, 3) and ent_cut[9] == (1, 4)
+    assert b"".join(outs_cut[3:6]) == b"".join(outs_cut[9:12]) == bytes([0, 1])
+    assert ext_cut[5] == ext_cut[11] == (1, 1)
+    assert outs_cut[3:6] == [b"\x00", b"", b"\x01"] != [b"", b"\x00", b"\x01"] == outs_cut[9:12]
+    assert (offs_cut[4] - offs_cut[3]) == 1 != 0 == (offs_cut[10] - offs_cut[9])
 
     print(
         f"[Check 6 PASS] RLE1 4*zeta theorem & obstructions: {streams_checked} valid RLE1 streams, "
-        f"{clean_windows_checked} clean windows (L in {{1,2,3,4,6,8}}, exit-sync L>=3), "
+        f"{clean_windows_checked} clean windows (per-step L in {{1,2,3,4,6,8}}, exit-sync L>=3), "
         f"{clean_pairs_iff_checked} clean decoded-non-overlap iff + m_clean Rauzy checks; "
-        f"all 4 witnesses (poisoning L=2/L=4, L=2 exit-split, period-5 unbounded context, trigger==clean) verified."
+        f"all 4 witnesses + canonical/interior-cut boundary checks verified."
     )
 
 

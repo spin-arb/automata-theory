@@ -1,9 +1,9 @@
-[Check 1 PASS] Cyclic PLCP, terminal-gap injection (<= r), and O(r) clipped Y_L: 1964 primitive binary words (n=2..10), 15818 (word, L) pairs; max |terminals|/r = 0.900, max (|Y_L|_cyc - r) = -1.
+[Check 1 PASS] Cyclic PLCP, terminal-gap injection (<= r-1), and O(r) clipped Y_L: 1964 primitive binary words (n=2..10), 15818 (word, L) pairs; max |terminals|/r = 0.900, max (|Y_L|_cyc - r) = -1.
 [Check 2 PASS] Primary-seam exactness (35620 non-wrapping queries); binary minimality n=7 proved for Mode A (aaabaab, L=2, I(ab)=[3,4]) and Mode B (ababbab, L=2, I(ba)=[3,4,5], run-ends [3,4] min SA=4 vs interior rank 5 SA=1); Mode C verified across 32 (k, L) instances (k=1..8, L in {2,4,8,16}).
 [Check 3 PASS] M_RT algebraic laws: 2197 associativity triples, identity & shift-automorphism checks, and 1755 O(1) affine-shift power checks ALL EXACT.
 [Check 4 PASS] Sparse O(r)-input tropical Rauzy exactness: 6908 exhaustive binary (word, L) pairs (n=2..9) + 40 repetitive byte blocks ALL EXACT (n<=8 elementary steps=18144 vs n<=9 acc phases=48746).
 [Check 5 PASS] Grammar-boundary invariance on RePair SLP of |T|=38 (L=4): 2 ordinary copies paired across distinct parse-tree boundary signatures (e.g. w='xaxa' at q=0 sig=(0, 2, 1, 2, 0) -> p=4 sig=(0, 1, 0, 0, 2)).
-[Check 6 PASS] RLE1 4*zeta theorem & obstructions: 1000 valid RLE1 streams, 125177 clean windows (L in {1,2,3,4,6,8}, exit-sync L>=3), 23947 clean decoded-non-overlap iff + m_clean Rauzy checks; all 4 witnesses (poisoning L=2/L=4, L=2 exit-split, period-5 unbounded context, trigger==clean) verified.
+[Check 6 PASS] RLE1 4*zeta theorem & obstructions: 1000 valid RLE1 streams, 125177 clean windows (per-step L in {1,2,3,4,6,8}, exit-sync L>=3), 23947 clean decoded-non-overlap iff + m_clean Rauzy checks; all 4 witnesses + canonical/interior-cut boundary checks verified.
 [Check 7] Apples-to-apples comparison on sparse writer marks (stride 8, ordinary copies q <= p - L):
   corpus         n    r   r/n zeta  L  |M|  P0/r  ph/r |  runEnd     k=1     k=2     k=4    m(C)  mClean |  xGram
   ---------------------------------------------------------------------------------------------------------------
@@ -15,4 +15,4 @@
   rle1_rich   2486  118 0.047   22 16  309  1.52  5.03 |   13.3%   53.7%   71.8%   79.3%   83.2%   81.9% |  82.5%
 [Check 7 PASS] All frozen comparison assertions passed (100% exactness, P0<=3r+2*zeta+3, strict dominance at fixed L).
 
-ALL 7 FROZEN CHECKS PASSED in 6.18s.
+ALL 7 FROZEN CHECKS PASSED in 6.27s.
