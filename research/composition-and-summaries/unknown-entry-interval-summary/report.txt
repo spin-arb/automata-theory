@@ -32,6 +32,7 @@
   q=4 k=4: |M_byte|=718 (formula=718, max_w=14, idems=86, r2_idems=64); |M_len|=613 (formula=613, max_w=14, idems=68, r2_idems=49)
   q=5 k=2: |M_byte|=357 (formula=357, max_w=8, idems=87, r2_idems=70); |M_len|=265 (formula=265, max_w=8, idems=59, r2_idems=46)
   Mutual independence verified (q=2,k=4): 010 vs 0010 share constant exit (0, 1) with non-constant length diffs (1, 1, 1, 0, 1, 1, 1, 1, 1); 1^n has constant length n yet 5 distinct exits.
+  Table specialization (q=256, k=4): |M_byte|=2626306, |M_len|=2103301
 === C3: Weighted output-length interval summary & counter-rank dichotomy ===
   q=2 k=4 v=(0, 1): 1022 words & 1284 splits match closed-form nf & composition
   q=3 k=4 v=(0, 1, 2): 1092 words & 4923 splits match closed-form nf & composition
@@ -61,5 +62,6 @@
   (ii) Trapped nonzero cycle: unrestricted=unbounded, valid-exit F={0,1,4}=bounded (B*=0)
   (iii) Zero-weight nontrivial cycle: bounded, exact B*=3 achieved on u*=(0,)
   (iv) Unbounded spread with rank-1 counter: pair-cycle dW=1 (unbounded spread), yet L(u)=|u|*(2,1) (1 counter)
+  (v) Asymmetric F_pairs={(0,1)} negative-only cycle: dW=-1 (unsigned spread unbounded, signed B*=0)
 === C6: Cross-check fuzzing on 500 seeded random Z-weighted automata ===
   500 random automata: 100% agreement between linear-time SCC algorithm and Bellman-Ford (unbounded=335, bounded=158, empty=7); 100 bounded instances brute-force checked up to length 5.

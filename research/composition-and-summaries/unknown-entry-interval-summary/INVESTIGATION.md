@@ -64,6 +64,15 @@ Turn the founding bounded-run-length (RLE1) boundary-state and cut-cocycle pilot
 - **C5 (Necessity counterexamples):** PASS on all 4 minimal weighted automata (unreachable nonzero cycle, trapped/non-co-reachable nonzero cycle, nontrivial zero-weight cycle with $B^* = 3$, and unbounded spread with rank-1 non-uniform counter $L(u) = |u|(2, 1)$).
 - **C6 (Fuzz cross-check):** PASS on 500 seeded random $\mathbb{Z}$-weighted automata: 100% agreement between the linear-time SCC-potential algorithm and Bellman-Ford (335 unbounded, 158 bounded, 7 empty), plus brute-force verification up to length 5 on 100 bounded instances.
 
+### Run 2 (2026-12-09, independent second-reader check): `python3 research/composition-and-summaries/unknown-entry-interval-summary/check.py`
+- Independently re-read all proofs, closed-form formulas, and verification suites C1–C6 across all three library records (`run-length-escape-transducer.md`, `unknown-entry-interval-summaries.md`, `unbounded-hypothetical-output-difference.md`).
+- Confirmed soundness of all main theorems, minimal state counts, monoid cardinalities, Green's-relation and idempotent formulas, normal-form composition, rank-2 witness family, constant-$v$ $\Delta c \in \{0, 1\}$ invariant, Tarjan SCC-potential algorithm, cycle decomposition, and condensation-DAG DP.
+- Caught and corrected two concrete defects (Rule B4/C4):
+  1. In `library/constructions/unknown-entry-interval-summaries.md` (Section 1 table), $|M_{\mathrm{len}}(256, 4)| = 2(4^2)(256^2) + 6(4)(256) + 5 = 2{,}103{,}301$ had been entered as `2,101,253` (off by $2048 = 8 \times 256$). Fixed and guarded with a regression assertion in `check_c2`.
+  2. In `library/laws/unbounded-hypothetical-output-difference.md` (Statement 1), tightened the `iff` wording to state explicitly that $B^*(R, F_{\mathrm{pairs}}) = \infty$ requires a strictly positive-weight cycle ($\Delta W(C) > 0$), which equals $\Delta W(C) \ne 0$ when $F_{\mathrm{pairs}}$ is swap-symmetric; added regression `(v)` in `check_c5` witnessing an asymmetric $F_{\mathrm{pairs}} = \{(0, 1)\}$ negative-only cycle (`dW = -1`, signed $B^* = 0 < \infty$, unsigned $\sup |W(p, u) - W(p', u)| = \infty$).
+- Updated `standing` of all three records to `checked` and refreshed `report.txt` byte-for-byte.
+
 ### Disposition
-All frozen obligations C1–C6 passed; all three standalone records (`library/structures/run-length-escape-transducer.md`, `library/constructions/unknown-entry-interval-summaries.md`, `library/laws/unbounded-hypothetical-output-difference.md`) and `findings.tsv` are complete and ready for integration.
+All frozen obligations C1–C6 and second-reader regressions passed; all three standalone records (`library/structures/run-length-escape-transducer.md`, `library/constructions/unknown-entry-interval-summaries.md`, `library/laws/unbounded-hypothetical-output-difference.md`) and `findings.tsv` are checked and ready for integration.
+
 

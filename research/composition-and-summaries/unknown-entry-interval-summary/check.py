@@ -542,6 +542,12 @@ def check_c2():
         f"  Mutual independence verified (q=2,k=4): 010 vs 0010 share constant exit {states_b[e1[0]]} "
         f"with non-constant length diffs {diffs}; 1^n has constant length n yet 5 distinct exits."
     )
+    # Regression for q=256, k=4 table specialization (second-reader check):
+    q256, k4 = 256, 4
+    m_byte_256 = 2 * k4 * (k4 + 1) * q256 * q256 + (4 * k4 + 3) * q256 + 2
+    m_len_256 = 2 * k4 * k4 * q256 * q256 + 6 * k4 * q256 + 5
+    assert m_byte_256 == 2_626_306 and m_len_256 == 2_103_301
+    lines.append(f"  Table specialization (q=256, k=4): |M_byte|={m_byte_256}, |M_len|={m_len_256}")
     return lines
 
 
@@ -1382,6 +1388,20 @@ def check_c5():
             _, l1 = run_automaton(delta_iv, weight_iv, 1, w)
             assert (l0, l1) == (2 * L, L)
     lines.append("  (iv) Unbounded spread with rank-1 counter: pair-cycle dW=1 (unbounded spread), yet L(u)=|u|*(2,1) (1 counter)")
+
+    # (v) Swap-symmetry necessity for signed B* vs unsigned sup |W(p, u) - W(p', u)| (second-reader regression):
+    # State 0 loops with weight 1, state 1 loops with weight 2, asymmetric F_pairs = {(0, 1)}.
+    # Only pair (0, 1) is co-reachable with self-loop dW = -1 < 0: unsigned spread is unbounded,
+    # while signed B*(R, {(0, 1)}) = sup_{n>=0} (-n) = 0 < infinity.
+    delta_v = [[0], [1]]
+    weight_v = [[1], [2]]
+    Fp_asym = {(0, 1)}
+    res_v = analyse_hypothetical_differences(delta_v, weight_v, [0, 1], Fp_asym)
+    verify_analysis_result(delta_v, weight_v, [0, 1], Fp_asym, res_v)
+    assert res_v["status"] == "unbounded" and res_v["cycle_delta_weight"] == -1
+    signed_vals = [run_automaton(delta_v, weight_v, 0, (0,) * n)[1] - run_automaton(delta_v, weight_v, 1, (0,) * n)[1] for n in range(10)]
+    assert max(signed_vals) == 0 and signed_vals[-1] == -9
+    lines.append("  (v) Asymmetric F_pairs={(0,1)} negative-only cycle: dW=-1 (unsigned spread unbounded, signed B*=0)")
     return lines
 
 
