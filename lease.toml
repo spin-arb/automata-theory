@@ -11,4 +11,4 @@ question = "For deterministic additive-weight finite-state transducers (with RLE
 draws_on = ["sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"]
 checkpoint = "wfst-affine-sampling"
 base = "d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"
-released = false
+released = true
