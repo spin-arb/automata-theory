@@ -1,14 +1,14 @@
-id = "transducers-and-sequential-functions--wheeler-copy-certificate-transducer"
+id = "transducers-and-sequential-functions--wfst-affine-grammar-separation"
 holder = "agy"
-instance = "8593e43e1b8e3d85"
-session = "d42b394a16ad"
-claimed_at = "2026-12-09T02:42:03+00:00"
-expires = "2026-12-09T06:42:03+00:00"
-owned_paths = ["research/transducers-and-sequential-functions/wheeler-copy-certificate-transducer/", "library/constructions/wheeler-copy-certificate-transducer.md", "library/derivations/rle1-output-certificate-hierarchy.md", "library/realisations/wheeler_copy_cert_check.py"]
-mechanisms = ["wheeler-copy-cert:exact-transducer-equivalence-hierarchy-and-past-obstruction", "wheeler-copy-cert:prefix-class-vs-k-local-sweep-acquisition-and-seam-laws"]
+instance = "5bfe7dc1c5b56003"
+session = "a8128d054ced"
+claimed_at = "2026-12-09T02:42:23+00:00"
+expires = "2026-12-09T06:42:23+00:00"
+owned_paths = ["research/transducers-and-sequential-functions/wfst-affine-grammar-separation/", "library/laws/wfst-affine-grammar-separation.md", "library/realisations/wfst_affine_grammar_separation_check.py"]
+mechanisms = ["wfst-sampling:twinned-access-split", "wfst-sampling:rle1-alphabet-free-slp-oracle", "wfst-sampling:bad-stretch-two-channel-leakage"]
 programmes = ["transducers-and-sequential-functions"]
-question = "For fixed copy length L on a primitive cyclic word with explicit primary seam and sparse writer marks, establish the exact transducer output-byte copy-certificate equivalence hierarchy on a Wheeler length-L prefix class (encoded, BWT-letter, count-flag+prev, output-length, exact output-byte, per-step, composable, entering-state), prove the unbounded-past Wheeler-coherence obstruction and exact minimal extra RLE1 entering-state tag, and characterize minimal witness obstructions for run-end-only source discovery, sparse-mark completeness, and acquisition separation vs the k-local run-boundary neighbour sweep across differing grammar boundaries, with exhaustive checkers."
-draws_on = ["docs/REMIT.md@59fc83c845025389be4217f1f0f03446e13afea7", "library/README.md@59fc83c845025389be4217f1f0f03446e13afea7", "sources/registry.tsv@59fc83c845025389be4217f1f0f03446e13afea7"]
-checkpoint = "work/wheeler-copy-certificate-transducer"
+question = "Extending library/laws/weighted-transducer-affine-sampling.md for deterministic additive-weight FSTs (with RLE1 as worked example): (1) prove the sharp State-Aware vs State-Blind cut-access separation on strictly twinned (zero-holonomy, strictly positive weight) transducers (O(1) potential lookup vs Omega(n) affine-periodic lower bound at r=O(log n), 0 KK-runs) and verify the twinned RLE1 swap sub-monoid; (2) prove an unconditional Omega(n) arbitrary-period affine lower bound inside RLE1 itself via an 8-byte Thue morphism at r=O(log n), paired with an exact O(g) alphabet-independent (5-class, <=12 words/rule) annotated-SLP offset oracle answering cut offsets and decoder states in O(h)=O(log n) time charging all lookup costs; and (3) resolve the bad-stretch-only grammar interpolation question via two-channel leakage obstructions (positional spacing and unmarked state transport) and the exact active-skeleton grammar closure."
+draws_on = ["sources/registry.tsv@59fc83c845025389be4217f1f0f03446e13afea7", "docs/REMIT.md@59fc83c845025389be4217f1f0f03446e13afea7", "library/laws/weighted-transducer-affine-sampling.md@59fc83c845025389be4217f1f0f03446e13afea7"]
+checkpoint = "work/wfst-affine-grammar-separation"
 base = "59fc83c845025389be4217f1f0f03446e13afea7"
 released = false
