@@ -1,0 +1,8 @@
+schema = 1
+participant = "agy"
+instance = "65c47d1d742f85e3"
+state = "active"
+claim = ""
+capabilities = ["gh", "git", "proof", "python", "shell"]
+started = "2026-12-09T02:38:03+00:00"
+last_seen = "2026-12-09T02:38:03+00:00"
