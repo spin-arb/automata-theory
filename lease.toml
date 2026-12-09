@@ -1,0 +1,14 @@
+id = "monoids-and-congruences--shared-prefix-left-kernel-rank-collapse"
+holder = "agy"
+instance = "963d73329182bea7"
+session = "bc7276257132"
+claimed_at = "2026-12-09T02:31:26+00:00"
+expires = "2026-12-09T06:31:26+00:00"
+owned_paths = ["research/monoids-and-congruences/shared-prefix-left-kernel-rank-collapse/", "library/laws/shared-prefix-left-multiplier-kernel.md", "library/laws/shared-prefix-left-multiplier-kernel.toml", "library/derivations/rle1-rank-trichotomy-shared-prefix-collapse.md", "library/derivations/rle1-rank-trichotomy-shared-prefix-collapse.toml"]
+mechanisms = ["shared-prefix-monoid:fibrewise-left-multiplier-kernel", "shared-prefix-monoid:rle1-rank-trichotomy-payload-collapse", "shared-prefix-monoid:non-cancellative-prepend-and-nesting-laws"]
+programmes = ["monoids-and-congruences"]
+question = "For weighted sequential transducers over an arbitrary (possibly non-cancellative) monoid M acting on shared-prefix families U*V_1,...,U*V_k, determine the exact minimal child congruence ker(L_{U,E}) via fibrewise left-multiplier quotients, prove exact prepend-survival and non-invariant weight-annihilation obstructions, characterize nested shared-rule rank/depth asymmetry, prove the exact {1,2,5} rank trichotomy and O(1) child-payload collapse for parameterized RLE1 (4q+1 and 3q+2 models), and verify the four-tier separation between decoder-action equivalence and right-end induction construction moves."
+draws_on = ["docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "composition-and-summaries--shared-prefix-transducer-actions@0b3feab634ad5c5fba66fef69eb5ca766f1199de", "transducers-and-sequential-functions--shared-prefix-obstructions-and-checker"]
+checkpoint = "work/shared-prefix-left-kernel-rank-collapse"
+base = "d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"
+released = false
