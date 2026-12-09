@@ -1,0 +1,67 @@
+=== C1: Minimal streaming states of T_{q, k, v} ===
+  q=2 k=2 v=(0, 1): byte(valid/stream)=5/5 (kq+1=5), len(valid/stream/total)=4/4/4 ((k-1)q+2=4)
+  q=2 k=3 v=(0, 1): byte(valid/stream)=7/7 (kq+1=7), len(valid/stream/total)=6/6/6 ((k-1)q+2=6)
+  q=2 k=4 v=(0, 1): byte(valid/stream)=9/9 (kq+1=9), len(valid/stream/total)=8/8/8 ((k-1)q+2=8)
+  q=3 k=2 v=(0, 1, 2): byte(valid/stream)=7/7 (kq+1=7), len(valid/stream/total)=5/5/5 ((k-1)q+2=5)
+  q=3 k=3 v=(0, 1, 2): byte(valid/stream)=10/10 (kq+1=10), len(valid/stream/total)=8/8/8 ((k-1)q+2=8)
+  q=3 k=4 v=(0, 1, 2): byte(valid/stream)=13/13 (kq+1=13), len(valid/stream/total)=11/11/11 ((k-1)q+2=11)
+  q=4 k=2 v=(0, 1, 2, 3): byte(valid/stream)=9/9 (kq+1=9), len(valid/stream/total)=6/6/6 ((k-1)q+2=6)
+  q=4 k=3 v=(0, 1, 2, 3): byte(valid/stream)=13/13 (kq+1=13), len(valid/stream/total)=10/10/10 ((k-1)q+2=10)
+  q=4 k=4 v=(0, 1, 2, 3): byte(valid/stream)=17/17 (kq+1=17), len(valid/stream/total)=14/14/14 ((k-1)q+2=14)
+  q=5 k=4 v=(0, 1, 2, 3, 4): byte(valid/stream)=21/21 (kq+1=21), len(valid/stream/total)=17/17/17 ((k-1)q+2=17)
+  const v=0 (q=2, k=4): byte(valid/stream)=8/8, len(valid/total)=8/8
+  const v=1 (q=2, k=4): byte(valid/stream)=8/9, len(valid/total)=8/1
+  const v=2 (q=2, k=4): byte(valid/stream)=8/9, len(valid/total)=8/8
+  const v=0 (q=3, k=4): byte(valid/stream)=11/11, len(valid/total)=11/11
+  const v=1 (q=3, k=4): byte(valid/stream)=11/13, len(valid/total)=11/1
+  const v=2 (q=3, k=4): byte(valid/stream)=11/13, len(valid/total)=11/11
+  const v=0 (q=3, k=3): byte(valid/stream)=8/8, len(valid/total)=8/8
+  const v=1 (q=3, k=3): byte(valid/stream)=8/10, len(valid/total)=8/1
+  const v=2 (q=3, k=3): byte(valid/stream)=8/10, len(valid/total)=8/8
+  General proof separating words verified on all 91 pairs for (q=4, k=4)
+  Block-atomic refusal obstruction verified on (01)^n for n=1..8 (8 distinct residuals)
+=== C2: Exact closed interval state-change monoids M_byte(q, k) and M_len(q, k) ===
+  q=2 k=2: |M_byte|=72 (formula=72, max_w=10, idems=24, r2_idems=16); |M_len|=61 (formula=61, max_w=9, idems=20, r2_idems=13)
+  q=2 k=3: |M_byte|=128 (formula=128, max_w=14, idems=30, r2_idems=20); |M_len|=113 (formula=113, max_w=13, idems=26, r2_idems=17)
+  q=2 k=4: |M_byte|=200 (formula=200, max_w=18, idems=36, r2_idems=24); |M_len|=181 (formula=181, max_w=17, idems=32, r2_idems=21)
+  q=3 k=2: |M_byte|=143 (formula=143, max_w=8, idems=41, r2_idems=30); |M_len|=113 (formula=113, max_w=8, idems=31, r2_idems=22)
+  q=3 k=3: |M_byte|=263 (formula=263, max_w=11, idems=50, r2_idems=36); |M_len|=221 (formula=221, max_w=11, idems=40, r2_idems=28)
+  q=3 k=4: |M_byte|=419 (formula=419, max_w=14, idems=59, r2_idems=42); |M_len|=365 (formula=365, max_w=14, idems=49, r2_idems=34)
+  q=4 k=2: |M_byte|=238 (formula=238, max_w=8, idems=62, r2_idems=48); |M_len|=181 (formula=181, max_w=8, idems=44, r2_idems=33)
+  q=4 k=3: |M_byte|=446 (formula=446, max_w=11, idems=74, r2_idems=56); |M_len|=365 (formula=365, max_w=11, idems=56, r2_idems=41)
+  q=4 k=4: |M_byte|=718 (formula=718, max_w=14, idems=86, r2_idems=64); |M_len|=613 (formula=613, max_w=14, idems=68, r2_idems=49)
+  q=5 k=2: |M_byte|=357 (formula=357, max_w=8, idems=87, r2_idems=70); |M_len|=265 (formula=265, max_w=8, idems=59, r2_idems=46)
+  Mutual independence verified (q=2,k=4): 010 vs 0010 share constant exit (0, 1) with non-constant length diffs (1, 1, 1, 0, 1, 1, 1, 1, 1); 1^n has constant length n yet 5 distinct exits.
+  Table specialization (q=256, k=4): |M_byte|=2626306, |M_len|=2103301
+=== C3: Weighted output-length interval summary & counter-rank dichotomy ===
+  q=2 k=4 v=(0, 1): 1022 words & 1284 splits match closed-form nf & composition
+  q=3 k=4 v=(0, 1, 2): 1092 words & 4923 splits match closed-form nf & composition
+  q=2 k=3 v=(0, 3): 1022 words & 1284 splits match closed-form nf & composition
+  q=3 k=3 v=(2, 2, 2): 1092 words & 4923 splits match closed-form nf & composition
+  Random associativity (q=8, k=4, random v in 0..255): 10000 triples exact
+  Rank-2 witness verified for k=2 (v[b]=0, v[d]=7): W1 base=3 + (7)*e_1, W2=9*1 (both unmerged and merged exit (b,1))
+  Rank-2 witness verified for k=3 (v[b]=0, v[d]=7): W1 base=5 + (7)*e_2, W2=10*1 (both unmerged and merged exit (b,1))
+  Rank-2 witness verified for k=4 (v[b]=0, v[d]=7): W1 base=7 + (7)*e_3, W2=11*1 (both unmerged and merged exit (b,1))
+  Rank-2 witness verified for k=5 (v[b]=0, v[d]=7): W1 base=9 + (7)*e_4, W2=12*1 (both unmerged and merged exit (b,1))
+=== C4: Pair-cycle criterion on T_{q, k, v} (unrestricted, valid-exit, same-exit) ===
+  non-const q=2 k=4 v=(0, 1): unrestricted:u=00001111(dW=-1,ce=[0, 4]); valid-exit:u=00001111(dW=-1,ce=[0, 4]); same-valid-exit:u=00001111(dW=-1,ce=[0, 4])
+  non-const q=3 k=4 v=(0, 1, 2): unrestricted:u=2111100002222(dW=-1,ce=[0, 1, 5, 9]); valid-exit:u=2111100002222(dW=-1,ce=[0, 1, 5, 9]); same-valid-exit:u=2111100002222(dW=-1,ce=[0, 1, 5, 9])
+  non-const q=4 k=4 v=(0, 1, 2, 3): unrestricted:u=3333000002222(dW=1,ce=[0, 4, 8, 9]); valid-exit:u=3333000002222(dW=1,ce=[0, 4, 8, 9]); same-valid-exit:u=3333000002222(dW=1,ce=[0, 4, 8, 9])
+  non-const q=2 k=3 v=(0, 2): unrestricted:u=000111(dW=-2,ce=[0, 3]); valid-exit:u=000111(dW=-2,ce=[0, 3]); same-valid-exit:u=000111(dW=-2,ce=[0, 3])
+  non-const q=2 k=2 v=(1, 5): unrestricted:u=0011(dW=-4,ce=[0, 2]); valid-exit:u=0011(dW=-4,ce=[0, 2]); same-valid-exit:u=0011(dW=-4,ce=[0, 2])
+  const q=2 k=4 v=0: BOUNDED exact B*=1 in all 3 regimes (same-exit witness=11100000)
+  const q=2 k=4 v=1: BOUNDED exact B*=0 in all 3 regimes (same-exit witness=)
+  const q=2 k=4 v=2: BOUNDED exact B*=1 in all 3 regimes (same-exit witness=100000)
+  const q=2 k=4 v=5: BOUNDED exact B*=4 in all 3 regimes (same-exit witness=100000)
+  const q=3 k=4 v=0: BOUNDED exact B*=1 in all 3 regimes (same-exit witness=22200000)
+  const q=3 k=4 v=3: BOUNDED exact B*=2 in all 3 regimes (same-exit witness=200000)
+  const q=3 k=3 v=4: BOUNDED exact B*=3 in all 3 regimes (same-exit witness=20000)
+  const q=2 k=2 v=7: BOUNDED exact B*=6 in all 3 regimes (same-exit witness=0110)
+=== C5: Necessity counterexamples (reachability, co-reachability, zero-weight cycle, 1-counter drift) ===
+  (i) Unreachable nonzero cycle: all-states=unbounded, reachable R={0,1}=bounded (B*=0)
+  (ii) Trapped nonzero cycle: unrestricted=unbounded, valid-exit F={0,1,4}=bounded (B*=0)
+  (iii) Zero-weight nontrivial cycle: bounded, exact B*=3 achieved on u*=(0,)
+  (iv) Unbounded spread with rank-1 counter: pair-cycle dW=1 (unbounded spread), yet L(u)=|u|*(2,1) (1 counter)
+  (v) Asymmetric F_pairs={(0,1)} negative-only cycle: dW=-1 (unsigned spread unbounded, signed B*=0)
+=== C6: Cross-check fuzzing on 500 seeded random Z-weighted automata ===
+  500 random automata: 100% agreement between linear-time SCC algorithm and Bellman-Ford (unbounded=335, bounded=158, empty=7); 100 bounded instances brute-force checked up to length 5.
