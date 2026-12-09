@@ -1,14 +1,14 @@
-id = "transducers-and-sequential-functions--wfst-affine-period-collapse-and-cover"
+id = "transducers-and-sequential-functions--wfst-affine-bit-bounds-and-inversion"
 holder = "agy"
-instance = "592d3985918dac37"
-session = "f19b3aea1036"
-claimed_at = "2026-12-09T02:44:11+00:00"
-expires = "2026-12-09T10:44:33+00:00"
-owned_paths = ["research/transducers-and-sequential-functions/wfst-affine-period-collapse-and-cover/", "library/laws/wfst-affine-period-collapse-and-minimal-cover.md", "library/realisations/wfst_affine_period_collapse_check.py"]
-mechanisms = ["wfst-affine-quotient:rank-period-collapse-and-moore-minimality", "wfst-affine-cover:optimal-greedy-dp-and-rle1-phase-budget"]
+instance = "9ca4244f46576a46"
+session = "3305a6545061"
+claimed_at = "2026-12-09T02:46:14+00:00"
+expires = "2026-12-09T10:46:14+00:00"
+owned_paths = ["research/transducers-and-sequential-functions/wfst-affine-bit-bounds-and-inversion/", "library/laws/wfst-affine-bit-bounds-and-bwt-cochain.md", "library/constructions/wfst-output-offset-inversion.md", "library/realisations/wfst_affine_bit_bounds_and_inversion_check.py"]
+mechanisms = ["wfst-affine-bounds:multi-stretch-bit-and-comparison-lower-bounds", "wfst-affine-bounds:bwt-suspension-boundary-cochain-and-zero-excess", "wfst-affine-bounds:output-offset-inversion-and-rle1-floor-inverse"]
 programmes = ["transducers-and-sequential-functions"]
-question = "For deterministic additive-weight finite-state transducers (with bzip2 RLE1 as worked example), prove the rank-bounded affine-period collapse theorem (mu <= k_u, h <= max(k_u, floor(k_u/2)*ceil(k_u/2)), same-cycle zero-slope cancellation, and the rank-2 trichotomy forcing mu <= 1 and h = 1 whenever K != 0), derive the exact RLE1 collapse to mu <= 2 (sharp at u=ab), h in {1,2,5}, and K != 0 => (mu <= 1, h = 1) for all alphabet sizes q >= 2, characterise exact minimal affine period and transient via the canonical relative-increment Moore quotient D_bar(M) with tight state-vs-increment separation witnesses and exact RLE1 quotient rigidity |D_bar(RLE1_q)| = 9q^2 + 9q + 3, and prove greedy optimality for bounded-period multi-stretch affine coverings alongside exact space-vs-lookup tradeoffs and entry-phase multiplicity bounds."
-draws_on = ["sources/registry.tsv@3db3af159eba169653ac0c216ec282725454514d", "library/laws/weighted-transducer-affine-sampling.md@3db3af159eba169653ac0c216ec282725454514d"]
-base = "3db3af159eba169653ac0c216ec282725454514d"
+question = "For deterministic additive-weight finite-state transducers (with bzip2 RLE1 as worked example), establish: (1) exact information-theoretic bit lower bounds (Omega(M log(L/M)) bits) and comparison-model probe lower bounds (ceil(log_2 M)) charging stretch endpoint encoding and stretch/lap location on multi-stretch chains versus O(1) arithmetic on a single known stretch; (2) the BWT-suspension Veech endpoint-cycle stratum bound (kappa <= q-1, sharp via 3q-2 surgery), letter-weight peripheral spanning, exact boundary-support formula for extra weighted cuts, and an explicit RLE1 cohomological separation witness with nonzero drift-invariant peripheral obstruction yet zero intra-run weighted excess (r_hat - r = 0); and (3) exact output-offset-to-cut inversion laws across positive, non-negative (with O(1) closed-form RLE1 unary floor inverse and zero-count plateau bounds), and signed-weight transducers."
+draws_on = ["sources/registry.tsv@0502c66654e39bcc3bf8ecaaf550abd1c00a7507", "docs/REMIT.md@0502c66654e39bcc3bf8ecaaf550abd1c00a7507", "library/laws/weighted-transducer-affine-sampling.md@0502c66654e39bcc3bf8ecaaf550abd1c00a7507"]
+checkpoint = "work/wfst-affine-bit-bounds-and-inversion"
+base = "0502c66654e39bcc3bf8ecaaf550abd1c00a7507"
 released = false
-checkpoint = "work/wfst-affine-period-collapse-and-cover"
