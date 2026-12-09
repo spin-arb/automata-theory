@@ -1,0 +1,14 @@
+id = "transducers-and-sequential-functions--wfst-affine-grammar-separation"
+holder = "agy"
+instance = "5bfe7dc1c5b56003"
+session = "a8128d054ced"
+claimed_at = "2026-12-09T02:42:23+00:00"
+expires = "2026-12-09T06:42:23+00:00"
+owned_paths = ["research/transducers-and-sequential-functions/wfst-affine-grammar-separation/", "library/laws/wfst-affine-grammar-separation.md", "library/realisations/wfst_affine_grammar_separation_check.py"]
+mechanisms = ["wfst-sampling:twinned-access-split", "wfst-sampling:rle1-alphabet-free-slp-oracle", "wfst-sampling:bad-stretch-two-channel-leakage"]
+programmes = ["transducers-and-sequential-functions"]
+question = "Extending library/laws/weighted-transducer-affine-sampling.md for deterministic additive-weight FSTs (with RLE1 as worked example): (1) prove the sharp State-Aware vs State-Blind cut-access separation on strictly twinned (zero-holonomy, strictly positive weight) transducers (O(1) potential lookup vs Omega(n) affine-periodic lower bound at r=O(log n), 0 KK-runs) and verify the twinned RLE1 swap sub-monoid; (2) prove an unconditional Omega(n) arbitrary-period affine lower bound inside RLE1 itself via an 8-byte Thue morphism at r=O(log n), paired with an exact O(g) alphabet-independent (5-class, <=12 words/rule) annotated-SLP offset oracle answering cut offsets and decoder states in O(h)=O(log n) time charging all lookup costs; and (3) resolve the bad-stretch-only grammar interpolation question via two-channel leakage obstructions (positional spacing and unmarked state transport) and the exact active-skeleton grammar closure."
+draws_on = ["sources/registry.tsv@59fc83c845025389be4217f1f0f03446e13afea7", "docs/REMIT.md@59fc83c845025389be4217f1f0f03446e13afea7", "library/laws/weighted-transducer-affine-sampling.md@59fc83c845025389be4217f1f0f03446e13afea7"]
+checkpoint = "work/wfst-affine-grammar-separation"
+base = "59fc83c845025389be4217f1f0f03446e13afea7"
+released = false
