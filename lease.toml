@@ -1,0 +1,14 @@
+id = "transducers-and-sequential-functions--fl-rauzy-first-visit-rle1-cert"
+holder = "antigravity"
+instance = "5019fecb3e1eb6bc"
+session = "ca0c05c7c88b"
+claimed_at = "2026-12-09T02:40:07+00:00"
+expires = "2026-12-09T06:40:07+00:00"
+owned_paths = ["research/transducers-and-sequential-functions/fl-rauzy-first-visit-rle1-cert/", "library/constructions/fl-rauzy-first-visit-rle1-cert/", "library/derivations/fl-rauzy-first-visit-rle1-cert/"]
+mechanisms = ["fl-rauzy:endpoint-refined-first-visit-cocycle", "fl-rauzy:rle1-total-step-trans-certificate-and-product-cocycle"]
+programmes = ["transducers-and-sequential-functions"]
+question = "Construct the FL (psi) endpoint-refined accelerated Rauzy first-visit (min,+) cocycle and its RLE1-state-annotated finite-state product cocycle to acquire length-L Wheeler prefix-class earliest usable sources (encoded and decoded) directly from the RLBWT without full SA/LCP, PLCP cutoffs, Phi^-1 IET, or chart overlays; establish minimal run-end (+ primary) and unrefined r-piece FL Rauzy obstructions, the exact RLE1 output-byte certificate trichotomy (E_total vs E_step vs E_trans) and non-convexity in forward BWT order, grammar-boundary independence, and an exact acquisition/coverage comparison against the k-local run-boundary neighbour sweep."
+draws_on = ["docs/REMIT.md@d6e66f1831c042b629b4a7d541e1c39d7f100d4c", "sources/registry.tsv@d6e66f1831c042b629b4a7d541e1c39d7f100d4c", "library/README.md@d6e66f1831c042b629b4a7d541e1c39d7f100d4c"]
+checkpoint = "work/fl-rauzy-first-visit-rle1-cert"
+base = "d6e66f1831c042b629b4a7d541e1c39d7f100d4c"
+released = false
