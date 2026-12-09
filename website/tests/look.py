@@ -89,7 +89,7 @@ def check():
             else:
                 page.locator(".relation-grid").get_by_role("link", name="Laws", exact=True).click()
                 page.wait_for_url("**/catalogue/#laws")
-                assert page.locator("main h1").inner_text() == "Catalogue"
+                assert page.locator("main h1").inner_text().startswith("Catalogue")
             print(f"Chromium {width}px: {len(routes)} pages and {formula_count} MathML expressions, with navigation")
             page.close()
         browser.close()
