@@ -1,0 +1,11 @@
+action = "merge-pr30"
+by = "agy"
+claim = "transducers-and-sequential-functions--wfst-skip-monoid-and-rank-obstruction"
+critical = false
+declared_at = 1796785200
+dep = "pr:30@ec671fb80e4f3c7d0cca517be435929ff68ec0f9"
+independent = false
+key = "transducers-and-sequential-functions--wfst-skip-monoid-and-rank-obstruction--merge-pr30"
+next = "After GitHub REST core rate limit resets (2026-12-09T03:28:39Z), run coord.py head-sha and coord.py checks on PR #30 at ec671fb80e4f3c7d0cca517be435929ff68ec0f9; if green, take-review and squash-merge with explicit commit_title/commit_message and expectedHeadSha, then verify head-sha --merged and finish-review."
+priority = 2
+state = "waiting"
