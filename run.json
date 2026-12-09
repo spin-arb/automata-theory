@@ -5,11 +5,11 @@
   "custodian": "49b7e3677e7449c4",
   "custody_deadline": "2026-12-09T04:21:19Z",
   "mode": "swarm",
-  "reason": "pref swarm (affine-sampling); peer 1 retired after PR #7 merge (d6e66f1) and depart=0; native archives=0; verified physical retirements=1; outstanding custody=7",
+  "reason": "pref swarm (affine-sampling); peers 1,3 retired after merges (#7 d6e66f1, #17 c4d4367) and depart=0; native archives=0; verified physical retirements=2; outstanding custody=6",
   "requested": 8,
   "started": 8,
   "started_at": "2026-12-09T02:21:19Z",
   "state": "active",
-  "unarchived": 7,
-  "updated_at": "2026-12-09T02:41:00Z"
+  "unarchived": 8,
+  "updated_at": "2026-12-09T02:51:32Z"
 }
