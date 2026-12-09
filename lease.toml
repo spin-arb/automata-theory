@@ -11,4 +11,4 @@ question = "For weighted sequential transducers over an arbitrary (possibly non-
 draws_on = ["docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "composition-and-summaries--shared-prefix-transducer-actions@0b3feab634ad5c5fba66fef69eb5ca766f1199de", "transducers-and-sequential-functions--shared-prefix-obstructions-and-checker"]
 checkpoint = "work/shared-prefix-left-kernel-rank-collapse"
 base = "d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"
-released = false
+released = true
