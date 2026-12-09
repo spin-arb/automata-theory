@@ -11,4 +11,4 @@ question = "Characterise shared-prefix weighted transducer reductions U*V_i alge
 draws_on = ["docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "library/README.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"]
 checkpoint = "work/shared-prefix-green-l-and-state-emission"
 base = "d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"
-released = false
+released = true
