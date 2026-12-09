@@ -5,11 +5,11 @@
   "custodian": "024156b0e0f353ce",
   "custody_deadline": "2026-12-09T04:20:33Z",
   "mode": "swarm",
-  "reason": "pref swarm (founding RLE1 reusable automata-theory records); peers 1, 3, 4 retired via verified own-clone depart (PR #3 open handed off, PR #13 merged at 3db3af159eba169653ac0c216ec282725454514d, PR #14 merged at b476d77b1ff45f49b27782b98d47c46a5337deef); native archives=0; verified terminal retirements=3; outstanding custody=2",
+  "reason": "pref swarm (founding RLE1 reusable automata-theory records, smallest composable interval summary) complete: 4 PRs merged (#13 at 3db3af15, #14 at b476d77b, #15 at f350bbc7, #16 at 0502c666), 1 PR durably handed off (#3 open at 5355caa9, merge gate coord.py checks HTTP 403 under VM token, incident 2026-12-09T023630Z-c0e3a1.md); all 5 holds released on origin and all 5 own-clone depart audits passed (exit 0); native archives=0; verified terminal retirements=5; outstanding custody=0",
   "requested": 5,
   "started": 5,
   "started_at": "2026-12-09T02:20:33Z",
-  "state": "active",
+  "state": "stopped",
   "unarchived": 5,
-  "updated_at": "2026-12-09T02:45:54Z"
+  "updated_at": "2026-12-09T02:47:31Z"
 }
