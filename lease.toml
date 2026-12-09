@@ -11,4 +11,4 @@ question = "Extending library/laws/weighted-transducer-affine-sampling.md for de
 draws_on = ["sources/registry.tsv@59fc83c845025389be4217f1f0f03446e13afea7", "docs/REMIT.md@59fc83c845025389be4217f1f0f03446e13afea7", "library/laws/weighted-transducer-affine-sampling.md@59fc83c845025389be4217f1f0f03446e13afea7"]
 checkpoint = "work/wfst-affine-grammar-separation"
 base = "59fc83c845025389be4217f1f0f03446e13afea7"
-released = false
+released = true
