@@ -1,0 +1,14 @@
+id = "transducers-and-sequential-functions--rle1-copy-cert-second-reading"
+holder = "agy"
+instance = "f8d762b43048db73"
+session = "7bd73102e844"
+claimed_at = "2026-12-09T09:17:10+00:00"
+expires = "2026-12-09T17:17:10+00:00"
+owned_paths = ["research/transducers-and-sequential-functions/rle1-copy-cert-second-reading/", "library/constructions/fl-rauzy-first-visit-rle1-cert/", "library/derivations/fl-rauzy-first-visit-rle1-cert/", "research/transducers-and-sequential-functions/fl-rauzy-first-visit-rle1-cert/"]
+mechanisms = ["fl-rauzy:rle1-total-step-trans-certificate-and-product-cocycle", "rle1-copy-cert:second-reading-and-incomparability-correction"]
+programmes = ["transducers-and-sequential-functions"]
+question = "Independent second reading of RLE1 copy-certificate equivalence relations in #22 (and comparison with #29): verify and narrow the false inclusion trans <= step (incomparability witnessed by canonical 000001111001 and 00), audit all downstream proofs and checker assertions in #22, record exact requirements for whole copy, continuation, and interior encoded cuts while preserving the valid sparse first-visit construction, and land minimal corrections and durable regressions."
+draws_on = ["1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d:library/constructions/fl-rauzy-first-visit-rle1-cert/rle1-output-certificate-and-product-cocycle.md", "b6eb7bed1739602c4c9f10d622eb4568deff076f:library/derivations/rle1-output-certificate-hierarchy.md"]
+checkpoint = "work/rle1-copy-cert-second-reading"
+base = "1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d"
+released = false
