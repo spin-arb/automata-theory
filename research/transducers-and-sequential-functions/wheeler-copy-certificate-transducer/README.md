@@ -54,3 +54,19 @@ Command run: `python3 library/realisations/wheeler_copy_cert_check.py` (standard
 4. **Suite S4 (`8-level RLE1 output-byte certificate lattice`):** Verified all universal inclusions across **98,260** state-word pairs ($\sigma = 4, L \le 4$) and verified all 9 canonical bzip2 RLE1 separation & incomparability witnesses (including the binary 13-byte canonical block `[1,1,1,1,0,0,1,0,0,0,0,0,1]` witnessing both $E_6 \setminus E_5$ at $L = 3$ and $E_4 \setminus (E_5 \cup E_6)$ at $L = 2$).
 5. **Suite S5 (`Exact Mod-5 Literal-Phase Collapse`):** Initial hypothesis predicted up to 4 literal-phase decoded output classes; exhaustive check refuted 4 and revealed the exact universal ceiling **3** governed by $k_0 \bmod 5$. Verified the exact mod-5 theorem across **829** exhaustive words ($\sigma \in \{2,3,4\}$) and **720** longer words ($k_0 \le 15$): sharp non-unary ceilings `{0: 1, 1: 2, 2: 3, 3: 3, 4: 2}`, sharp unary ceilings `{0: 1, 1: 1, 2: 2, 3: 2, 4: 2}` (composable equivalence reaches 4 iff $w$ is unary), and 612 count-to-literal accidental collisions.
 6. **Suite S6 (`Unbounded-past obstruction & Z_cnt + 3-byte law`):** Verified canonical bzip2 `255^{5k}` unbounded-past obstruction at left-context depths $d \in \{5, 10, 25, 50, 100\}$. Verified exact $Z_{\mathrm{cnt}} + 3$-byte entering-state reconstruction on **149,024** positions across **5,004** canonical RLE1 blocks (0 mismatches) and verified 3-byte sharpness on the 11-byte canonical block `[0, 1, 1, 1, 2, 0, 1, 1, 1, 1, 2]`.
+
+---
+
+## Independent Second-Reader Audit
+
+- **Reviewed commit:** `b6eb7bed1739602c4c9f10d622eb4568deff076f` (merged via PR #29 at `f5bf424fc444a0de78c4a44a967005711c66cc3e`).
+- **Verified sound:**
+  - Canonical bzip2 RLE1 encoder (`rle1_canonical_encode`, max chunk $4 + 255 = 259$) matches a standalone reference encoder across all boundary run lengths ($0..5, 254..264, 518..519$).
+  - All 11 separation/incomparability witnesses in Theorem 1 of `rle1-output-certificate-hierarchy.md` are genuinely canonical and exact; additionally confirmed canonical `000001111001` at positions `3` and `9` on `w = 001` ($E_6 \setminus E_5$, emissions `[0, "", 1]` vs `["", 0, 1]`, exit `(1, 1)`, interior cut offset delta `1` vs `0`) and canonical `00` ($E_5 \setminus E_6$).
+  - Theorem 2 (Mod-5 Literal-Phase Collapse) verified for **both** exact output ($E_4$) and composable output+exit ($E_6$) across `{0, 1, 2, 255}` and $k_0 = 1..15$, with $E_5$ confirmed to reach 4 literal classes at $k_0 \equiv 0 \pmod 5$ (`000001`).
+  - Construction 1 ($\mathrm{SA}[0]$ singleton-ramp property), Construction 2 ($q$-fold accelerated monoid power formula across shifts $-5..5$ and $q = 1..7$), and Suites S1–S6 all verified with 0 mismatches.
+- **Minimal corrections applied in follow-up:**
+  - Fixed prose index typo in Theorem 3 (`library/derivations/rle1-output-certificate-hierarchy.md`): replaced out-of-bounds `s(5k + 5 + 4 + 5k + 4)` ($10k + 13$) with `s(1 + (5k + 1) + 3 + (5k + 4)) = s(10k + 9)` matching `wheeler_copy_cert_check.py`.
+  - Updated stale Suite S5 module docstring line in `wheeler_copy_cert_check.py` and added durable regressions for `comp_by_m` constancy on the non-unary mod-5 partitions, $E_5$ 4-class contrast, canonical `000001111001` / `00` witnesses, and the $q$-fold accelerated monoid power formula.
+  - Added explicit operational breakdown in `rle1-output-certificate-hierarchy.md` distinguishing whole copy ($E_4$ + $D(q) < D(p)$ in overlap mode), continuation ($E_6$), and interior encoded cut offsets ($E_5$).
+
