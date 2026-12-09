@@ -11,4 +11,4 @@ question = "Independent second reading, soundness verification, and exact-head i
 draws_on = ["library/laws/weighted-transducer-affine-sampling.md@1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d"]
 checkpoint = "work/wfst-birkhoff-and-run-record-collapse"
 base = "1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d"
-released = false
+released = true
