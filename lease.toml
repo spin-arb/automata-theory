@@ -1,14 +1,14 @@
-id = "automata-foundations--shared-prefix-rank-spectrum"
+id = "order-and-geometry--floor-fragmentation-trichotomy"
 holder = "agy"
-instance = "dd774a0389187b48"
-session = "3a063fff2eda"
-claimed_at = "2026-12-09T02:30:11+00:00"
-expires = "2026-12-09T08:30:11+00:00"
-owned_paths = ["research/automata-foundations/shared-prefix-rank-spectrum/", "library/laws/shared-prefix-rank-ideals-and-kernel-floor.md", "library/derivations/rle1-rank-spectrum-and-shared-prefix-collapse.md"]
-mechanisms = ["shared-prefix-transducer:rank-ideals-and-minimal-kernel-floor", "rle1-automaton:exact-rank-spectrum-1-2-5-and-regular-characterization", "shared-prefix-transducer:non-resetting-vs-synchronizing-payload-collapse"]
-programmes = ["automata-foundations"]
-question = "Characterise shared-prefix weighted transducer payload savings r(U)=|Im(delta_U)| via two-sided rank ideals I_k and the minimal ideal K(T) of the transition monoid T, prove the exact {1,2,5} rank spectrum and regular characterization for both RLE1 automata (3q+2 length and 4q+1 byte) with exhaustive checks, establish the Im-inclusion vs Green L-preorder gap via a minimal 3-state counterexample, and separate rank-1 synchronizing decoder-action collapse from future construction-move equivalence."
-draws_on = ["docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "composition-and-summaries--shared-prefix-transducer-actions@0b3feab634ad5c5fba66fef69eb5ca766f1199de", "transducers-and-sequential-functions--shared-prefix-obstructions-and-checker"]
-checkpoint = "work/shared-prefix-rank-spectrum"
+instance = "a9ac88acc9d8fa36"
+session = "1ecff4e17c92"
+claimed_at = "2026-12-09T02:30:17+00:00"
+expires = "2026-12-09T06:30:17+00:00"
+owned_paths = ["research/order-and-geometry/floor-fragmentation-trichotomy/", "library/laws/coloured-finite-convex-refinement.md", "library/laws/floor-fragmentation-trichotomy.md", "library/derivations/rle-convex-coarsening-and-head-spine.md", "library/laws/fragmentation-vs-colex-width.md", "library/constructions/floor-fragmentation-trichotomy-checker/"]
+mechanisms = ["fragmentation:coloured-finite-chi-criterion", "fragmentation:floor-growth-trichotomy-and-order-invariance", "fragmentation:rle-convex-coarsening-and-head-spine", "fragmentation:colex-width-separation"]
+programmes = ["order-and-geometry"]
+question = "Turn the founding fragmentation-growth, convex-coarsening, and co-lex-width leads into standalone reusable automata-theory records usable without bzip2 knowledge, reconciling against newer mibz2 journal results (14:01Z-15:07Z): (1) prove and exhaustively verify the coloured minimal-automaton iff criterion for finite convex refinement |chi|; (2) prove the complete-floor fragmentation growth trichotomy (Theta(1), Theta(d^m), Theta(rho^d)) via the productive subgraph and order-invariance of exponential growth and degree-within-1; (3) prove the finest convex coarsening collapse and linear palindromic head-spine law (2(q-1)d-q+2 vs exponential tail/full fragmentation) for the abstract m-run escape evaluation (pilot m=4); (4) prove the two-way separation between fragmentation Gamma and co-lexicographic width with explicit minimal witnesses and a standalone checker."
+draws_on = ["docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "docs/campaigns/2026-12-08.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"]
+checkpoint = "work/floor-fragmentation-trichotomy"
 base = "d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"
 released = false
