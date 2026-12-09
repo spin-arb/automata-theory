@@ -16,6 +16,22 @@ PREFIX = "/automata-theory"
 routes = {"", "/sources/", "/catalogue/"}
 routes.update(f"/{slug}/" for slug in CONCEPTS)
 routes.update(f"/{record.page.removesuffix('.md')}/" for record in RECORDS.values())
+# The outermost elements past the right edge that no scrolling or clipping box contains.
+OVERFLOWING = """() => {
+  const edge = window.innerWidth + 1;
+  const contained = (element) => {
+    for (let a = element.parentElement; a && a !== document.body; a = a.parentElement) {
+      if (getComputedStyle(a).overflowX !== "visible") return true;
+    }
+    return false;
+  };
+  return [...document.body.querySelectorAll("*")]
+    .filter((e) => e.getBoundingClientRect().right > edge && !contained(e)
+      && e.parentElement.getBoundingClientRect().right <= edge)
+    .slice(0, 5)
+    .map((e) => `${e.tagName.toLowerCase()}.${[...e.classList].join(".")} `
+      + `${Math.round(e.getBoundingClientRect().right)}px: ${e.textContent.trim().slice(0, 80)}`);
+}"""
 # A law reached through the sidebar on narrow screens: the first in navigation order.
 LAW_SLUG, LAW = min(((slug, c) for slug, c in CONCEPTS.items() if section_of(c) == "Laws"),
                     key=lambda item: item[1]["label"].lower())
@@ -55,7 +71,8 @@ def check():
                 formulas = page.locator(".arithmatex")
                 assert formulas.count() == formulas.locator("math").count(), (width, route)
                 formula_count += formulas.count()
-                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), (width, route)
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), (
+                    width, route, page.evaluate(OVERFLOWING))
                 assert not failures, (width, route, failures)
                 if screenshots and width != 320 and route in {"", "/catalogue/", f"/{LAW_SLUG}/"}:
                     name = route.strip("/").replace("/", "-") or "home"
