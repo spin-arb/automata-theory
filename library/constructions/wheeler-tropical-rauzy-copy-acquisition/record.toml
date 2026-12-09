@@ -1,0 +1,31 @@
+id = "wheeler-tropical-rauzy-copy-acquisition"
+kind = "construction"
+standing = "independently-proved"
+evidence = [
+  "library/constructions/wheeler-tropical-rauzy-copy-acquisition/README.md",
+  "library/laws/wheeler-tropical-rauzy-copy-acquisition/README.md",
+  "research/composition-and-summaries/wheeler-tropical-rauzy-copy-acquisition/verify_wheeler_tropical.py",
+  "research/composition-and-summaries/wheeler-tropical-rauzy-copy-acquisition/report.txt",
+]
+notation = "Primitive cyclic T[0..n-1] anchored at primary seam 0; BWT run count r; Phi^-1 IET (<=r+2 pieces); terminal-gap connections with low-end clipped residuals min(L, Y_e); resettable-tropical monoid M_RT; RLE1 count-byte set Z (|Z|=zeta) and seam-trigger set B_RLE1 (|B_RLE1|<=4*zeta)."
+statement = "One accelerated-phase weighted Rauzy induction over Phi^-1 carrying the 5-tuple resettable-tropical monoid M_RT acquires exact (ISA[p], c_L(p), m(C_L(p))) and RLE1 clean-source m_clean(C_L(p)) for all sparse writer marks p in M in O(r + zeta + |M|) space using only O(r) low-end L-clipped residuals min(L, Y_e), with O(1) closed-form accelerated-phase evaluation and zero full SA/LCP or chart overlays."
+hypotheses = [
+  "T in Sigma^n is a primitive cyclic word (n >= 2) with primary seam at physical index 0",
+  "Fixed copy length L in {1, ..., n-1}",
+  "For RLE1 output-byte certificates, T is a valid bzip2 RLE1 stream starting at (bot, 0) and not ending at run == 4",
+]
+sources = [
+  "appendens/exp@c90ffe52222528f1523a02a92bc271a3bc1ae80a:2026/12/mus-staircase.md#post-6..10",
+  "lmmx/mibz2@5a0146ee89a5aa7a59e857f7fbfb3a1baee21568:docs/journal/2026-12-08-exchange/2225-chatgpt.md",
+  "lmmx/mibz2@5a0146ee89a5aa7a59e857f7fbfb3a1baee21568:docs/journal/2026-12-08-exchange/2225-claude.md",
+  "lmmx/mibz2@5a0146ee89a5aa7a59e857f7fbfb3a1baee21568:docs/journal/2026-12-08-exchange/0029-chatgpt.md",
+  "lmmx/mibz2@5a0146ee89a5aa7a59e857f7fbfb3a1baee21568:docs/journal/2026-12-08-exchange/0029-claude.md",
+  "mibz2-rle1-pilot",
+  "mibz2-cut-cocycle",
+  "mibz2-routing-spelling",
+]
+dependencies = [
+  "docs/REMIT.md",
+  "sources/registry.tsv",
+  "library/laws/wheeler-tropical-rauzy-copy-acquisition/README.md",
+]
