@@ -11,4 +11,4 @@ question = "Construct the exact 4-integer tropical reset-min monoid over Phi^-1 
 draws_on = ["docs/REMIT.md@16b3266a59a7e5a920115bcfd2295afb428b6863", "sources/registry.tsv@16b3266a59a7e5a920115bcfd2295afb428b6863", "library/README.md@16b3266a59a7e5a920115bcfd2295afb428b6863"]
 checkpoint = "work/phi-inv-tropical-prefix-class-monoid"
 base = "16b3266a59a7e5a920115bcfd2295afb428b6863"
-released = false
+released = true
