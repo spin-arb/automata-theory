@@ -11,4 +11,4 @@ question = "For deterministic additive-weight finite-state transducers (with gen
 draws_on = ["sources/registry.tsv@280333654aadf81612c01f49ff45d167b223550c", "docs/REMIT.md@280333654aadf81612c01f49ff45d167b223550c", "library/laws/weighted-transducer-affine-sampling.md@280333654aadf81612c01f49ff45d167b223550c"]
 checkpoint = "work/wfst-birkhoff-and-run-record-collapse"
 base = "280333654aadf81612c01f49ff45d167b223550c"
-released = false
+released = true
