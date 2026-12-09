@@ -1,14 +1,14 @@
-id = "composition-and-summaries--wfst-localisation-and-uniform-mean"
+id = "composition-and-summaries--phi-inv-tropical-prefix-class-monoid"
 holder = "agy"
-instance = "bc72fd5899a06ee5"
-session = "994083b56286"
-claimed_at = "2026-12-09T02:37:39+00:00"
-expires = "2026-12-09T06:37:39+00:00"
-owned_paths = ["research/composition-and-summaries/wfst-localisation-and-uniform-mean/", "library/laws/wfst-localisation-and-uniform-mean.md", "library/realisations/wfst_localisation_and_uniform_mean_check.py"]
-mechanisms = ["wfst-localisation:closed-walk-union-and-slp-bound", "wfst-cohomology:uniform-cycle-mean-affine-criterion"]
+instance = "e1e3b5083b54b428"
+session = "19d342397060"
+claimed_at = "2026-12-09T02:37:47+00:00"
+expires = "2026-12-09T06:37:47+00:00"
+owned_paths = ["research/composition-and-summaries/phi-inv-tropical-prefix-class-monoid/", "library/constructions/phi-inv-tropical-prefix-class-monoid.md", "library/laws/wheeler-prefix-class-copy-and-rle1-certificate.md", "library/realisations/phi_inv_tropical_prefix_class_checker.py"]
+mechanisms = ["phi-inv-monoid:tropical-prefix-class-reset-cocycle", "phi-inv-monoid:rle1-output-certificate-and-sweep-comparison"]
 programmes = ["composition-and-summaries"]
-question = "For deterministic additive-weight finite-state transducers across multi-stretch LF adjacency chains (with RLE1 as worked example), prove the closed-walk-union localisation theorem (exact <=P retained intervals and <=P-1 uncovered marked edges per chain, both sharp, giving O(Pr + |Q|g_B) single-state grammar reconstruction with explicit stretch/coordinate lookup cost separation), prove the uniform-cycle-mean affine-collapse iff criterion and 3-rung cohomological classification on pair-graph SCCs (covering aperiodic affine drift without period tables), establish the 4-run Fibonacci separation between Rung-1 O(1) collapse and Rung-2 Omega(log m) RLSLP increment-grammar lower bounds, and classify RLE1 SCCs and cyclic-seam/primary-row sensitivity."
-draws_on = ["sources/registry.tsv@16b3266a59a7e5a920115bcfd2295afb428b6863", "docs/REMIT.md@16b3266a59a7e5a920115bcfd2295afb428b6863"]
-checkpoint = "work/wfst-localisation-and-uniform-mean"
+question = "Construct the exact 4-integer tropical reset-min monoid over Phi^-1 weighted Rauzy induction (refined by low-end clipped-residual cutoffs Y_L) to recover length-L Wheeler prefix-class IDs and global earliest non-wrapping sources across arbitrary grammar boundaries at sparse writer marks; determine exact primary-seam rules, minimal run-end failure witnesses, exact extra RLE1 output-byte certificate data and obstructions, and acquisition comparison against the 2k-neighbour run-boundary sweep."
+draws_on = ["docs/REMIT.md@16b3266a59a7e5a920115bcfd2295afb428b6863", "sources/registry.tsv@16b3266a59a7e5a920115bcfd2295afb428b6863", "library/README.md@16b3266a59a7e5a920115bcfd2295afb428b6863"]
+checkpoint = "work/phi-inv-tropical-prefix-class-monoid"
 base = "16b3266a59a7e5a920115bcfd2295afb428b6863"
 released = false
