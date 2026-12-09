@@ -1,0 +1,99 @@
+=== CHECK 1: Transducer agreement (scalar vs Q_{4q+1} vs Q_{3q+2}) ===
+  q=2: PASS (2047 whole words up to len 10; 567 (state, word) pairs)
+  q=3: PASS (1093 whole words up to len 6; 4732 (state, word) pairs)
+=== CHECK 2: Exact reachable-exit poset R(q) = {delta_U(Q) : U in A^+} ===
+  q=2: PASS | Q_{4q+1}: |R|=21 (10q+1), ranks={5: 2, 2: 10, 1: 9}, Hasse=30 (15q), max_rep=7 | Q_{3q+2}: |R|=19 (8q+3), ranks={5: 2, 2: 9, 1: 8}, Hasse=28 (13q+2), max_rep=7
+  q=3: PASS | Q_{4q+1}: |R|=31 (10q+1), ranks={5: 3, 2: 15, 1: 13}, Hasse=45 (15q), max_rep=7 | Q_{3q+2}: |R|=27 (8q+3), ranks={5: 3, 2: 13, 1: 11}, Hasse=41 (13q+2), max_rep=7
+  q=4: PASS | Q_{4q+1}: |R|=41 (10q+1), ranks={5: 4, 2: 20, 1: 17}, Hasse=60 (15q), max_rep=7 | Q_{3q+2}: |R|=35 (8q+3), ranks={5: 4, 2: 17, 1: 14}, Hasse=54 (13q+2), max_rep=7
+  q=5: PASS | Q_{4q+1}: |R|=51 (10q+1), ranks={5: 5, 2: 25, 1: 21}, Hasse=75 (15q), max_rep=7 | Q_{3q+2}: |R|=43 (8q+3), ranks={5: 5, 2: 21, 1: 17}, Hasse=67 (13q+2), max_rep=7
+=== CHECK 3: Exact 3x3 prepend rank-collapse law for rank(P * U) ===
+  Q_{4q+1}, q=2, len 1..6: PASS (15876 pairs); (r_P, r_U -> r_PU) counts:
+    (1, 1 -> 1): 6724
+    (1, 2 -> 1): 2624
+    (1, 5 -> 1): 984
+    (2, 1 -> 1): 2624
+    (2, 2 -> 1): 796
+    (2, 2 -> 2): 228
+    (2, 5 -> 1): 156
+    (2, 5 -> 2): 228
+    (5, 1 -> 1): 984
+    (5, 2 -> 1): 156
+    (5, 2 -> 2): 228
+    (5, 5 -> 2): 72
+    (5, 5 -> 5): 72
+  Q_{4q+1}, q=3, len 1..4: PASS (14400 pairs); (r_P, r_U -> r_PU) counts:
+    (1, 1 -> 1): 5184
+    (1, 2 -> 1): 2592
+    (1, 5 -> 1): 864
+    (2, 1 -> 1): 2592
+    (2, 2 -> 1): 1128
+    (2, 2 -> 2): 168
+    (2, 5 -> 1): 288
+    (2, 5 -> 2): 144
+    (5, 1 -> 1): 864
+    (5, 2 -> 1): 288
+    (5, 2 -> 2): 144
+    (5, 5 -> 2): 96
+    (5, 5 -> 5): 48
+  Q_{4q+1}, q=2, all 441 poset-representative pairs: PASS
+  Q_{4q+1}, q=3, all 961 poset-representative pairs: PASS
+  Q_{4q+1}, q=4, all 1681 poset-representative pairs: PASS
+  Q_{3q+2}, q=2, len 1..6: PASS (15876 pairs); (r_P, r_U -> r_PU) counts:
+    (1, 1 -> 1): 6724
+    (1, 2 -> 1): 2624
+    (1, 5 -> 1): 984
+    (2, 1 -> 1): 2624
+    (2, 2 -> 1): 796
+    (2, 2 -> 2): 228
+    (2, 5 -> 1): 156
+    (2, 5 -> 2): 228
+    (5, 1 -> 1): 984
+    (5, 2 -> 1): 156
+    (5, 2 -> 2): 228
+    (5, 5 -> 2): 72
+    (5, 5 -> 5): 72
+  Q_{3q+2}, q=3, len 1..4: PASS (14400 pairs); (r_P, r_U -> r_PU) counts:
+    (1, 1 -> 1): 5184
+    (1, 2 -> 1): 2592
+    (1, 5 -> 1): 864
+    (2, 1 -> 1): 2592
+    (2, 2 -> 1): 1128
+    (2, 2 -> 2): 168
+    (2, 5 -> 1): 288
+    (2, 5 -> 2): 144
+    (5, 1 -> 1): 864
+    (5, 2 -> 1): 288
+    (5, 2 -> 2): 144
+    (5, 5 -> 2): 96
+    (5, 5 -> 5): 48
+  Q_{3q+2}, q=2, all 361 poset-representative pairs: PASS
+  Q_{3q+2}, q=3, all 729 poset-representative pairs: PASS
+  Q_{3q+2}, q=4, all 1225 poset-representative pairs: PASS
+=== CHECK 4: Restricted right-congruence, separation closure cl_T(R), cross-phase transfer ===
+  Q_{3q+2}, q=2: PASS — cl(R) == R constructively proved for all 19 reachable exit sets!
+  Q_{3q+2}, q=3: PASS — cl(R) == R constructively proved for all 27 reachable exit sets!
+  Q_{4q+1} (length weight), q=2: PASS — cl(R) == R U {(c,4)} when R has a pending state, else R (all 21 sets)!
+  Q_{4q+1} (length weight), q=3: PASS — cl(R) == R U {(c,4)} when R has a pending state, else R (all 31 sets)!
+  Cross-phase transfer (Q_{3q+2}, q=2): PASS (57 inclusion pairs sound; 304 non-inclusion pairs separated)
+=== CHECK 5: Cross-byte {P, I} bridge dichotomy (Q_{3q+2} length vs Q_{4q+1} bytes) ===
+  U1=100000, U2=011111: PASS | Q_{3q+2} R1=R2={I, P} (exact length reuse); Q_{4q+1} R1={(0,4), I} != R2={(1,4), I}, V=1 bytes (0,) != (1,)
+=== CHECK 6: Joint image-kernel compression of rank-5 RLE1 phases ===
+  q=2, len 1..6: PASS (126 non-b children <=2 values with fixed (4,1) kernel; 228 multi-letter children reproduced by 2-counter (r mod 5, A, B; N, D))
+  q=3, len 1..5: PASS (726 non-b children <=2 values with fixed (4,1) kernel; 1044 multi-letter children reproduced by 2-counter (r mod 5, A, B; N, D))
+=== CHECK 7: Minimal global action-vs-word and local-vs-global collision witnesses ===
+  q=2 shortest global Phi_len collision: 01001 vs 01101 (lens 5, 5)
+  q=2 shortest local-only collision on rank-5 C_0 (U=0, breaks under U'=1): 1001 vs 1101 (lens 4, 4)
+  q=2 shortest local-only collision on rank-2 {I,(1,1)} (U=01, breaks under U'=10): 0001 vs 0101 (lens 4, 4)
+  q=3 shortest global Phi_len collision: 0102 vs 0112 (lens 4, 4)
+  q=3 shortest local-only collision on rank-5 C_0 (U=0, breaks under U'=1): 102 vs 112 (lens 3, 3)
+  q=3 shortest local-only collision on rank-2 {I,(1,1)} (U=01, breaks under U'=10): 0002 vs 0012 (lens 4, 4)
+=== CHECK 8: Nested RLE1 phase-rule witnesses & non-left-cancellative contrast ===
+  8a. Right-extension collapse (U=01, |R_U|=2, 4 children, Y=011): PASS (2 hops, 2 entries)
+  8b. Same-prefix left-extension X=1 * (U=01 V_i): PASS (rank drops 5,2 -> 1 at (1,1); 1 scalar entry per child, 2 hops)
+  8c. Rank-5 outer X=0 over 3 distinct rank-2 inner prefixes: PASS (each V_i needs 2 tight entries at 3 hops, while flattened Phi(U_i V_i)|_{C_0} has >=3 distinct values and 3 distinct kernels)
+  8d. Non-left-cancellative W=({0,1}, max, 0): PASS (b !=_{R_a} c yet Phi(ab) == Phi(ac) on all Q)
+=== CHECK 9 (stricter addition): Non-trivial separation closure for state I in Q_{3q+2} ===
+  9a. q=2 witness 0001111101 vs 1111010101: PASS (identical on all 6 states Q\{I,P}; separates I: 10 vs 9, and P: 9 vs 10)
+  9b/c. Non-trivial closure verified: I in cl(Q\{I}) (q=2, len<=7) and I in cl({(0,1),(1,1),(2,1)}) (q=3, len<=5): PASS
+
+ALL 9 CHECKS PASSED.
