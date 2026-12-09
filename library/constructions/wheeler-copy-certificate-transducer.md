@@ -9,7 +9,7 @@
   - $L \in \{1, \dots, n-1\}$: fixed copy length; $I_L(w) = \{x \in [0, n) : T^{(\mathrm{SA}[x])}[0..L) = w\}$: Wheeler length-$L$ prefix class; $C_L(p)$: 0-based class identifier of $\mathrm{ISA}[p]$.
   - $Y_L = \{p \in [0, n) : \mathrm{PLCP}[p] < L\}$: class-start indicator in text coordinates.
   - $M \subseteq [0, n)$: sparse set of writer marks; $M_{\mathrm{run+prim}}$: union of $\{0\}$ with all cyclic/linear BWT run heads, run tails, and rank endpoints $0, n-1$.
-- **standing:** Proved mathematically and checked exhaustively across finite domains (`wheeler_copy_cert_check.py`, Suites S1–S3, 0 mismatches).
+- **standing:** `proved` and `checked` (independently second-read and exhaustively verified across finite domains in `wheeler_copy_cert_check.py`, Suites S1–S3, 0 mismatches; including the $\mathrm{SA}[0]$ singleton-ramp property and $q$-fold accelerated monoid power formula).
 - **statement:** On a primitive cyclic block $T$ with explicit primary seam and fixed copy length $L$:
   1. Unfiltered cyclic class minima $q_{\min}(I_L(w)) = \min_{x \in I_L(w)} \mathrm{SA}[x]$ are automatically seam-safe for every linear target $p \in [0, n-L]$ and decide both overlap-allowing and ordinary encoded-byte copy discovery across arbitrary incompatible grammar boundaries.
   2. A sparse mark set $M$ is overlap-complete iff $M \supseteq M_{\min}(L) := \{q_{\min}(I_L(w)) : |I_L^{\mathrm{lin}}(w)| \ge 2\}$; BWT run-end plus primary positions $M_{\mathrm{run+prim}}$ fail by two distinct minimal $n=7$ binary obstructions (empty class intersection and branching-class interior minimum), identifying $q_{\min}(I_L(w))$ as the exact missing aggregate.

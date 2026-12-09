@@ -17,9 +17,9 @@ Standard library Python 3 only. Verifies six suites:
   S4. Exact 8-level RLE1 output-byte copy-certificate lattice (E0..E7), with
       exhaustive state-pair containment verification and canonical bzip2 RLE1
       block witnesses for every strict separation and incomparability.
-  S5. Exact relative entry-tag collapse theorem on I_L(w): literal-phase
-      threshold m_eff >= 4 - min(k_0, L-1), sharp class count in {1,2,3,4}
-      independent of alphabet size, and exact count-to-literal collision census.
+  S5. Exact Mod-5 Literal-Phase Collapse Theorem on I_L(w): universal decoded-output
+      ceiling 3 governed by k_0 mod 5 (both E4 and E6 on non-unary w; composable unary=4;
+      E5 contrast reaching 4), and exact count-to-literal collision census.
   S6. Canonical bzip2 RLE1 unbounded-past Wheeler-coherence obstruction
       (255^{5k} family, arbitrary left-context depth d), and exact sufficiency
       and 3-byte sharpness of count-byte marks Z_cnt + capped 3-byte left run.
@@ -646,9 +646,29 @@ def suite_s3():
         r_cyc = sum(1 for x in range(len(word)) if bwt[x] != bwt[(x - 1) % len(word)])
         sep_results.append((k, L, m, len(word), r_cyc, wheeler_hits))
 
+    # 4) Verify closed-form q-fold accelerated monoid power formula across cut patterns and shifts
+    for length in range(1, 5):
+        for cut_pat in product((False, True), repeat=length):
+            base = monoid_id()
+            for idx_p, is_c in enumerate(cut_pat):
+                base = monoid_mul(base, monoid_step(100 + 7 * idx_p, is_c))
+            ln_b, y_b, pre_b, suf_b = base
+            for delta in (-5, -1, 0, 1, 5):
+                for q in range(1, 8):
+                    direct = monoid_id()
+                    for j in range(q):
+                        direct = monoid_mul(direct, monoid_shift(base, j * delta))
+                    if y_b == 0:
+                        sh = min(0, (q - 1) * delta)
+                        closed = (q * ln_b, 0, pre_b + sh, suf_b + sh)
+                    else:
+                        closed = (q * ln_b, q * y_b, pre_b, suf_b + (q - 1) * delta)
+                    assert direct == closed, f"Accelerated monoid power mismatch: {direct} != {closed}"
+
     print(
         f"[S3 PASS] Low-end clipped Y_L & tropical Phi^-1 Rauzy exact on {checked} (word,L) pairs; "
-        f"high-end obstruction verified; ternary k-local separation family F_{{k,L,m}} verified: {sep_results}."
+        f"high-end obstruction verified; accelerated q-fold monoid power exact; "
+        f"ternary k-local separation family F_{{k,L,m}} verified: {sep_results}."
     )
 
 
@@ -764,9 +784,31 @@ def suite_s4():
     #   Same W1: enc = [1,1,2,1,1], q=0 (cyclic prev=1), p=3 (prev=2), L=2, w=[1,1]
     assert d1["E4"] and not d1["E1"]
 
+    # Second-reader regression: 12-byte canonical E6 \ E5 witness demonstrating interior encoded cut
+    # offset divergence despite equal total output AND equal exit state:
+    #   raw = 0^4 + 1^4 + 0 + 1 => enc = [0,0,0,0,0,1,1,1,1,0,0,1], w=[0,0,1] at q=3 and p=9
+    enc_12 = bytes([0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1])
+    assert enc_12 == rle1_canonical_encode(bytes([0] * 4 + [1] * 4 + [0, 1]))
+    d3_12 = evaluate_predicates(enc_12, 3, 9, 3)
+    assert d3_12["E6"] and not d3_12["E5"]
+    st_12, outs_12 = rle1_trace(enc_12)
+    assert outs_12[3:6] == [bytes([0]), b"", bytes([1])]
+    assert outs_12[9:12] == [b"", bytes([0]), bytes([1])]
+    assert st_12[6] == st_12[12] == (1, 1)
+    assert len(outs_12[3]) == 1 and len(outs_12[9]) == 0  # interior cut after step 0: offset delta 1 != 0
+
+    # Second-reader regression: canonical 00 converse failure (E5 \ E6)
+    enc_00 = bytes([0, 0])
+    assert is_canonical_rle1(enc_00)
+    o00_a, t00_a, ex00_a = rle1_eval(None, enc_00)
+    o00_b, t00_b, ex00_b = rle1_eval((0, 1), enc_00)
+    assert o00_a == o00_b and t00_a == t00_b and ex00_a != ex00_b
+    d2_000 = evaluate_predicates(bytes([0, 0, 0]), 0, 1, 2)
+    assert d2_000["E5"] and not d2_000["E6"]
+
     print(
         f"[S4 PASS] 8-level RLE1 lattice verified across {pair_checks} state-word pairs; "
-        f"all 9 canonical bzip2 RLE1 separation & incomparability witnesses verified."
+        f"all canonical bzip2 RLE1 separation, incomparability, and interior-cut witnesses verified."
     )
 
 
@@ -841,12 +883,15 @@ def suite_s5():
                     assert len(set(comp_by_m.values())) == 4  # composable equivalence DOES have 4 classes!
                     max_unary_by_r[r] = max(max_unary_by_r[r], n_dist)
                 else:
-                    # Non-unary case: must refine PARTITIONS_NON_UNARY[r]
+                    # Non-unary case: both E4 (output) and E6 (composable) must coarsen PARTITIONS_NON_UNARY[r]
                     part = PARTITIONS_NON_UNARY[r]
                     for block in part:
                         vals = {out_by_m[m] for m in block}
-                        assert len(vals) == 1, f"Mod-5 collapse failed on {list(w)} r={r} block={block}"
+                        assert len(vals) == 1, f"Mod-5 output collapse failed on {list(w)} r={r} block={block}"
+                        cvals = {comp_by_m[m] for m in block}
+                        assert len(cvals) == 1, f"Mod-5 composable collapse failed on {list(w)} r={r} block={block}"
                     assert n_dist <= len(part)
+                    assert len(set(comp_by_m.values())) <= len(part)
                     max_non_unary_by_r[r] = max(max_non_unary_by_r[r], n_dist)
 
                 # Count-to-literal accidental collisions
@@ -869,13 +914,24 @@ def suite_s5():
                 for tail_len in (0, 1, 4):
                     tail = bytes(rng.choice([0, 1, 2, 3, 255]) for _ in range(tail_len))
                     w = bytes([a] * k0 + [c]) + tail
-                    out_by_m = {m: rle1_eval(None if m == 0 else (a, m), w)[1] for m in range(4)}
+                    eval_by_m = {m: rle1_eval(None if m == 0 else (a, m), w) for m in range(4)}
+                    out_by_m = {m: eval_by_m[m][1] for m in range(4)}
+                    comp_by_m = {m: (eval_by_m[m][1], eval_by_m[m][2]) for m in range(4)}
                     for block in part:
                         assert len({out_by_m[m] for m in block}) == 1
+                        assert len({comp_by_m[m] for m in block}) == 1
                     n_dist = len(set(out_by_m.values()))
                     assert n_dist <= len(part)
+                    assert len(set(comp_by_m.values())) <= len(part)
                     max_non_unary_by_r[r] = max(max_non_unary_by_r[r], n_dist)
                     longer_checked += 1
+
+    # Contrast regression: E5 (per-step output equality) does NOT obey Theorem 2's ceiling-3 collapse
+    # (on w = [0,0,0,0,0,1], k0 = 5 == 0 mod 5, all 4 literal phases agree under E4/E6 yet have 4 distinct E5 traces)
+    w_e5 = bytes([0, 0, 0, 0, 0, 1])
+    e5_traces = {rle1_eval(None if m == 0 else (0, m), w_e5)[0] for m in range(4)}
+    e6_pairs = {(rle1_eval(None if m == 0 else (0, m), w_e5)[1], rle1_eval(None if m == 0 else (0, m), w_e5)[2]) for m in range(4)}
+    assert len(e5_traces) == 4 and len(e6_pairs) == 1
 
     # Verify exact sharpness for every residue r in {0, 1, 2, 3, 4}!
     expected_sharp_non_unary = {0: 1, 1: 2, 2: 3, 3: 3, 4: 2}
@@ -883,8 +939,8 @@ def suite_s5():
     assert max_unary_by_r == {0: 1, 1: 1, 2: 2, 3: 2, 4: 2}, f"Got unary {max_unary_by_r}"
 
     print(
-        f"[S5 PASS] Exact Mod-5 Literal-Phase Collapse verified on {checked_words} exhaustive + {longer_checked} longer words; "
-        f"sharp ceilings non-unary={max_non_unary_by_r}, unary={max_unary_by_r} (universal ceiling 3, composable unary=4); "
+        f"[S5 PASS] Exact Mod-5 Literal-Phase Collapse (E4 and E6) verified on {checked_words} exhaustive + {longer_checked} longer words; "
+        f"sharp ceilings non-unary={max_non_unary_by_r}, unary={max_unary_by_r} (universal ceiling 3, composable unary=4, E5 contrast=4); "
         f"count-to-literal collisions={count_literal_collisions}."
     )
 
