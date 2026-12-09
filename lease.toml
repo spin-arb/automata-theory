@@ -1,0 +1,14 @@
+id = "construction-discovery--wheeler-prefix-class-copy-discovery"
+holder = "agy"
+instance = "8c787e3f3c6b0edf"
+session = "0d3c191fe0e6"
+claimed_at = "2026-12-09T02:31:19+00:00"
+expires = "2026-12-09T06:31:19+00:00"
+owned_paths = ["research/construction-discovery/wheeler-prefix-class-copy-discovery/", "library/constructions/wheeler-prefix-class-copy-discovery/", "library/derivations/wheeler-prefix-class-copy-discovery/"]
+mechanisms = ["wheeler-prefix-class:encoded-copy-discovery-and-run-end-obstruction", "wheeler-prefix-class:rle1-output-byte-certificate-and-sweep-comparison"]
+programmes = ["construction-discovery"]
+question = "For a primitive cyclic word T at fixed copy length L, determine whether Wheeler length-L prefix classes plus sparse writer marks and run-end SA positions suffice to produce one earlier usable source (overlap or ordinary) across distinct grammar boundaries, first on encoded bytes with the primary seam explicit and then for an RLE1 output-byte certificate; give minimal obstructions and the exact missing class aggregate where run-end positions fail, compare acquisition against the k-local run-boundary neighbour sweep, and verify all constructions and obstructions with an exhaustive checker."
+draws_on = ["docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"]
+checkpoint = "work/wheeler-prefix-class-copy-discovery"
+base = "d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"
+released = false
