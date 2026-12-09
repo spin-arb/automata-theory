@@ -1,0 +1,25 @@
+# Publication is automatic: website/build.py discovers every committed record under library/
+# with complete metadata (TOML or YAML front matter), a level-one title and no raw HTML.
+# Adding or changing a record needs no edit here.
+#
+# A record takes the route of its file name (prefixed by its folder inside a record folder);
+# records sharing an identifier become versions of one concept, with provenance from the
+# commit that introduced each file. There are no routes that predate discovery, so no
+# [[concept]] entries are frozen here.
+concept = []
+
+[provenance]
+
+[review]
+default = "No independent second reading is recorded for this version."
+
+# Outbound evidence links are automatic: research files (.py, .tsv, .txt, .md, .json, .csv,
+# .sh) and folders that a published record names are linked at their pinned GitHub revision.
+# They are never copied into the deployment.
+[evidence]
+files = []
+
+# Publication-safety exceptions: a library record or research path listed here is withheld
+# (with the reason, reported by the build) instead of being published or linked. Use it only
+# for copyright, private material or operational detail, never as a catalogue.
+[exclude]
