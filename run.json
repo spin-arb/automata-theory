@@ -5,11 +5,11 @@
   "custodian": "024156b0e0f353ce",
   "custody_deadline": "2026-12-09T04:20:33Z",
   "mode": "swarm",
-  "reason": "pref swarm (founding RLE1 reusable automata-theory records); peer 1 retired via verified own-clone depart (PR #3 open at 5355caa93779e04d07b8fca4c8d496c262f0142f, hold released, custodian coord.py checks also HTTP 403); native archives=0; verified terminal retirements=1; outstanding custody=4",
+  "reason": "pref swarm (founding RLE1 reusable automata-theory records); peers 1 and 4 retired via verified own-clone depart (PR #3 open handed off, PR #13 merged at 3db3af159eba169653ac0c216ec282725454514d); native archives=0; verified terminal retirements=2; outstanding custody=3",
   "requested": 5,
   "started": 5,
   "started_at": "2026-12-09T02:20:33Z",
   "state": "active",
   "unarchived": 5,
-  "updated_at": "2026-12-09T02:37:53Z"
+  "updated_at": "2026-12-09T02:45:01Z"
 }
