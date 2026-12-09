@@ -1,14 +1,14 @@
-id = "transducers-and-sequential-functions--shared-prefix-output-core-factorization"
+id = "construction-discovery--wheeler-prefix-class-copy-discovery"
 holder = "agy"
-instance = "f181fc4f65881bc0"
-session = "6e8adde90aab"
-claimed_at = "2026-12-09T02:30:39+00:00"
-expires = "2026-12-09T06:30:39+00:00"
-owned_paths = ["research/transducers-and-sequential-functions/shared-prefix-output-core-factorization/", "library/laws/shared-prefix-output-core-factorization.md", "library/laws/shared-prefix-output-core-factorization.toml", "library/constructions/shared-core-transducer-factorization.md", "library/realisations/shared-core-transducer-checker/"]
-mechanisms = ["shared-prefix-transducer:output-copy-multiplicity-and-rank-separation", "shared-prefix-transducer:head-core-lcs-cosynchronization-dichotomy"]
-programmes = ["transducers-and-sequential-functions"]
-question = "For word-valued deterministic sequential transducers acting on shared-prefix families U*V_i across an entering-state set S, determine the exact atomic output-copy multiplicity kappa_S(U) versus exit-state rank r_S(U), prove their full four-corner independence on minimal transducers, establish the optimal longest-common-suffix head-core factorization omega_U(q) = h_U(q)*c_U with an exact decidable pair-cycle co-synchronization dichotomy for bounded versus unbounded unshared head H_S(U), characterise prepend monotonicity and nested append/interior-core obstructions when a shared rule becomes a child of another, instantiate on the pinned RLE1 transducer, and verify all theorems and minimal witnesses with a self-contained exhaustive Python checker."
+instance = "8c787e3f3c6b0edf"
+session = "0d3c191fe0e6"
+claimed_at = "2026-12-09T02:31:19+00:00"
+expires = "2026-12-09T06:31:19+00:00"
+owned_paths = ["research/construction-discovery/wheeler-prefix-class-copy-discovery/", "library/constructions/wheeler-prefix-class-copy-discovery/", "library/derivations/wheeler-prefix-class-copy-discovery/"]
+mechanisms = ["wheeler-prefix-class:encoded-copy-discovery-and-run-end-obstruction", "wheeler-prefix-class:rle1-output-byte-certificate-and-sweep-comparison"]
+programmes = ["construction-discovery"]
+question = "For a primitive cyclic word T at fixed copy length L, determine whether Wheeler length-L prefix classes plus sparse writer marks and run-end SA positions suffice to produce one earlier usable source (overlap or ordinary) across distinct grammar boundaries, first on encoded bytes with the primary seam explicit and then for an RLE1 output-byte certificate; give minimal obstructions and the exact missing class aggregate where run-end positions fail, compare acquisition against the k-local run-boundary neighbour sweep, and verify all constructions and obstructions with an exhaustive checker."
 draws_on = ["docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"]
-checkpoint = "work/shared-prefix-output-core-factorization"
+checkpoint = "work/wheeler-prefix-class-copy-discovery"
 base = "d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"
 released = false
