@@ -11,4 +11,4 @@ question = "For a primitive cyclic word T at fixed copy length L, derive and ver
 draws_on = ["docs/REMIT.md@0b606e61a87e454d6ec5c3074a372b8ba79f423b", "sources/registry.tsv@0b606e61a87e454d6ec5c3074a372b8ba79f423b", "library/README.md@0b606e61a87e454d6ec5c3074a372b8ba79f423b"]
 checkpoint = "work/wheeler-prefix-acq-and-mark-sync"
 base = "0b606e61a87e454d6ec5c3074a372b8ba79f423b"
-released = false
+released = true
