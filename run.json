@@ -5,11 +5,11 @@
   "custodian": "41c6e933c5381d92",
   "custody_deadline": "2026-12-09T04:22:14Z",
   "mode": "swarm",
-  "reason": "pref swarm (shared-prefix weighted transducer U*V_i construction / smallest child payload / decoder vs construction equality); 8 peers launched in own clones after peer 1 preflight verified; native archives=0; verified terminal retirements=0; outstanding custody=8",
+  "reason": "pref swarm (shared-prefix weighted transducer U*V_i); peers 1 (PR #4) & 2 (PR #5) merged, released, depart=0, physically retired; native archives=0; verified terminal retirements=2; outstanding custody=6",
   "requested": 8,
   "started": 8,
   "started_at": "2026-12-09T02:22:14Z",
   "state": "active",
   "unarchived": 8,
-  "updated_at": "2026-12-09T02:23:53Z"
+  "updated_at": "2026-12-09T02:38:45Z"
 }
