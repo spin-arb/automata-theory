@@ -1,0 +1,14 @@
+id = "transducers-and-sequential-functions--shared-prefix-obstructions-and-checker"
+holder = "agy"
+instance = "85a9199073708ab9"
+session = "42f2112c3f71"
+claimed_at = "2026-12-09T02:27:44+00:00"
+expires = "2026-12-09T10:27:44+00:00"
+owned_paths = ["research/transducers-and-sequential-functions/shared-prefix-obstructions-and-checker/", "library/laws/shared-prefix-action-obstructions.md", "library/derivations/decoder-action-vs-construction-move-separation.md", "library/realisations/shared-prefix-transducer-checker.md"]
+mechanisms = ["shared-prefix-transducer:prepend-nesting-obstructions", "shared-prefix-transducer:exhaustive-oracle-checker", "right-end-induction:word-vs-move-separation-witness"]
+programmes = ["transducers-and-sequential-functions"]
+question = "Establish exact minimality, left-cancellativity dichotomy, prepend-survival iff criterion, bijective zero-savings obstruction, and nested DAG depth-vs-payload tradeoffs for shared-prefix weighted transducer families U*V_i, separate decoder-action equality from right-end construction-move equality with minimal verified witnesses, and ship a self-contained exhaustive Python reference checker."
+draws_on = ["docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "composition-and-summaries--shared-prefix-transducer-actions"]
+checkpoint = "work/shared-prefix-obstructions-and-checker"
+base = "d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"
+released = false
