@@ -75,3 +75,19 @@ ALL 5 CHECKS PASSED.
 - `library/constructions/wfst-run-record-cocycle-evaluation.md` (Theorems 4–5 + Four-Model Separation Table)
 - `library/realisations/wfst_reduced_holonomy_birkhoff_check.py` (Checks C1–C5)
 
+## Independent Second-Reading Audit (Appended)
+
+An independent second reading audited all five theorems, proofs, and executable checks (Checks C1–C5) at `782e4a0c0454ca47105653775575dadd2c902819`:
+
+- **Core soundness confirmed:** Theorems 1, 2, 3, 4, and 5 (imprimitivity-period integrality, co-tree Birkhoff normal form, $(q, k, v)$ RLE1 pair-SCC classification and exact $\{0, 1\}$-coboundary quadratic rank collapse $2q^2 - 1 \to q - 1$, $O(1)$-space Beatty floor-sum collapse with simultaneous $\Omega(m)$ affine and $1 + \lceil \log_4(m - 1) \rceil$ RLSLP lower bounds, and right-end Rauzy–Veech SLP single-state WFST annotation) are mathematically sound.
+- **Minimal repairs applied during second reading:**
+  1. **Theorem 3 proof ($2k$-cycle start vertex, Steps 2–3):** Fixed the cyclic shift slip where $x^k y^k$ (and $\gamma_b = a_0^k b^k$) was stated as starting at $(\mathrm{fresh}, (x, 1))$ (where it does not close); the exact $2k$-cycle from $(\mathrm{fresh}, (x, 1))$ is $x^{k-1} y^k x$ (equivalently $x^k y^k$ from $(\mathrm{pending}, (y, k - 1))$), matching the explicit transition trace and yielding $\eta_a(\gamma_b) = \delta_{a, b}$.
+  2. **Theorem 3 setup (minimality edge case):** Noted explicitly that $T_{\mathrm{len}}(q, k, v)$ is minimal whenever $v \not\equiv 1$ (for $v \equiv 1$ every edge has weight $1$, collapsing the minimal transducer to $1$ state while this $((k-1)q+2)$-state automaton still satisfies Theorem 3 with $\Delta \equiv 0$).
+  3. **Theorem 4 setup/statement/Check C4 (Fibonacci indexing):** Reconciled the 1-indexed Setup ($F_1 = 1, F_2 = 1, \dots, F_5 = 5$) with Check C4 (previously 0-indexed `m = 8..987`), extending Check C4 to the full 1-indexed range $m = F_5 \dots F_{16}$ ($m = 5 \dots 987$, `5,152` BWT rows).
+- **Durable regressions added to `wfst_reduced_holonomy_birkhoff_check.py`:**
+  - Check C1: full $(2d + 1)$-state pair automaton $M_d \times M_d$ construction and Tarjan SCC extraction confirming $C_d$ is an exact SCC for $d = 1 \dots 8$.
+  - Check C3: explicit trace verification of $\gamma_0 = a_0^{k+1}$ from $(\mathrm{pending}, \mathrm{fresh})$ and $\gamma_b = a_0^{k-1} b^k a_0$ from $(\mathrm{fresh}, (a_0, 1))$ (plus cyclic shift $a_0^k b^k$ from $(\mathrm{pending}, (b, k - 1))$) checking cycle closure and $\eta_a(\gamma_b) = \delta_{a, b}$ across all 20 $(q, k)$ pairs.
+  - Check C4: 1-indexed $F_5 = 5 \dots F_{16} = 987$ (`5,152` BWT rows) plus direct verification that $V_m$ occurs as a factor of the infinite Fibonacci Sturmian word for all checked orders.
+  - Check C5: exhaustive short-word `build_rauzy_veech_slp` expansion check across all 511 binary words of length $0 \dots 8$ and unary words $a^1 \dots a^{16}$.
+
+

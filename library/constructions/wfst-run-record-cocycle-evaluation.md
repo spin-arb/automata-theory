@@ -9,7 +9,7 @@
   - $\mathrm{floor\_sum}(n, m, a, b) = \sum_{t=0}^{n-1} \lfloor (at + b)/m \rfloor$ ($n \ge 0, m > 0, a \ge 0, b \ge 0$).
   - $G_R$: right-end Rauzy–Veech induction binary straight-line program (SLP) for $\$ \cdot T[0 \dots n - 1]$ of size $S_{\mathrm{Rauzy}}$ rules and height $h_R$.
   - Models A, B, C: the three cut-access interfaces defined in [`library/laws/weighted-transducer-affine-sampling.md`](../laws/weighted-transducer-affine-sampling.md) (Model A: reader knows text position $p$; Model B: reader knows only BWT row $i = \mathrm{ISA}[p]$; Model C: reader knows only output offset $Z_p$).
-- **standing:** `independently-proved` (Theorems 4–5 and all complexity separations), with `computational-evidence` from [`library/realisations/wfst_reduced_holonomy_birkhoff_check.py`](../realisations/wfst_reduced_holonomy_birkhoff_check.py) (Checks C4–C5); motivating run-record vs grammar separation `source-stated` in the pinned mibz2 journal.
+- **standing:** `independently-proved` and `second-reader-checked` (Theorems 4–5 and all complexity separations audited by an independent second reader), with `computational-evidence` from [`library/realisations/wfst_reduced_holonomy_birkhoff_check.py`](../realisations/wfst_reduced_holonomy_birkhoff_check.py) (Checks C4–C5); motivating run-record vs grammar separation `source-stated` in the pinned mibz2 journal.
 - **statement:** Grammar lower bounds on bad-stretch relative increments bind only grammar-record evaluators, not run-record / interval-exchange evaluators. (1) On the doubled modified Fibonacci family $T_m = V_m \# V_m \$$ ($r = 4$ BWT runs at every scale $m = F_k$) equipped with the 2-state Tier-2 marker transducer $M_c$ ($w(0, x) = 1$, $w(1, x) = 1 + c(x)$ with $c(a) \neq c(b)$), every bounded-period affine cover requires $\Omega(m)$ records ($\sum p_i > (m - 1)/4$) and every run-length straight-line program (RLSLP) whose expansion contains the relative increment string $c(V_m)$ requires at least $1 + \lceil \log_4(m - 1) \rceil = \Omega(\log m)$ rules; **yet** in the run-record (interval-exchange) model, storing only the five integers $(m, u, u^{-1} \bmod m, c(a), c(b))$ ($O(1)$ words of space) answers exact $N_b(j)$, $Z_p$, and $D(i) = Z_{\mathrm{SA}[i+1]} - Z_{\mathrm{SA}[i]}$ queries in $O(\log m)$ arithmetic operations under **both** Model A (text position $p$) and Model B (BWT row $i$, using one modular inverse plus parity for $O(1)$ row-to-position recovery) via the exact Euclidean Beatty floor-sum recursion (Theorem 4). (2) For an arbitrary deterministic additive-weight FST $M = (Q, A, \delta, w)$ and any primitive text $T\$$, right-end Rauzy–Veech induction on the $r$-interval exchange $\Psi = \mathrm{LF}^{-1}$ constructs a binary SLP $G_R$ of $S_{\mathrm{Rauzy}}$ rules spelling $\$ \cdot T$, and annotating each rule $U$ bottom-up with its single-state transducer action $(f_U, g_U) : Q \to Q \times \mathbb{Z}$ uses $O(|Q| S_{\mathrm{Rauzy}})$ words (with no separate bad-stretch grammar $g_B$) and answers exact $(q_p, Z_p)$ queries at any cut $p$ in $O(h_R)$ time ($O(\log n)$ after balancing), explicitly charging stretch/cut navigation, step accumulation, and state propagation (Theorem 5).
 - **hypotheses:** Deterministic finite-state transition function $\delta : Q \times A \to Q$; integer-valued additive weights $w : Q \times A \to \mathbb{Z}$; unique least endmarker $\$$ ensuring $\Psi = \mathrm{LF}^{-1}$ is a single cycle of length $N = n + 1$; word-RAM with word size $\Theta(\log n)$.
 - **sources:**
@@ -26,7 +26,7 @@
 ## 1. Theorem 4: Exact $O(1)$-Space Beatty Floor-Sum Collapse of the Four-BWT-Run Tier-2 Fibonacci Family
 
 ### Setup
-Let $F_1 = 1, F_2 = 1, F_3 = 2, F_4 = 3, F_5 = 5, \dots$ be the Fibonacci sequence. For any order $k \ge 5$, set $u = F_{k-2}$, $v = F_{k-1}$, and $m = F_k = u + v$ (so $\gcd(u, v) = \gcd(u, m) = 1$). Define the length-$m$ BWT column
+Let $F_1 = 1, F_2 = 1, F_3 = 2, F_4 = 3, F_5 = 5, F_6 = 8, \dots, F_{16} = 987, \dots$ be the 1-indexed Fibonacci sequence. For any order $k \ge 5$, set $u = F_{k-2}$, $v = F_{k-1}$, and $m = F_k = u + v$ (so $\gcd(u, v) = \gcd(u, m) = 1$). Define the length-$m$ BWT column
 $$L_{\mathrm{base}} = b^u \, \$ \, a^{v - 1} \qquad (\$ < a < b).$$
 Its $\mathrm{LF}$ map on $\{0, \dots, m - 1\}$ is exact modular addition:
 $$\mathrm{LF}_{\mathrm{base}}(x) = (x + v) \bmod m$$
@@ -37,7 +37,7 @@ Form the doubled text $T_m = V_m \# V_m \$$ ($N = 2m$, $\$ < \# < a < b$) and eq
 - State $1$ (after $\#$): $\delta(1, x) = 1$, $w(1, x) = 1 + c(x)$ for $x \in \{a, b\}$ with distinct positive integers $c(a) \neq c(b)$.
 
 ### Statement
-*Standing: `independently-proved`; verified across $m = F_5 \dots F_{15}$ ($m = 8 \dots 987$; $5{,}142$ BWT rows, 4th-power-freeness checked through $m = 610$) in Check C4 of `wfst_reduced_holonomy_birkhoff_check.py`.*
+*Standing: `independently-proved` and `second-reader-checked`; verified across $m = F_5 \dots F_{16}$ ($m = 5 \dots 987$; $5{,}152$ BWT rows, Fibonacci-factor membership through $m = 987$, 4th-power-freeness checked through $m = 610$) in Check C4 of `wfst_reduced_holonomy_birkhoff_check.py`.*
 
 1. **(a) Exact 4-run BWT and single unbroken Tier-2 chain.** For every $k \ge 5$:
    - $\mathrm{SA}_{T_m}[2r] = m + \mathrm{SA}_{\mathrm{base}}[r]$ and $\mathrm{SA}_{T_m}[2r + 1] = \mathrm{SA}_{\mathrm{base}}[r]$ for all $0 \le r < m$.

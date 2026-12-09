@@ -8,7 +8,7 @@ Run: python3 library/realisations/wfst_reduced_holonomy_birkhoff_check.py
 
 from collections import defaultdict, deque
 from fractions import Fraction
-from itertools import groupby
+from itertools import groupby, product
 from math import gcd
 from random import Random
 import sys
@@ -250,6 +250,25 @@ def check_c1_imprimitivity_integrality():
         _, tot_a2 = run_word(w_within_class, [0] * d)
         _, tot_b2 = run_word(w_within_class, [0] * (d - 1) + [1])
         assert tot_a2 == 1 and tot_b2 == 2  # endpoint-state dependent!
+
+        # Verify C_d is an exact SCC of the full (2d+1)-state non-diagonal pair automaton M_d x M_d
+        full_states = [("bot",)] + [(r, c) for r in range(d) for c in (0, 1)]
+        fsidx = {st: i for i, st in enumerate(full_states)}
+        nQ_md = len(full_states)
+        pverts = [(u, v) for u in range(nQ_md) for v in range(nQ_md) if u != v]
+        pvidx = {p: i for i, p in enumerate(pverts)}
+        padj = [[] for _ in pverts]
+        for i, (u, v) in enumerate(pverts):
+            su, sv = full_states[u], full_states[v]
+            for x in (0, 1):
+                su2 = ("bot",) if su == ("bot",) else ((su[0] + 1) % d, x)
+                sv2 = ("bot",) if sv == ("bot",) else ((sv[0] + 1) % d, x)
+                u2, v2 = fsidx[su2], fsidx[sv2]
+                if u2 != v2:
+                    padj[i].append(pvidx[(u2, v2)])
+        full_sccs = [set(c) for c in tarjan_sccs(len(pverts), padj)]
+        cd_set = {pvidx[(0, fsidx[(r, c)])] for r in range(d) for c in (0, 1)}
+        assert cd_set in full_sccs, f"C_{d} is not an SCC of full M_{d} x M_{d}"
 
     # 2. 500 random uniform-mean SCCs (constructed via random integer edge weights
     #    on d-partite strongly connected graphs with exact uniform mean p/d + potential dh)
@@ -556,6 +575,31 @@ def check_c3_rle1_topology_and_collapse():
             )
             assert collapsed == raw_diff
 
+            # Verify Theorem 3 explicit rank-witness cycles gamma_0 and gamma_b
+            sidx_rle = {st: i for i, st in enumerate(states)}
+
+            def trace_pair(start_pair, word):
+                u_s, v_s = sidx_rle[start_pair[0]], sidx_rle[start_pair[1]]
+                eta = [0] * q
+                for ch in word:
+                    eta[ch] += int(is_count[v_s][ch]) - int(is_count[u_s][ch])
+                    u_s, v_s = trans[u_s][ch], trans[v_s][ch]
+                return (states[u_s], states[v_s]), eta
+
+            end0, eta0 = trace_pair((("pending", k), ("fresh", 0)), [a0] * (k + 1))
+            assert end0 == (("pending", k), ("fresh", 0))
+            assert all(x == 0 for x in eta0)
+            for b in range(1, q):
+                # gamma_b = a0^(k-1) b^k a0 from (fresh, (a0, 1))
+                end_b, eta_b = trace_pair((("fresh", 0), (a0, 1)), [a0] * (k - 1) + [b] * k + [a0])
+                assert end_b == (("fresh", 0), (a0, 1))
+                assert all(eta_b[a] == (1 if a == b else 0) for a in range(1, q))
+                assert eta_b[a0] == -1
+                # Equivalent cyclic shift a0^k b^k from (pending, (b, k-1))
+                end_b2, eta_b2 = trace_pair((("pending", k), (b, k - 1)), [a0] * k + [b] * k)
+                assert end_b2 == (("pending", k), (b, k - 1))
+                assert eta_b2 == eta_b
+
             # 2. Check all (k-2)q isolated unary (k+1)-cycles are Tier 0
             for comp_u, edges_u in nontrivial[1:]:
                 assert len(comp_u) == k + 1
@@ -628,25 +672,40 @@ def has_fourth_power(word):
 
 
 def check_c4_fibonacci_beatty_collapse():
-    """Verify Theorem 4 on T_m = V_m # V_m $ for Fibonacci orders m = F_5 .. F_15 (m = 8 .. 987):
+    """Verify Theorem 4 on T_m = V_m # V_m $ for 1-indexed Fibonacci orders m = F_5 .. F_16 (m = 5 .. 987):
     - r(T_m) = 4 at every scale (BWT = b^{2u} # $ a^{2(v-1)})
-    - V_m is 4th-power-free (checked exhaustively through m = 610)
+    - V_m is a factor of the infinite Fibonacci word and 4th-power-free (checked through m = 610)
     - O(1)-space modular-inverse Model B (BWT row i -> text position p) exact at every row
     - O(1)-space, O(log m)-time Beatty floor-sum exact for N_b(j), Z_p, and D(i) at every cut/row
     """
-    fibs = [1, 1]
-    while len(fibs) < 17:
+    # 1-indexed Fibonacci sequence: fibs[1] = 1, fibs[2] = 1, ..., fibs[5] = 5, ..., fibs[16] = 987
+    fibs = [0, 1, 1]
+    while len(fibs) <= 17:
         fibs.append(fibs[-1] + fibs[-2])
+
+    # Prefix of infinite Fibonacci word (1='a', 2='b') via a -> ab, b -> a (length > 2500)
+    w_inf = [1]
+    while len(w_inf) < 2500:
+        nxt = []
+        for ch in w_inf:
+            if ch == 1:
+                nxt.extend((1, 2))
+            else:
+                nxt.append(1)
+        w_inf = nxt
+    w_inf_str = "".join(str(ch) for ch in w_inf)
 
     c_a, c_b = 3, 11  # injective Tier-2 weights: w(0, x) = 1, w(1, x) = 1 + c(x)
     total_rows_checked = 0
     max_m_fourth_power_checked = 0
 
-    for n in range(5, 16):  # m = F_5=8 through F_15=987
-        u, v = fibs[n - 2], fibs[n - 1]
+    for k in range(5, 17):  # m = F_5=5 through F_16=987
+        u, v = fibs[k - 2], fibs[k - 1]
         m = u + v
+        assert m == fibs[k]
         V = fibonacci_bwt_word(u, v)
         assert len(V) == m - 1
+        assert "".join(str(ch) for ch in V) in w_inf_str, f"V_{m} not a Fibonacci factor"
         if m <= 610:
             assert not has_fourth_power(V), f"Unexpected 4th power in V_{m}"
             max_m_fourth_power_checked = m
@@ -711,8 +770,8 @@ def check_c4_fibonacci_beatty_collapse():
             total_rows_checked += 1
 
     return (
-        f"C4 PASS: Fibonacci T_m for m=F_5..F_15 (8..987), r=4 at every scale, "
-        f"4th-power-free checked through m={max_m_fourth_power_checked}, "
+        f"C4 PASS: Fibonacci T_m for m=F_5..F_16 (5..987), r=4 at every scale, "
+        f"Fibonacci-factor & 4th-power-free checked through m={max_m_fourth_power_checked}, "
         f"{total_rows_checked} BWT rows & Model A/B Beatty floor-sum queries exact"
     )
 
@@ -924,11 +983,38 @@ def check_c5_rauzy_slp_cocycle_evaluation():
             assert (sp, zp) == (st_r[p], z_r[p])
             total_cuts += 1
 
+    # 4. Exhaustive short-word SLP expansion check (all binary n=0..8 and unary n=1..16)
+    def expand_slp(slp_rules, rid):
+        memo = {}
+
+        def rec(i):
+            if i in memo:
+                return memo[i]
+            node = slp_rules[i]
+            res = [node[1]] if node[0] == "term" else rec(node[1]) + rec(node[2])
+            memo[i] = res
+            return res
+
+        return rec(rid)
+
+    short_words_checked = 0
+    for n_len in range(0, 9):
+        for bits in product((0, 1), repeat=n_len):
+            text_b = list(bits)
+            rules_b, root_b, _, _ = build_rauzy_veech_slp(text_b)
+            assert expand_slp(rules_b, root_b) == [-1] + text_b
+            short_words_checked += 1
+    for n_len in range(1, 17):
+        text_u = [0] * n_len
+        rules_u, root_u, _, _ = build_rauzy_veech_slp(text_u)
+        assert expand_slp(rules_u, root_u) == [-1] + text_u
+        short_words_checked += 1
+
     return (
         f"C5 PASS: Rauzy-Veech SLP + single-state WFST annotation exact on "
         f"Fibonacci {fib_stats} (m, len, r, S_Rauzy), RLE1 bridge text "
-        f"(len={len(bridge_text)}, r={r_br}, S_Rauzy={len(rules)}), and "
-        f"25 random WFSTs ({total_cuts} cuts)"
+        f"(len={len(bridge_text)}, r={r_br}, S_Rauzy={len(rules)}), "
+        f"25 random WFSTs ({total_cuts} cuts), and {short_words_checked} exhaustive short words"
     )
 
 
