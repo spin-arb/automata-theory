@@ -11,4 +11,4 @@ question = "Constructively solve fixed-length copy discovery on a primitive cycl
 draws_on = ["docs/REMIT.md@16b3266a59a7e5a920115bcfd2295afb428b6863", "sources/registry.tsv@16b3266a59a7e5a920115bcfd2295afb428b6863", "library/README.md@16b3266a59a7e5a920115bcfd2295afb428b6863"]
 checkpoint = "work/wheeler-tropical-rauzy-copy-acquisition"
 base = "16b3266a59a7e5a920115bcfd2295afb428b6863"
-released = false
+released = true
