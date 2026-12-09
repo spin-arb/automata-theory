@@ -75,7 +75,7 @@ def typeset(body):
         if fence or display or "$" in line or r"\(" in line or r"\[" in line:
             lines.append(line)
             if not fence:
-                for token in re.findall(r"\$\$|\\\[|\\\]", line):
+                for token in re.findall(r"(?<!\\)\$\$|\\\[|\\\]", line):
                     if display:
                         display = None if token == display else display
                     elif token != r"\]":

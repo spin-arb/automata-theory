@@ -112,3 +112,7 @@ body { font-family: system-ui, sans-serif; }
   border-radius: 0 0 70% 70% / 0 0 100% 100%;
   border: 1.5px solid #874733; border-top: 0;
 }
+
+/* A wide table scrolls within the text column rather than widening the page. */
+.md-typeset .table-scroll { max-width: 100%; overflow-x: auto; }
+.md-typeset .arithmatex.math-wide { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }

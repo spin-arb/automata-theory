@@ -568,7 +568,7 @@ def write_record(slug, record):
         intro = f"{group} / {record.provenance['label']}\n\n"
     def value_html(value, block="p"):
         if isinstance(value, Markdown):
-            text = typeset(normalise_lists(rewrite_links(value, record)))
+            text = separate_displays(typeset(normalise_lists(rewrite_links(value, record))))
             return f'<{block} markdown="block">\n\n{text}\n\n</{block}>'
         return f"<{block}>{format_metadata(value, record.page)}</{block}>"
 
@@ -583,7 +583,9 @@ def write_record(slug, record):
     result = [
         f"# {record.title}\n\n{intro}",
         f'<div class="record-statement">\n{statement}\n{standing_html}\n</div>\n\n',
-        normalise_lists(typeset(normalise_tables(normalise_headings(rewrite_links(record.body, record))))).rstrip() + "\n\n",
+        separate_displays(wrap_tables(normalise_lists(typeset(normalise_tables(normalise_headings(
+            rewrite_links(record.body, record))))))).rstrip()
+        + "\n\n",
         "## Record details\n\n<dl class=\"record-meta\">\n",
     ]
     for key, value in record.meta.items():
@@ -737,6 +739,68 @@ def normalise_tables(body):
         return re.sub(r"(?<!\\)\|([A-Za-z][A-Za-z_0-9]*)\|", r"\\|\1\\|", match[0])
 
     return re.sub(r"(?m)^\|.*\|$", row, body)
+
+
+DISPLAY_MARK = re.compile(r"(?<!\\)\$\$")  # `\$$` is an escaped dollar sign closing inline maths
+
+
+def separate_displays(body):
+    """Set a `$$` display that opens a line apart from the text around it, as GitHub shows it.
+
+    Python Markdown otherwise reads a display inside a paragraph as inline maths, which cannot
+    break or scroll. The blank lines keep the display's indentation, so it stays in its list item.
+    """
+    out, fence, display = [], None, False
+    for line in body.splitlines():
+        marker = re.match(r"^\s*(```+|~~~+)", line)
+        if marker and not display:
+            fence = None if fence == marker[1][0] else (fence or marker[1][0])
+        stripped = line.strip()
+        if fence or marker:
+            out.append(line)
+            continue
+        opens = not display and stripped.startswith("$$")
+        if opens and out and out[-1].strip():
+            out.append("")
+        out.append(line)
+        count = len(DISPLAY_MARK.findall(line))
+        if display or opens:
+            display = (display + count) % 2 == 1
+            if not display and stripped.endswith("$$"):
+                out.append("")
+        elif count % 2:
+            display = True  # a display opened mid-line is left as it stands
+    return "\n".join(out) + "\n"
+
+
+TABLE_ROW = re.compile(r"^( *)\|")
+TABLE_RULE = re.compile(r"^ *\|? *:?-+:? *(?:\| *:?-+:? *)*\|? *$")
+
+
+def wrap_tables(body):
+    """Put each table in a block of its own that scrolls sideways, so a wide one stays in the column."""
+    lines, out, fence = body.splitlines(), [], None
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        marker = re.match(r"^\s*(```+|~~~+)", line)
+        if marker:
+            fence = None if fence == marker[1][0] else (fence or marker[1][0])
+        row = None if fence else TABLE_ROW.match(line)
+        if row and i + 1 < len(lines) and TABLE_RULE.match(lines[i + 1]):
+            indent, end = row[1], i
+            while end < len(lines) and (match := TABLE_ROW.match(lines[end])) and match[1] == indent:
+                end += 1
+            if out and out[-1].strip():
+                out.append("")
+            out.extend([f'{indent}<div class="table-scroll" markdown="1">', ""] + lines[i:end] + ["", f"{indent}</div>"])
+            if end < len(lines) and lines[end].strip():
+                out.append("")
+            i = end
+            continue
+        out.append(line)
+        i += 1
+    return "\n".join(out) + "\n"
 
 
 def bibliography():
