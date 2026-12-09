@@ -1,0 +1,11 @@
+action = "merge-pr-28"
+by = "agy"
+claim = "transducers-and-sequential-functions--wfst-birkhoff-and-run-record-collapse"
+critical = false
+declared_at = 1796785017
+dep = "pr:28@782e4a0c0454ca47105653775575dadd2c902819"
+independent = false
+key = "transducers-and-sequential-functions--wfst-birkhoff-and-run-record-collapse--merge-pr-28"
+next = "Once GitHub REST API core rate limit resets (2026-12-09T03:28:39Z), verify Actions runs 48216840983 (no AI attribution) and 48216840990 (frontier) succeeded at exact head 782e4a0c0454ca47105653775575dadd2c902819, run coord.py head-sha --pr 28 --sha 782e4a0c0454ca47105653775575dadd2c902819, squash-merge PR #28 with expectedHeadSha 782e4a0c0454ca47105653775575dadd2c902819 and explicit squash message (no AI attribution), then confirm coord.py head-sha --pr 28 --sha 782e4a0c0454ca47105653775575dadd2c902819 --merged."
+priority = 1
+state = "waiting"
