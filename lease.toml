@@ -1,14 +1,14 @@
-id = "order-and-geometry--wheeler-orbit-min-and-rle1-cert"
+id = "composition-and-summaries--wfst-localisation-and-uniform-mean"
 holder = "agy"
-instance = "fbbb1cba32ec5bf6"
-session = "250305e731f9"
-claimed_at = "2026-12-09T02:32:47+00:00"
-expires = "2026-12-09T06:32:47+00:00"
-owned_paths = ["research/order-and-geometry/wheeler-orbit-min-and-rle1-cert/", "library/constructions/wheeler-orbit-min-and-rle1-cert/", "library/laws/wheeler-orbit-min-and-rle1-cert/"]
-mechanisms = ["wheeler-coherence:orbit-min-aggregate-and-seam", "wheeler-coherence:rle1-output-cert-refinement"]
-programmes = ["order-and-geometry"]
-question = "Given a primitive cyclic word T at fixed copy length L and a sparse set of writer marks, determine the exact orbit-position aggregate required alongside a Wheeler length-L prefix class to produce one earlier usable encoded source across distinct grammar boundaries with the primary seam explicit; give minimal witnesses and missing-aggregate obstructions where run-end SA positions fail, derive the exact extra RLE1 transducer entry-state certificate needed for decoded output-byte equality, compare acquisition against the k-local run-boundary neighbour sweep, and verify all constructions and obstructions with an exhaustive checker."
-draws_on = ["docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "library/README.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"]
-checkpoint = "work/wheeler-orbit-min-and-rle1-cert"
-base = "d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"
+instance = "bc72fd5899a06ee5"
+session = "994083b56286"
+claimed_at = "2026-12-09T02:37:39+00:00"
+expires = "2026-12-09T06:37:39+00:00"
+owned_paths = ["research/composition-and-summaries/wfst-localisation-and-uniform-mean/", "library/laws/wfst-localisation-and-uniform-mean.md", "library/realisations/wfst_localisation_and_uniform_mean_check.py"]
+mechanisms = ["wfst-localisation:closed-walk-union-and-slp-bound", "wfst-cohomology:uniform-cycle-mean-affine-criterion"]
+programmes = ["composition-and-summaries"]
+question = "For deterministic additive-weight finite-state transducers across multi-stretch LF adjacency chains (with RLE1 as worked example), prove the closed-walk-union localisation theorem (exact <=P retained intervals and <=P-1 uncovered marked edges per chain, both sharp, giving O(Pr + |Q|g_B) single-state grammar reconstruction with explicit stretch/coordinate lookup cost separation), prove the uniform-cycle-mean affine-collapse iff criterion and 3-rung cohomological classification on pair-graph SCCs (covering aperiodic affine drift without period tables), establish the 4-run Fibonacci separation between Rung-1 O(1) collapse and Rung-2 Omega(log m) RLSLP increment-grammar lower bounds, and classify RLE1 SCCs and cyclic-seam/primary-row sensitivity."
+draws_on = ["sources/registry.tsv@16b3266a59a7e5a920115bcfd2295afb428b6863", "docs/REMIT.md@16b3266a59a7e5a920115bcfd2295afb428b6863"]
+checkpoint = "work/wfst-localisation-and-uniform-mean"
+base = "16b3266a59a7e5a920115bcfd2295afb428b6863"
 released = false
