@@ -9,13 +9,14 @@ Verifies:
   C2. Minimal obstructions: mono-run and left-maximal run-end (+ primary) insufficiencies,
       unrefined r-piece FL Rauzy false-positive obstruction, and grammar-boundary
       independence witnesses.
-  C3. RLE1 output-byte certificate trichotomy (E_trans < E_step < E_total), closed-form
-      minimal entry-state quotient characterization, decoded-coordinate safety laws
-      (including non-canonical zero-count overlap separation vs canonical strictness),
-      and non-wrapping canonical RLE1 non-convexity inside one forward prefix class.
+  C3. RLE1 output-byte certificate partial order (E_all_cuts < E_step&trans < {E_step, E_trans} < E_total
+      with E_step || E_trans), closed-form minimal entry-state quotient characterization, interior-cut
+      offset & state characterizations, decoded-coordinate safety laws (disjointness preservation,
+      exact 5|L zero-count overlap separation under E_total vs unconditional strictness under
+      E_step/E_trans), and non-wrapping canonical RLE1 non-convexity inside one forward prefix class.
   C4. RLE1 power-orbit bound <= 6 and exhaustive verification of the RLE1-state-annotated
       FL orbit-grammar product cocycle delivering (min_encoded_pos, exact_decoded_offset)
-      and exact E_total / E_step / E_trans copy queries on canonical bzip2 RLE1 blocks.
+      and exact E_total / E_step / E_trans / E_step&trans / E_all_cuts copy queries on canonical blocks.
   C5. Head-to-head coverage and acquisition comparison against the k-local run-boundary
       neighbour sweep (22:25 rank-obstruction witness + exhaustive small primitive words).
 
@@ -391,6 +392,26 @@ def rle1_run_word(state, w: bytes):
     return cur, tuple(steps), b"".join(steps)
 
 
+def rle1_trace_word(state, w: bytes):
+    cur = state
+    st_seq = []
+    steps = []
+    for b in w:
+        cur, out = rle1_step(cur, b)
+        st_seq.append(cur)
+        steps.append(out)
+    return cur, tuple(st_seq), tuple(steps), b"".join(steps)
+
+
+def rle1_decode(enc: bytes) -> bytes:
+    cur = (None, 0)
+    out = bytearray()
+    for b in enc:
+        cur, em = rle1_step(cur, b)
+        out.extend(em)
+    return bytes(out)
+
+
 def rle1_canonical_encode(raw: bytes) -> bytes:
     out = bytearray()
     for val, grp in groupby(raw):
@@ -736,52 +757,142 @@ def suite_c2():
 
 
 # ---------------------------------------------------------------------------
-# Suite C3: RLE1 certificate trichotomy, decoded-offset safety, non-convexity
+# Suite C3: RLE1 certificate partial order, interior cuts, decoded-offset safety, non-convexity
 # ---------------------------------------------------------------------------
 
 def suite_c3():
     alpha = (0, 1, 2)
     states = [(None, 0)] + [(b, r) for b in alpha for r in (1, 2, 3, 4)]
 
-    # 1. Verify reduced entry-state signature refines exact equivalence AND has <= 4 literal tags + count tags
+    # 1. Verify reduced entry-state signature refines exact equivalence (total/step/trans/step_trans)
+    #    AND exhaustively verify the exact partial order & interior-cut characterizations over |Sigma|=3, L<=5
     words_checked = 0
+    trans_not_step = 0
+    step_not_trans = 0
+    step_trans_not_all_cuts = 0
     for L in range(1, 6):
         for tup in product(alpha, repeat=L):
             w = bytes(tup)
-            for mode in ("total", "step", "trans"):
+            traces = {s: rle1_trace_word(s, w) for s in states}
+            for mode in ("total", "step", "trans", "step_trans"):
+                sig_mode = "trans" if mode == "step_trans" else mode
                 by_sig = defaultdict(set)
                 lit_sigs = set()
                 for s in states:
-                    sig = rle1_canonical_entry_signature(s, w, mode)
+                    sig = rle1_canonical_entry_signature(s, w, sig_mode)
                     if sig[0] == "lit":
                         lit_sigs.add(sig)
-                    exit_s, steps, tot = rle1_run_word(s, w)
-                    val = tot if mode == "total" else (steps if mode == "step" else (tot, exit_s))
+                    exit_s, _, steps, tot = traces[s]
+                    val = (
+                        tot if mode == "total" else
+                        steps if mode == "step" else
+                        (tot, exit_s) if mode == "trans" else
+                        (steps, exit_s)
+                    )
                     by_sig[sig].add(val)
                 assert len(lit_sigs) <= 4
                 assert all(len(vals) == 1 for vals in by_sig.values()), (w, mode, by_sig)
+
+            # Exhaustive pairwise partial-order and interior-cut checks
+            for i, s1 in enumerate(states):
+                e1, seq1, st1, tot1 = traces[s1]
+                cut_lens1 = tuple(len(x) for x in st1)
+                step0_1 = (seq1[0], st1[0])
+                for s2 in states[i + 1:]:
+                    e2, seq2, st2, tot2 = traces[s2]
+                    cut_lens2 = tuple(len(x) for x in st2)
+                    step0_2 = (seq2[0], st2[0])
+
+                    eq_tot = (tot1 == tot2)
+                    eq_step = (st1 == st2)
+                    eq_trans = (tot1 == tot2 and e1 == e2)
+                    eq_step_trans = (eq_step and eq_trans)
+                    eq_all_cuts = (st1 == st2 and seq1 == seq2)
+
+                    # Universal inclusions
+                    assert (not eq_step) or eq_tot
+                    assert (not eq_trans) or eq_tot
+                    assert (not eq_step_trans) or (eq_step and eq_trans)
+                    assert (not eq_all_cuts) or eq_step_trans
+
+                    # Exact interior-cut characterizations
+                    assert eq_step == (eq_tot and cut_lens1 == cut_lens2)
+                    assert eq_all_cuts == (step0_1 == step0_2)
+
+                    if eq_trans and not eq_step:
+                        trans_not_step += 1
+                    if eq_step and not eq_trans:
+                        step_not_trans += 1
+                    if eq_step_trans and not eq_all_cuts:
+                        step_trans_not_all_cuts += 1
             words_checked += 1
 
-    # 2. Verify strict separation hierarchy: E_trans < E_step < E_total
-    # E_trans < E_step at L = 1, w = [0]
-    e1, st1, tot1 = rle1_run_word((None, 0), bytes((0,)))
-    e2, st2, tot2 = rle1_run_word((0, 1), bytes((0,)))
-    assert st1 == st2 and tot1 == tot2 and e1 != e2
+    assert trans_not_step == 220 and step_not_trans == 262 and step_trans_not_all_cuts > 0
 
-    # E_step < E_total (general valid RLE1) at L = 2, w = [0, 0]
+    # 2. Verify canonical strict separations in the diamond partial order:
+    #    E_all_cuts < E_step&trans < {E_step, E_trans} < E_total with E_step || E_trans
+    def canonical_states_and_dec(enc: bytes):
+        raw = rle1_decode(enc)
+        assert rle1_canonical_encode(raw) == enc, (list(raw), list(enc))
+        cur = (None, 0)
+        sts, decs = [], []
+        acc = 0
+        for b in enc:
+            sts.append(cur)
+            decs.append(acc)
+            cur, out = rle1_step(cur, b)
+            acc += len(out)
+        return raw, sts, decs
+
+    # (a) E_trans \ E_step (canonical primitive; refutes equal output + exit determining interior cuts):
+    #     enc = 000001111001 (raw = 0000111101), w = 001 at zero-based 3 and 9
+    enc_tns = bytes((0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1))
+    raw_tns, st_tns, dec_tns = canonical_states_and_dec(enc_tns)
+    assert raw_tns == bytes((0, 0, 0, 0, 1, 1, 1, 1, 0, 1)) and is_primitive(enc_tns)
+    assert enc_tns[3:6] == enc_tns[9:12] == bytes((0, 0, 1))
+    assert st_tns[3] == (0, 3) and dec_tns[3] == 3
+    assert st_tns[9] == (1, 4) and dec_tns[9] == 8
+    e_q, seq_q, em_q, tot_q = rle1_trace_word(st_tns[3], bytes((0, 0, 1)))
+    e_p, seq_p, em_p, tot_p = rle1_trace_word(st_tns[9], bytes((0, 0, 1)))
+    assert em_q == (b"\x00", b"", b"\x01") and em_p == (b"", b"\x00", b"\x01")
+    assert tot_q == tot_p == b"\x00\x01" and e_q == e_p == (1, 1)
+    assert em_q != em_p  # E_trans holds, E_step fails!
+    # Interior cut k = 1: decoded offset delta 1 != 0 and interior state (0, 4) != (None, 0)
+    assert len(em_q[0]) == 1 and len(em_p[0]) == 0 and seq_q[0] == (0, 4) and seq_p[0] == (None, 0)
+    # Interior cut k = 2: decoded offset deltas agree (1 == 1) yet interior states still differ!
+    assert len(em_q[0]) + len(em_q[1]) == len(em_p[0]) + len(em_p[1]) == 1
+    assert seq_q[1] == (None, 0) and seq_p[1] == (0, 1)
+
+    # (b) E_step \ E_trans (converse failure, canonical enc = 00 and primitive canonical enc = 001):
+    enc_snt = bytes((0, 0))
+    raw_snt, st_snt, _ = canonical_states_and_dec(enc_snt)
+    assert raw_snt == bytes((0, 0))
+    e1, _, em1, tot1 = rle1_trace_word(st_snt[0], bytes((0,)))
+    e2, _, em2, tot2 = rle1_trace_word(st_snt[1], bytes((0,)))
+    assert st_snt[0] == (None, 0) and st_snt[1] == (0, 1)
+    assert em1 == em2 == (b"\x00",) and tot1 == tot2 == b"\x00" and e1 == (0, 1) and e2 == (0, 2)
+    enc_snt_prim = bytes((0, 0, 1))
+    _, st_snt_p, _ = canonical_states_and_dec(enc_snt_prim)
+    assert is_primitive(enc_snt_prim) and st_snt_p[:2] == st_snt[:2]
+
+    # (c) (E_step & E_trans) \ E_all_cuts (canonical primitive enc = 01001, w = 01 at 0 and 3):
+    enc_int = bytes((0, 1, 0, 0, 1))
+    raw_int, st_int, _ = canonical_states_and_dec(enc_int)
+    assert raw_int == enc_int and is_primitive(enc_int)
+    ei1, seqi1, emi1, toti1 = rle1_trace_word(st_int[0], bytes((0, 1)))
+    ei2, seqi2, emi2, toti2 = rle1_trace_word(st_int[3], bytes((0, 1)))
+    assert st_int[0] == (None, 0) and st_int[3] == (0, 1)
+    assert emi1 == emi2 == (b"\x00", b"\x01") and ei1 == ei2 == (1, 1) and seqi1[0] == (0, 1) and seqi2[0] == (0, 2)
+
+    # (d) E_total \ (E_step U E_trans): general [0, 0] and canonical nonzero-count [251, 251]
     e1, st1, tot1 = rle1_run_word((0, 3), bytes((0, 0)))
     e2, st2, tot2 = rle1_run_word((0, 4), bytes((0, 0)))
     assert tot1 == tot2 == bytes((0,)) and st1 != st2 and e1 != e2
 
-    # E_step < E_total (strictly canonical bzip2 RLE1) at L = 2, w = [251, 251]
     raw_can = bytes([251] * 256 + [1, 2])
     enc_can = rle1_canonical_encode(raw_can)
     assert enc_can[:6] == bytes([251] * 6)
-    cur = (None, 0)
-    st_can = []
-    for b in enc_can:
-        st_can.append(cur)
-        cur, _ = rle1_step(cur, b)
+    _, st_can, _ = canonical_states_and_dec(enc_can)
     e3, st3, tot3 = rle1_run_word(st_can[3], enc_can[3:5])
     e4, st4, tot4 = rle1_run_word(st_can[4], enc_can[4:6])
     assert enc_can[3:5] == enc_can[4:6] == bytes((251, 251))
@@ -789,18 +900,18 @@ def suite_c3():
 
     # 3. Decoded-coordinate safety:
     #    (a) Zero-count overlap separation where q* < p and E_total holds yet D(q*) == D(p):
-    #        Even in STRICTLY CANONICAL bzip2 RLE1! raw = [1]*4 + [0]*4 -> enc = [1,1,1,1,0,0,0,0,0,0]
+    #        Holds iff p = q + 1, q in Z_cnt, w = 0^L, and 5 | L (never under E_step or E_trans).
+    for L_zc in range(1, 21):
+        w0 = bytes([0] * L_zc)
+        ez1, stz1, totz1 = rle1_run_word((1, 4), w0)
+        ez2, stz2, totz2 = rle1_run_word((None, 0), w0)
+        assert (totz1 == totz2) == (L_zc % 5 == 0)
+        assert stz1 != stz2 and ez1 != ez2
+    #        Canonical witness: raw = [1]*4 + [0]*4 -> enc = [1,1,1,1,0,0,0,0,0,0], L = 5, q = 4, p = 5
     raw_zc = bytes([1] * 4 + [0] * 4)
     enc_zc = rle1_canonical_encode(raw_zc)
     assert enc_zc == bytes([1, 1, 1, 1, 0, 0, 0, 0, 0, 0]) and is_primitive(enc_zc)
-    cur = (None, 0)
-    st_zc, dec_zc = [], []
-    acc = 0
-    for b in enc_zc:
-        st_zc.append(cur)
-        dec_zc.append(acc)
-        cur, out = rle1_step(cur, b)
-        acc += len(out)
+    _, st_zc, dec_zc = canonical_states_and_dec(enc_zc)
     assert enc_zc[4:9] == enc_zc[5:10] == bytes([0] * 5)
     assert rle1_run_word(st_zc[4], enc_zc[4:9])[2] == rle1_run_word(st_zc[5], enc_zc[5:10])[2] == bytes([0] * 4)
     assert dec_zc[4] == dec_zc[5] == 4  # q* = 4 < p = 5, yet D(4) == D(5) == 4!
@@ -814,18 +925,17 @@ def suite_c3():
     classes, r2c = prefix_classes(srots, 2)
     lo, hi = classes[r2c[isa[0]]]
     assert (lo, hi) == (0, 2) and [sa[y] for y in range(lo, hi + 1)] == [0, 7, 1]
-    cur = (None, 0)
-    st_2225 = []
-    for b in enc_2225:
-        st_2225.append(cur)
-        cur, _ = rle1_step(cur, b)
+    _, st_2225, _ = canonical_states_and_dec(enc_2225)
     outs = [list(rle1_run_word(st_2225[sa[y]], bytes((1, 1)))[2]) for y in range(lo, hi + 1)]
     assert outs == [[1, 1], [2, 1], [1, 1]]  # fragmentation Gamma = 3/2 on non-wrapping ranks!
 
-    print(f"C3 PASS: closed-form RLE1 entry-state quotient verified on {words_checked} words (|Sigma|=3, L<=5); "
-          "strict hierarchy E_trans < E_step < E_total verified (general [0],[0,0]; canonical [251,251]); "
-          "canonical zero-count overlap separation 1^4 0^4 -> 1111000000 (L=5, q*=4<p=5, D(4)=D(5)=4) and "
-          "canonical non-convexity 1112222112 (L=2, w=11, class [0,2], outs=[11,21,11], Gamma=3/2) verified.")
+    print(f"C3 PASS: closed-form RLE1 entry-state quotient verified on {words_checked} words (|Sigma|=3, L<=5, "
+          f"total/step/trans/step_trans); exact partial order E_all_cuts < E_step&trans < {{E_step, E_trans}} < E_total "
+          f"with E_step || E_trans ({trans_not_step} trans\\step, {step_not_trans} step\\trans pairs; "
+          "E_step <=> total+interior-cut-offsets; E_all_cuts <=> step-0 match) and canonical witnesses "
+          "000001111001 (trans\\step), 00/001 (step\\trans), 01001 (step&trans\\all_cuts), [251,251] (total\\(step|trans)) "
+          "verified; exact 5|L zero-count overlap (1^4 0^4 -> 1111000000, L=5, D(4)=D(5)=4) and canonical "
+          "non-convexity 1112222112 (L=2, w=11, class [0,2], outs=[11,21,11], Gamma=3/2) verified.")
 
 
 # ---------------------------------------------------------------------------
@@ -950,7 +1060,8 @@ def suite_c4():
                         if brute:
                             assert q_star == brute[0]
                             assert dq_star == dec_off[q_star]
-                            # In canonical bzip2, q_star < p and E_total ALWAYS implies D(q_star) < D(p)!
+                            # For L <= 4 (or alphabet excluding literal 0), q_star < p implies D(q_star) < D(p)
+                            # under E_total (at 5|L with byte 0, canonical 1111000000 has D(4)==D(5); tested below).
                             assert dq_star < dec_off[p]
                             # Disjoint encoded ALWAYS implies disjoint decoded!
                             if q_star <= p - L:
@@ -958,9 +1069,74 @@ def suite_c4():
                         rle_queries += 1
             blocks += 1
 
+    # 3. Direct RLE1 product-cocycle regressions on canonical primitive boundary witnesses
+    def query_product_cocycle(enc: bytes, L: int, p: int):
+        assert is_primitive(enc) and rle1_canonical_encode(rle1_decode(enc)) == enc
+        n = len(enc)
+        sa, isa, srots = cyclic_sa(enc)
+        _, psi, first = bwt_and_psi(enc, sa, isa)
+        cur = (None, 0)
+        st_at, dec_off = [], []
+        acc = 0
+        for b in enc:
+            st_at.append(cur)
+            dec_off.append(acc)
+            cur, out = rle1_step(cur, b)
+            acc += len(out)
+        classes, r2c = prefix_classes(srots, L)
+        f_cuts = [x for x in range(1, n) if first[x] != first[x - 1]]
+        lo, hi = classes[r2c[isa[p]]]
+        extra_cuts = set(f_cuts) | {lo, (hi + 1) % n}
+        nodes, root_id, pr, _ = fl_rauzy_primary_shifted(psi, isa[0], extra_cuts)
+        first_letter = [first[plo] for plo, _ in pr]
+        leaf_out, _ = rle1_product_cocycle(nodes, root_id, pr, first_letter)
+        smap = {}
+        for pid, (plo, phi) in enumerate(pr):
+            if plo >= lo and phi <= hi:
+                for st, pair in leaf_out[pid].items():
+                    if st not in smap or pair[0] < smap[st][0]:
+                        smap[st] = pair
+        w = enc[p:p + L]
+        ep, seqp, stp, totp = rle1_trace_word(st_at[p], w)
+        ans = {}
+        for mode in ("total", "step", "trans", "step_trans", "all_cuts"):
+            best = None
+            for st, pair in smap.items():
+                es, seqs, sts, tots = rle1_trace_word(st, w)
+                ok = (
+                    tots == totp if mode == "total" else
+                    sts == stp if mode == "step" else
+                    (tots == totp and es == ep) if mode == "trans" else
+                    (sts == stp and es == ep) if mode == "step_trans" else
+                    (sts == stp and seqs == seqp)
+                )
+                if ok and (best is None or pair[0] < best[0]):
+                    best = pair
+            ans[mode] = best
+        return ans, dec_off[p]
+
+    # (a) 000001111001, L=3, p=9 (w=001): total & trans certify q*=3 (D=3); step/step_trans/all_cuts reject q=3
+    ans_tns, dp_tns = query_product_cocycle(bytes((0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1)), 3, 9)
+    assert dp_tns == 8
+    assert ans_tns["total"] == (3, 3) and ans_tns["trans"] == (3, 3)
+    assert ans_tns["step"] == (9, 8) and ans_tns["step_trans"] == (9, 8) and ans_tns["all_cuts"] == (9, 8)
+
+    # (b) 1111000000 (raw=1^4 0^4), L=5, p=5 (w=0^5): total returns q*=4 with D(4)==D(5)==4; step/trans return q*=5
+    ans_zc, dp_zc = query_product_cocycle(bytes((1, 1, 1, 1, 0, 0, 0, 0, 0, 0)), 5, 5)
+    assert dp_zc == 4
+    assert ans_zc["total"] == (4, 4)
+    assert ans_zc["step"] == (5, 4) and ans_zc["trans"] == (5, 4) and ans_zc["step_trans"] == (5, 4)
+
+    # (c) 01001, L=2, p=3 (w=01): total/step/trans/step_trans certify q*=0 (D=0); all_cuts rejects q=0
+    ans_int, dp_int = query_product_cocycle(bytes((0, 1, 0, 0, 1)), 2, 3)
+    assert dp_int == 3
+    assert ans_int["total"] == ans_int["step"] == ans_int["trans"] == ans_int["step_trans"] == (0, 0)
+    assert ans_int["all_cuts"] == (3, 3)
+
     print(f"C4 PASS: RLE1 power-orbit bound <= 6 verified across {orbit_cases} (word,state) pairs (tight at [0], (1,1)); "
           f"RLE1 product cocycle verified on {blocks} canonical blocks, {classes_checked} prefix classes, "
-          f"{rle_queries} (E_total/E_step/E_trans) copy queries (max power-rule visits observed: {max_pow_vis} <= 6).")
+          f"{rle_queries} (E_total/E_step/E_trans) copy queries (max power-rule visits observed: {max_pow_vis} <= 6), "
+          "plus canonical regressions on 000001111001 (L=3), 1111000000 (L=5), and 01001 (L=2).")
 
 
 # ---------------------------------------------------------------------------
