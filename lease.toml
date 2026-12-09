@@ -1,13 +1,14 @@
-id = "transducers-and-sequential-functions--wfst-skip-monoid-and-rank-obstruction"
+id = "transducers-and-sequential-functions--wfst-affine-period-collapse-and-cover"
 holder = "agy"
-instance = "a6424b75beb9b9e6"
-session = "c4a0188995f7"
-claimed_at = "2026-12-09T02:44:26+00:00"
-expires = "2026-12-09T10:44:26+00:00"
-owned_paths = ["research/transducers-and-sequential-functions/wfst-skip-monoid-and-rank-obstruction/", "library/laws/wfst-skip-monoid-and-rank-obstruction.md", "library/realisations/wfst_skip_monoid_and_rank_obstruction_check.py"]
-mechanisms = ["wfst-affine-discovery:stepwise-agreement-partition-monoid", "wfst-affine-obstruction:same-topology-two-loop-prefix-rank", "wfst-affine-acquisition:rle1-candidate-count-recurrence"]
+instance = "592d3985918dac37"
+session = "f19b3aea1036"
+claimed_at = "2026-12-09T02:44:11+00:00"
+expires = "2026-12-09T10:44:33+00:00"
+owned_paths = ["research/transducers-and-sequential-functions/wfst-affine-period-collapse-and-cover/", "library/laws/wfst-affine-period-collapse-and-minimal-cover.md", "library/realisations/wfst_affine_period_collapse_check.py"]
+mechanisms = ["wfst-affine-quotient:rank-period-collapse-and-moore-minimality", "wfst-affine-cover:optimal-greedy-dp-and-rle1-phase-budget"]
 programmes = ["transducers-and-sequential-functions"]
-question = "For deterministic additive-weight finite-state transducers (with RLE1 as worked example), prove the composable stepwise-agreement partition monoid (f_u, Pi_u) for exact interior-cut skip discovery (including |Q|-1 periodic stabilisation and non-composability of net-weight equality), classify RLE1's exact reachable partitions (9 on the 5 entry cases and exact closed form on the 3q+2 minimal length transducer), prove the same-topology two-loop RLE1 affine-vs-prefix-rank obstruction (identical BWT/LF/Rauzy topology collapsing to uniform affine drift or forcing Omega(k)-bit prefix-rank), and prove the exact RLE1 candidate-count recurrence and O((r+H+m)log^2 n) cut-acquisition cost."
+question = "For deterministic additive-weight finite-state transducers (with bzip2 RLE1 as worked example), prove the rank-bounded affine-period collapse theorem (mu <= k_u, h <= max(k_u, floor(k_u/2)*ceil(k_u/2)), same-cycle zero-slope cancellation, and the rank-2 trichotomy forcing mu <= 1 and h = 1 whenever K != 0), derive the exact RLE1 collapse to mu <= 2 (sharp at u=ab), h in {1,2,5}, and K != 0 => (mu <= 1, h = 1) for all alphabet sizes q >= 2, characterise exact minimal affine period and transient via the canonical relative-increment Moore quotient D_bar(M) with tight state-vs-increment separation witnesses and exact RLE1 quotient rigidity |D_bar(RLE1_q)| = 9q^2 + 9q + 3, and prove greedy optimality for bounded-period multi-stretch affine coverings alongside exact space-vs-lookup tradeoffs and entry-phase multiplicity bounds."
 draws_on = ["sources/registry.tsv@3db3af159eba169653ac0c216ec282725454514d", "library/laws/weighted-transducer-affine-sampling.md@3db3af159eba169653ac0c216ec282725454514d"]
 base = "3db3af159eba169653ac0c216ec282725454514d"
 released = false
+checkpoint = "work/wfst-affine-period-collapse-and-cover"
