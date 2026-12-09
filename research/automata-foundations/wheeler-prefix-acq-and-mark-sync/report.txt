@@ -1,0 +1,33 @@
+[Suite 1 PASS] 7232 primitive words, 61324 (word, L) instances
+  Multi-symbol exact K_L = 1 + (r-1)L witnesses (k, L, r, K_L): [(4, 8, 5, 33), (8, 8, 9, 65), (16, 8, 17, 129)]
+  Binary Theta(rL) witnesses (k, L, n, r, K_L, K_L/(rL)): [(4, 16, 74, 8, 59, 0.4609), (4, 32, 138, 8, 123, 0.4805), (4, 64, 266, 8, 251, 0.4902), (8, 64, 548, 16, 485, 0.4736)]
+[Suite 2 PASS] 7232 words, 61324 instances, 32092 ov / 24824 ord gap-ends in A_L
+  Min dest-clipping witness (w, L, p, mu, cid, iv): (b'\x00\x00\x01\x00', 2, 3, 0, 0, (0, 1))
+  Min passive copy-landing (ov):  (7, 2, 2, b'\x00\x00\x01\x00\x00\x00\x01', 3, 2, 5, 1, 1, 0, 0, False)
+  Min passive copy-landing (ord): (7, 2, 2, b'\x00\x00\x01\x00\x00\x00\x01', 3, 2, 5, 1, 1, 0, 0, False)
+  Min passive mu-jump (mode, ...): ('ov', 9, 2, 2, b'\x00\x00\x00\x01\x00\x00\x00\x00\x01', 4, 3, 7, 1, 2, 0, 0, True)
+[Suite 3 PASS] 123,312 exhaustive mark-subset IFF checks, 16 stride-(B,L) synchronization checks
+  Min run-end fail (active, ov):  (7, 2, 2, b'\x00\x01\x00\x01\x01\x00\x01', 4, 1, (3, 5), [4, 6, 1], [1, 0, 0], [4, 6])
+  Min run-end fail (active, ord): (7, 2, 2, b'\x00\x01\x00\x01\x01\x00\x01', 4, 1, (3, 5), [4, 6, 1], [1, 0, 0], [4, 6])
+  Min run-end fail (passive, ov): (7, 2, 2, b'\x00\x00\x00\x01\x00\x00\x01', 5, 2, (3, 4), [5, 2], [0, 0], [])
+  Grammar-crossing witness:       (b'10011010011000110101', 4, [0, 4, 8, 12, 16], 1, 7, [3], [1], b'0011', [12])
+[Suite 4 PASS] 5074 canonical RLE1 streams, 81,901 matched pairs, 29925 shadow checks, 363 all-state words
+  Min encoded==decoded!= witness: (5, 1, b'\x00\x00\x00\x00\x00', 0, 4, b'\x00', (None, 0), (0, 4), b'\x00', b'')
+  Min output==exit!= (all L):     (2, 1, b'\x00\x00', 0, 1, b'\x00', (None, 0), (0, 1), b'\x00', (0, 1), (0, 2), ('FRESH',), ('FRESH',))
+  Min output==exit!= (L>=4):      (5, 4, b'\x01\x01\x01\x01\x01', 0, 1, b'\x01\x01\x01\x01', (None, 0), (1, 1), b'\x01\x01\x01\x01', (1, 4), (None, 0), ('FRESH',), ('RUN', 1))
+  Min overlap dec-shift witness:  (10, 4, b'\x01\x01\x01\x01\x00\x00\x00\x00\x00\x00', 4, 6, b'\x00\x00\x00\x00', 2, 1, b'\x00\x00\x00')
+[Suite 5 PASS] Sweep comparison:
+  22:25_rank_obstruction: n=1027, r=186, L=16, global_ord=844
+    k-local cov/M_k: k=1: 716/144, k=2: 716/144, k=4: 716/144
+    Wheeler full (K_L=273, LF_steps=89): fixed=784 (49c), ext=844 (7c)
+    Wheeler active (|A_L|=3): fixed=112 (7c), ext=716 (6c)
+  structured_json_proxy_L8: n=1947, r=270, L=8, global_ord=1838
+    k-local cov/M_k: k=1: 1492/397, k=2: 1609/191, k=4: 1676/130
+    Wheeler full (K_L=435, LF_steps=301): fixed=1784 (223c), ext=1832 (132c)
+    Wheeler active (|A_L|=16): fixed=1248 (156c), ext=1618 (130c)
+  structured_json_proxy_L16: n=1947, r=270, L=16, global_ord=1543
+    k-local cov/M_k: k=1: 1321/263, k=2: 1388/106, k=4: 1459/63
+    Wheeler full (K_L=897, LF_steps=698): fixed=1456 (91c), ext=1569 (66c)
+    Wheeler active (|A_L|=38): fixed=1104 (69c), ext=1485 (65c)
+[Explicit Witnesses PASS] 0101101 run-end table, 1112222112 RLE1 shadow table, and canonical RLE1 separation regressions verified
+ALL 5 SUITES + EXPLICIT WITNESSES PASSED
