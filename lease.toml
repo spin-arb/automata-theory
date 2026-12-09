@@ -1,14 +1,14 @@
 id = "composition-and-summaries--wheeler-tropical-rauzy-copy-acquisition"
-holder = "agy"
-instance = "853bdba77e253090"
-session = "51417c8bf7b8"
-claimed_at = "2026-12-09T02:37:53+00:00"
-expires = "2026-12-09T06:37:53+00:00"
+holder = "antigravity"
+instance = "48e10f944aece01d"
+session = "d8446e29e9e7"
+claimed_at = "2026-12-09T09:21:58+00:00"
+expires = "2026-12-09T17:21:58+00:00"
 owned_paths = ["research/composition-and-summaries/wheeler-tropical-rauzy-copy-acquisition/", "library/constructions/wheeler-tropical-rauzy-copy-acquisition/", "library/laws/wheeler-tropical-rauzy-copy-acquisition/"]
-mechanisms = ["wheeler-tropical-rauzy:resettable-min-monoid-over-phi-inv", "wheeler-tropical-rauzy:rle1-4zeta-seam-trigger-certificate", "wheeler-tropical-rauzy:run-end-obstruction-and-sweep-comparison"]
+mechanisms = ["wheeler-tropical-rauzy-copy-acquisition:second-reading-and-integration"]
 programmes = ["composition-and-summaries"]
-question = "Constructively solve fixed-length copy discovery on a primitive cyclic word T (primary seam explicit) via Wheeler length-L prefix classes (mus-staircase #post-9) and a resettable-tropical evaluation monoid over weighted Phi^-1 Rauzy induction: prove and verify (1) minimal run-end insufficiency witnesses (both interior-of-run and straddling-run) and the exact class-minimum aggregate m(C); (2) exact single-pass acquisition of (rank, class_id, m(C)) for sparse writer marks across distinct grammar boundaries with accelerated-phase closure and without full SA/LCP or chart overlays; (3) the 4*zeta RLE1 seam-trigger theorem giving exact output-byte (and for L>=4 exit-state) clean-source certificates m_clean(C) plus minimal trigger-class obstructions; and (4) structural and quantitative comparison against the k-local run-boundary neighbour sweep."
-draws_on = ["docs/REMIT.md@16b3266a59a7e5a920115bcfd2295afb428b6863", "sources/registry.tsv@16b3266a59a7e5a920115bcfd2295afb428b6863", "library/README.md@16b3266a59a7e5a920115bcfd2295afb428b6863"]
+question = "Independent second reading and exact-head soundness audit/integration of PR #21 (wheeler-tropical-rauzy-copy-acquisition): independently verify Lemma 1 (clipped Y_L), Law 1 & Obstructions 2A-2C, resettable-tropical monoid M_RT & Phi^-1 Rauzy acquisition, Law 3 & Obstructions 3A-3D (4*zeta RLE1 seam-trigger and L>=3 exit-state synchronization on canonical bzip2 RLE1, including interior-cut vs whole-copy vs continuation semantics), run verify_wheeler_tropical.py and frontier.py check, and either integrate under exact-head merge gates or record exact soundness defects."
+draws_on = ["library/constructions/fl-rauzy-first-visit-rle1-cert/rle1-output-certificate-and-product-cocycle.md@1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d"]
 checkpoint = "work/wheeler-tropical-rauzy-copy-acquisition"
-base = "16b3266a59a7e5a920115bcfd2295afb428b6863"
-released = true
+base = "1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d"
+released = false
