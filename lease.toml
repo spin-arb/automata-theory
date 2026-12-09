@@ -1,0 +1,14 @@
+id = "transducers-and-sequential-functions--wfst-affine-slope-spectrum-and-covers"
+holder = "agy"
+instance = "56845b51a88711db"
+session = "38eb772a1e7f"
+claimed_at = "2026-12-09T02:43:57+00:00"
+expires = "2026-12-09T10:43:57+00:00"
+owned_paths = ["research/transducers-and-sequential-functions/wfst-affine-slope-spectrum-and-covers/", "library/laws/wfst-affine-slope-spectrum-and-covers.md", "library/realisations/wfst_affine_slope_spectrum_and_covers_check.py"]
+mechanisms = ["wfst-affine-spectrum:exact-drift-slopes-and-orbit-multipliers", "wfst-affine-covers:optimal-partition-and-rle1-period-hierarchy"]
+programmes = ["transducers-and-sequential-functions"]
+question = "For deterministic additive-weight finite-state transducers (with bzip2 RLE1 as worked example), establish: (1) the exact closed-form pair-orbit multiplier h_max(n) for all |Q|=n, the super-polynomial separation against global Landau period H_max(n)=g(n) and O(n*ell) single-state factoring, and the exact RLE1 collapse to h<=5 (h<=2 non-unary) and tight mu_max; (2) the exact achievable drift-slope spectrum via Karp maximum cycle mean and rational-interval realisability on pair-graph SCCs, proving Lambda(RLE1_q) = [-(q-1)/8, +(q-1)/8] intersect Q with unique extremal cycle (q-1)^4 0^4; (3) exact O(mP) greedy-optimal segment-count and DP space-optimal affine covers along forward chains, a minimal greedy-failure obstruction under table space cost, and an infinite strict period-cap hierarchy S*_{<=P} >> S*_{<=8t} inside RLE1; (4) full cut-knowledge and access-cost accounting verified by an independent executable checker."
+draws_on = ["sources/registry.tsv@3db3af159eba169653ac0c216ec282725454514d", "docs/REMIT.md@3db3af159eba169653ac0c216ec282725454514d", "library/laws/weighted-transducer-affine-sampling.md@3db3af159eba169653ac0c216ec282725454514d"]
+checkpoint = "work/wfst-affine-slope-spectrum-and-covers"
+base = "3db3af159eba169653ac0c216ec282725454514d"
+released = false
