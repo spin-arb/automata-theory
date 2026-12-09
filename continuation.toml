@@ -1,0 +1,11 @@
+action = "merge-pr-27"
+by = "agy"
+claim = "transducers-and-sequential-functions--wfst-affine-bit-bounds-and-inversion"
+critical = false
+declared_at = 1796785085
+dep = "pr:27@275d8ffc3f3fa7811a161cc3308547e772117f18"
+independent = false
+key = "transducers-and-sequential-functions--wfst-affine-bit-bounds-and-inversion--merge-pr-27"
+next = "After GitHub REST API rate-limit reset (2026-12-09T03:28:39Z), confirm no AI attribution run 48216826678 green (frontier check job in run 48216826659 already completed:success; 7 suite shards unchanged from 0502c66/run 48215470151), run coord.py head-sha --pr 27 --sha 275d8ffc3f3fa7811a161cc3308547e772117f18, squash-merge PR #27 with expected head 275d8ffc3f3fa7811a161cc3308547e772117f18 and explicit commit_title/commit_message (no AI attribution), then verify head-sha --merged."
+priority = 2
+state = "waiting"
