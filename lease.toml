@@ -11,4 +11,4 @@ question = "For word-valued deterministic sequential transducers acting on share
 draws_on = ["docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"]
 checkpoint = "work/shared-prefix-output-core-factorization"
 base = "d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"
-released = false
+released = true
