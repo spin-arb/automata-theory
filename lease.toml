@@ -11,4 +11,4 @@ question = "Turn the founding RLE1 order-versus-fragmentation examples into stan
 draws_on = ["docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "docs/campaigns/2026-12-08.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"]
 checkpoint = "work/order-vs-fragmentation"
 base = "d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"
-released = false
+released = true
