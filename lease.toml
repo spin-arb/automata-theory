@@ -11,4 +11,4 @@ question = "Independent second reading, soundness audit (especially RLE1 count-s
 draws_on = ["46f6ddd40c8e28f28cc7d9a00209bb8a1c630d02:library/constructions/wheeler-prefix-acq-and-mark-sync/README.md", "46f6ddd40c8e28f28cc7d9a00209bb8a1c630d02:library/laws/wheeler-prefix-acq-and-mark-sync/README.md"]
 checkpoint = "work/wheeler-prefix-acq-and-mark-sync"
 base = "1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d"
-released = false
+released = true
