@@ -1,14 +1,14 @@
 id = "automata-foundations--wheeler-prefix-acq-and-mark-sync"
 holder = "agy"
-instance = "5d0bd7244b52449a"
-session = "99b0a7c166e2"
-claimed_at = "2026-12-09T02:39:20+00:00"
-expires = "2026-12-09T06:39:20+00:00"
+instance = "f316bb76a663ea37"
+session = "7d3977d0f054"
+claimed_at = "2026-12-09T09:21:15+00:00"
+expires = "2026-12-09T17:21:15+00:00"
 owned_paths = ["research/automata-foundations/wheeler-prefix-acq-and-mark-sync/", "library/constructions/wheeler-prefix-acq-and-mark-sync/", "library/laws/wheeler-prefix-acq-and-mark-sync/"]
 mechanisms = ["wheeler-prefix-class:lf-terminal-acquisition-and-class-count-bound", "wheeler-prefix-class:sparse-writer-mark-sufficiency-and-rle1-output-cert"]
 programmes = ["automata-foundations"]
-question = "For a primitive cyclic word T at fixed copy length L, derive and verify a Wheeler-coherent length-L prefix-class acquisition from clipped terminal residuals (without full SA/LCP, suffix index, or chart overlays) with an exact class-count law K_L <= 1 + rL and tight Theta(rL) witness; prove the active-class global gap-end theorem (|A_L| <= r+1) and passive copy-landing obstruction; characterize exact necessary and sufficient sparse writer-mark sufficiency conditions (overlap and ordinary) across distinct grammar boundaries with explicit primary-seam source safety and minimal failure witnesses for run-end, grammar-boundary, and periodic marks; determine the exact extra RLE1 output-byte certificate (4*zeta count-shadow effective entry tag, decoded length, and cumulative expansion offset) separating output-byte equality from exit-state preservation; and compare acquisition work against the k-local run-boundary neighbour sweep."
-draws_on = ["docs/REMIT.md@0b606e61a87e454d6ec5c3074a372b8ba79f423b", "sources/registry.tsv@0b606e61a87e454d6ec5c3074a372b8ba79f423b", "library/README.md@0b606e61a87e454d6ec5c3074a372b8ba79f423b"]
+question = "Independent second reading, soundness audit (especially RLE1 count-shadow certificate, exit-state preservation, interior cuts, and primary-seam / sparse-mark laws), and integration of PR #23 (automata-foundations--wheeler-prefix-acq-and-mark-sync)."
+draws_on = ["46f6ddd40c8e28f28cc7d9a00209bb8a1c630d02:library/constructions/wheeler-prefix-acq-and-mark-sync/README.md", "46f6ddd40c8e28f28cc7d9a00209bb8a1c630d02:library/laws/wheeler-prefix-acq-and-mark-sync/README.md"]
 checkpoint = "work/wheeler-prefix-acq-and-mark-sync"
-base = "0b606e61a87e454d6ec5c3074a372b8ba79f423b"
-released = true
+base = "1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d"
+released = false
