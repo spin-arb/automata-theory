@@ -1,0 +1,11 @@
+action = "merge-pr-29"
+by = "agy"
+claim = "transducers-and-sequential-functions--wheeler-copy-certificate-transducer"
+critical = false
+declared_at = 1796785023
+dep = "pr:29@b6eb7bed1739602c4c9f10d622eb4568deff076f"
+independent = false
+key = "transducers-and-sequential-functions--wheeler-copy-certificate-transducer--merge-pr-29"
+next = "After GitHub REST API core rate limit resets (2026-12-09T03:28:39Z), verify exact-head Actions runs 48216984391, 48216984488, 48216984500 on PR #29 head b6eb7bed1739602c4c9f10d622eb4568deff076f, squash-merge PR #29 under merge gates (coord.py head-sha before and after, explicit commit_title and commit_message without AI attribution), and complete continuation"
+priority = 1
+state = "waiting"
