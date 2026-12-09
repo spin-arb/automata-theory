@@ -1,0 +1,98 @@
+=== CHECK 1 & 2: Five-Monoid Closure, Green's Structure & Diamond Surjections ===
+
+(r=2, L=3, q=2):
+  M_tag     : |M|=109  |E|= 53  D2= 6x 6(H=C2, grp=20)  K= 6x 5(H=1)  hom=2xC3  regular=True
+  M_wtag    : |M|= 92  |E|= 44  D2= 5x 6(H=C2, grp=16)  K= 5x 5(H=1)  hom=2xC3  regular=True
+  T_byte    : |M|= 72  |E|= 24  D2= 5x 6(H=C2, grp=16)  K= 1x 5(H=1)  hom=2xC3  regular=True
+  M_wtag_len: |M|= 77  |E|= 36  D2= 5x 5(H=C2, grp=13)  K= 5x 4(H=1)  hom=2xC3  regular=True
+  T_len     : |M|= 61  |E|= 20  D2= 5x 5(H=C2, grp=13)  K= 1x 4(H=1)  hom=2xC3  regular=True
+  Diamond surjections (5 homomorphisms + commutativity): PASS
+
+(r=2, L=3, q=3):
+  M_tag     : |M|=235  |E|=109  D2= 9x 9(H=C2, grp=42)  K= 9x 7(H=1)  hom=3xC3  regular=True
+  M_wtag    : |M|=185  |E|= 83  D2= 7x 9(H=C2, grp=30)  K= 7x 7(H=1)  hom=3xC3  regular=True
+  T_byte    : |M|=143  |E|= 41  D2= 7x 9(H=C2, grp=30)  K= 1x 7(H=1)  hom=3xC3  regular=True
+  M_wtag_len: |M|=143  |E|= 61  D2= 7x 7(H=C2, grp=22)  K= 7x 5(H=1)  hom=3xC3  regular=True
+  T_len     : |M|=113  |E|= 31  D2= 7x 7(H=C2, grp=22)  K= 1x 5(H=1)  hom=3xC3  regular=True
+  Diamond surjections (5 homomorphisms + commutativity): PASS
+
+(r=3, L=4, q=2):
+  M_tag     : |M|=193  |E|= 83  D2= 8x 8(H=C2, grp=24)  K= 8x 7(H=1)  hom=2xC4  regular=True
+  M_wtag    : |M|=170  |E|= 72  D2= 7x 8(H=C2, grp=20)  K= 7x 7(H=1)  hom=2xC4  regular=True
+  T_byte    : |M|=128  |E|= 30  D2= 7x 8(H=C2, grp=20)  K= 1x 7(H=1)  hom=2xC4  regular=True
+  M_wtag_len: |M|=149  |E|= 62  D2= 7x 7(H=C2, grp=17)  K= 7x 6(H=1)  hom=2xC4  regular=True
+  T_len     : |M|=113  |E|= 26  D2= 7x 7(H=C2, grp=17)  K= 1x 6(H=1)  hom=2xC4  regular=True
+  Diamond surjections (5 homomorphisms + commutativity): PASS
+
+(r=3, L=4, q=3):
+  M_tag     : |M|=421  |E|=172  D2=12x12(H=C2, grp=48)  K=12x10(H=1)  hom=3xC4  regular=True
+  M_wtag    : |M|=353  |E|=140  D2=10x12(H=C2, grp=36)  K=10x10(H=1)  hom=3xC4  regular=True
+  T_byte    : |M|=263  |E|= 50  D2=10x12(H=C2, grp=36)  K= 1x10(H=1)  hom=3xC4  regular=True
+  M_wtag_len: |M|=293  |E|=112  D2=10x10(H=C2, grp=28)  K=10x 8(H=1)  hom=3xC4  regular=True
+  T_len     : |M|=221  |E|= 40  D2=10x10(H=C2, grp=28)  K= 1x 8(H=1)  hom=3xC4  regular=True
+  Diamond surjections (5 homomorphisms + commutativity): PASS
+
+(r=4, L=5, q=2):
+  M_tag     : |M|=301  |E|=121  D2=10x10(H=C2, grp=28)  K=10x 9(H=1)  hom=2xC5  regular=True
+  M_wtag    : |M|=272  |E|=108  D2= 9x10(H=C2, grp=24)  K= 9x 9(H=1)  hom=2xC5  regular=True
+  T_byte    : |M|=200  |E|= 36  D2= 9x10(H=C2, grp=24)  K= 1x 9(H=1)  hom=2xC5  regular=True
+  M_wtag_len: |M|=245  |E|= 96  D2= 9x 9(H=C2, grp=21)  K= 9x 8(H=1)  hom=2xC5  regular=True
+  T_len     : |M|=181  |E|= 32  D2= 9x 9(H=C2, grp=21)  K= 1x 8(H=1)  hom=2xC5  regular=True
+  Diamond surjections (5 homomorphisms + commutativity): PASS
+
+(r=4, L=5, q=3):
+  M_tag     : |M|=661  |E|=253  D2=15x15(H=C2, grp=54)  K=15x13(H=1)  hom=3xC5  regular=True
+  M_wtag    : |M|=575  |E|=215  D2=13x15(H=C2, grp=42)  K=13x13(H=1)  hom=3xC5  regular=True
+  T_byte    : |M|=419  |E|= 59  D2=13x15(H=C2, grp=42)  K= 1x13(H=1)  hom=3xC5  regular=True
+  M_wtag_len: |M|=497  |E|=181  D2=13x13(H=C2, grp=34)  K=13x11(H=1)  hom=3xC5  regular=True
+  T_len     : |M|=365  |E|= 49  D2=13x13(H=C2, grp=34)  K= 1x11(H=1)  hom=3xC5  regular=True
+  Diamond surjections (5 homomorphisms + commutativity): PASS
+
+=== CHECK 3: Rees Matrix Isomorphism D_2^0 ~= M^0(C_2; I, Lambda; P) ===
+  M_wtag / T_byte    (r=2, q=2): |I|= 5, |Lambda|= 6, |P_nz|=16, checked=  3600 pairs (nz= 1920, z=  1680): PASS
+  M_wtag / T_byte    (r=2, q=3): |I|= 7, |Lambda|= 9, |P_nz|=30, checked= 15876 pairs (nz= 7560, z=  8316): PASS
+  M_wtag / T_byte    (r=3, q=2): |I|= 7, |Lambda|= 8, |P_nz|=20, checked= 12544 pairs (nz= 4480, z=  8064): PASS
+  M_wtag / T_byte    (r=3, q=3): |I|=10, |Lambda|=12, |P_nz|=36, checked= 57600 pairs (nz=17280, z= 40320): PASS
+  M_wtag / T_byte    (r=4, q=2): |I|= 9, |Lambda|=10, |P_nz|=24, checked= 32400 pairs (nz= 8640, z= 23760): PASS
+  M_wtag / T_byte    (r=4, q=3): |I|=13, |Lambda|=15, |P_nz|=42, checked=152100 pairs (nz=32760, z=119340): PASS
+  M_wtag_len / T_len (r=2, q=2): |I|= 5, |Lambda|= 5, |P_nz|=13, checked=  2500 pairs (nz= 1300, z=  1200): PASS
+  M_wtag_len / T_len (r=2, q=3): |I|= 7, |Lambda|= 7, |P_nz|=22, checked=  9604 pairs (nz= 4312, z=  5292): PASS
+  M_wtag_len / T_len (r=3, q=2): |I|= 7, |Lambda|= 7, |P_nz|=17, checked=  9604 pairs (nz= 3332, z=  6272): PASS
+  M_wtag_len / T_len (r=3, q=3): |I|=10, |Lambda|=10, |P_nz|=28, checked= 40000 pairs (nz=11200, z= 28800): PASS
+  M_wtag_len / T_len (r=4, q=2): |I|= 9, |Lambda|= 9, |P_nz|=21, checked= 26244 pairs (nz= 6804, z= 19440): PASS
+  M_wtag_len / T_len (r=4, q=3): |I|=13, |Lambda|=13, |P_nz|=34, checked=114244 pairs (nz=22984, z= 91260): PASS
+
+=== CHECK 4: Idempotent-Generation Parity Dichotomy & EA Membership ===
+  r=2 (L=3), q=2: <E(M)> aperiodic=False | M_tag:105/109  M_wtag:88/92  T_byte:68/72  M_wtag_len:73/77  T_len:57/61
+  r=2 (L=3), q=3: <E(M)> aperiodic=False | M_tag:229/235  M_wtag:179/185  T_byte:137/143  M_wtag_len:137/143  T_len:107/113
+  r=3 (L=4), q=2: <E(M)> aperiodic=True  | M_tag:123/193  M_wtag:108/170  T_byte:66/128  M_wtag_len:94/149  T_len:58/113
+  r=3 (L=4), q=3: <E(M)> aperiodic=True  | M_tag:268/421  M_wtag:224/353  T_byte:134/263  M_wtag_len:184/293  T_len:112/221
+  r=4 (L=5), q=2: <E(M)> aperiodic=False | M_tag:293/301  M_wtag:264/272  T_byte:192/200  M_wtag_len:237/245  T_len:173/181
+  r=4 (L=5), q=3: <E(M)> aperiodic=False | M_tag:649/661  M_wtag:563/575  T_byte:407/419  M_wtag_len:485/497  T_len:353/365
+  D_2 idemp-gen (r=2, q=2): |<E(D_2)> cap D_2| =  60 /  60 (ratio=1.00): PASS
+  D_2 idemp-gen (r=2, q=3): |<E(D_2)> cap D_2| = 126 / 126 (ratio=1.00): PASS
+  D_2 idemp-gen (r=3, q=2): |<E(D_2)> cap D_2| =  56 / 112 (ratio=0.50): PASS
+  D_2 idemp-gen (r=3, q=3): |<E(D_2)> cap D_2| = 120 / 240 (ratio=0.50): PASS
+  D_2 idemp-gen (r=4, q=2): |<E(D_2)> cap D_2| = 180 / 180 (ratio=1.00): PASS
+  D_2 idemp-gen (r=4, q=3): |<E(D_2)> cap D_2| = 390 / 390 (ratio=1.00): PASS
+  D_2 idemp-gen (r=5, q=2): |<E(D_2)> cap D_2| = 132 / 264 (ratio=0.50): PASS
+  D_2 idemp-gen (r=5, q=3): |<E(D_2)> cap D_2| = 288 / 576 (ratio=0.50): PASS
+
+=== CHECK 5: Weighted m=0 (mod L) Congruence & 7-Representation Witnesses ===
+  r=2 (L=3): 0^31^30 == 1^30^4 verified on all 7 states & 225 contexts; all 4 separation witnesses + w(1)=1 edge case: PASS
+  r=3 (L=4): 0^41^40 == 1^40^5 verified on all 10 states & 225 contexts; all 4 separation witnesses + w(1)=1 edge case: PASS
+  r=4 (L=5): 0^51^50 == 1^50^6 verified on all 13 states & 225 contexts; all 4 separation witnesses + w(1)=1 edge case: PASS
+
+=== CHECK 6: Closed-Form Prepend-Cascade Law & Two-Bit Selector Monoid ===
+  r=2 (L=3):  9774 exhaustive prepend-cascade transitions & normal-form state checks: PASS (actions=['copyA', 'keep', 'swap'])
+  r=3 (L=4):  9774 exhaustive prepend-cascade transitions & normal-form state checks: PASS (actions=['copyA', 'keep', 'swap'])
+  r=4 (L=5):  9774 exhaustive prepend-cascade transitions & normal-form state checks: PASS (actions=['copyA', 'keep', 'swap'])
+  Selector update monoid T_2^sel: |T_2^sel|=4, |E|=3, D-classes=[(2, 1, 1, [2]), (2, 2, 1, [1])]: PASS
+  Seed 4-witnesses (len 22, r=4): common 5-case lengths=(22, 22, 22, 21, 22), selector pairs=[(0, 0), (0, 1), (1, 0), (1, 1)]: PASS
+  Minimal 4-witnesses for r=2 (L=3): len=8, common 3-case lengths=(6, 6, 6), pairs=[(0, 0), (0, 1), (1, 0), (1, 1)]: PASS
+    pair (0, 0): 10001220
+    pair (0, 1): 1001110
+    pair (1, 0): 122110
+    pair (1, 1): 1000120
+
+ALL SIX FROZEN CHECKS PASSED WITH ZERO DISCREPANCIES.
