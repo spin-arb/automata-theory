@@ -1,0 +1,14 @@
+id = "transducers-and-sequential-functions--wfst-birkhoff-and-run-record-collapse"
+holder = "agy"
+instance = "c583f7b532ced87a"
+session = "9984003ef8a5"
+claimed_at = "2026-12-09T02:43:24+00:00"
+expires = "2026-12-09T05:43:24+00:00"
+owned_paths = ["research/transducers-and-sequential-functions/wfst-birkhoff-and-run-record-collapse/", "library/laws/wfst-reduced-holonomy-birkhoff-normal-form.md", "library/constructions/wfst-run-record-cocycle-evaluation.md", "library/realisations/wfst_reduced_holonomy_birkhoff_check.py"]
+mechanisms = ["wfst-reduced-holonomy:imprimitivity-integrality-and-cotree-birkhoff-rank", "wfst-reduced-holonomy:run-record-collapse-and-rle1-holonomy-reduction"]
+programmes = ["transducers-and-sequential-functions"]
+question = "For deterministic additive-weight finite-state transducers (with general (q,k,v) RLE1 as the worked example), prove the imprimitivity-period integrality law (d*lambda in Z) and spanning-tree co-tree Birkhoff-sum normal form on pair-automaton SCCs (bounding non-affine edge-count support by <= beta_1 - 1 and establishing exact cohomological rank collapse), prove the closed-form topology, imprimitivity parity (1 for even k, 2 for odd k), Betti number beta_1 = O(q^2), and quadratic reduced-holonomy collapse to <= |im v| signed letter counters for RLE1, and prove the run-record / interval-exchange separation showing that the Tier-2 c(V) four-BWT-run Fibonacci witness (Omega(log m) in every RLSLP and Omega(m) in bounded-period affine segments) collapses to O(1) space and O(log m) query time via the Euclidean Beatty floor-sum recursion (and O(Pr + |Q|S_Rauzy) for general WFSTs with explicit cut-access cost accounting)."
+draws_on = ["sources/registry.tsv@280333654aadf81612c01f49ff45d167b223550c", "docs/REMIT.md@280333654aadf81612c01f49ff45d167b223550c", "library/laws/weighted-transducer-affine-sampling.md@280333654aadf81612c01f49ff45d167b223550c"]
+checkpoint = "work/wfst-birkhoff-and-run-record-collapse"
+base = "280333654aadf81612c01f49ff45d167b223550c"
+released = false
