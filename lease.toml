@@ -11,4 +11,4 @@ question = "Independent second reading, soundness verification, and exact-head i
 draws_on = ["docs/REMIT.md@1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d", "sources/registry.tsv@1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d"]
 checkpoint = "composition-and-summaries--unknown-entry-interval-summary"
 base = "1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d"
-released = false
+released = true
