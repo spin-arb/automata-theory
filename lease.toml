@@ -1,14 +1,14 @@
-id = "transducers-and-sequential-functions--wfst-skip-monoid-and-rank-obstruction"
+id = "transducers-and-sequential-functions--rle1-copy-cert-second-reading"
 holder = "agy"
-instance = "a6424b75beb9b9e6"
-session = "c4a0188995f7"
-claimed_at = "2026-12-09T02:44:26+00:00"
-expires = "2026-12-09T10:59:57+00:00"
-owned_paths = ["research/transducers-and-sequential-functions/wfst-skip-monoid-and-rank-obstruction/", "library/laws/wfst-skip-monoid-and-rank-obstruction.md", "library/realisations/wfst_skip_monoid_and_rank_obstruction_check.py"]
-mechanisms = ["wfst-affine-discovery:stepwise-agreement-partition-monoid", "wfst-affine-obstruction:same-topology-two-loop-prefix-rank", "wfst-affine-acquisition:rle1-candidate-count-recurrence"]
+instance = "f8d762b43048db73"
+session = "7bd73102e844"
+claimed_at = "2026-12-09T09:17:10+00:00"
+expires = "2026-12-09T17:17:10+00:00"
+owned_paths = ["research/transducers-and-sequential-functions/rle1-copy-cert-second-reading/", "library/constructions/fl-rauzy-first-visit-rle1-cert/", "library/derivations/fl-rauzy-first-visit-rle1-cert/", "research/transducers-and-sequential-functions/fl-rauzy-first-visit-rle1-cert/"]
+mechanisms = ["fl-rauzy:rle1-total-step-trans-certificate-and-product-cocycle", "rle1-copy-cert:second-reading-and-incomparability-correction"]
 programmes = ["transducers-and-sequential-functions"]
-question = "For deterministic additive-weight finite-state transducers (with RLE1 as worked example), prove the composable stepwise-agreement partition monoid (f_u, Pi_u) for exact interior-cut skip discovery (including |Q|-1 periodic stabilisation and non-composability of net-weight equality), classify RLE1's exact reachable partitions (9 on the 5 entry cases and exact closed form on the 3q+2 minimal length transducer), prove the same-topology two-loop RLE1 affine-vs-prefix-rank obstruction (identical BWT/LF/Rauzy topology collapsing to uniform affine drift or forcing Omega(k)-bit prefix-rank), and prove the exact RLE1 candidate-count recurrence and O((r+H+m)log^2 n) cut-acquisition cost."
-draws_on = ["sources/registry.tsv@3db3af159eba169653ac0c216ec282725454514d", "library/laws/weighted-transducer-affine-sampling.md@3db3af159eba169653ac0c216ec282725454514d"]
-base = "3db3af159eba169653ac0c216ec282725454514d"
+question = "Independent second reading of RLE1 copy-certificate equivalence relations in #22 (and comparison with #29): verify and narrow the false inclusion trans <= step (incomparability witnessed by canonical 000001111001 and 00), audit all downstream proofs and checker assertions in #22, record exact requirements for whole copy, continuation, and interior encoded cuts while preserving the valid sparse first-visit construction, and land minimal corrections and durable regressions."
+draws_on = ["1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d:library/constructions/fl-rauzy-first-visit-rle1-cert/rle1-output-certificate-and-product-cocycle.md", "b6eb7bed1739602c4c9f10d622eb4568deff076f:library/derivations/rle1-output-certificate-hierarchy.md"]
+checkpoint = "work/rle1-copy-cert-second-reading"
+base = "1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d"
 released = false
-checkpoint = "work/wfst-skip-monoid-and-rank-obstruction"
