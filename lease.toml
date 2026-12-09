@@ -1,14 +1,14 @@
-id = "construction-discovery--phase-native-shared-prefix-slp"
+id = "monoids-and-congruences--rle1-summary-monoid-and-congruences"
 holder = "agy"
-instance = "f443d343ecef99f3"
-session = "667e95f3bbf7"
-claimed_at = "2026-12-09T02:28:43+00:00"
-expires = "2026-12-09T06:28:43+00:00"
-owned_paths = ["research/construction-discovery/phase-native-shared-prefix-slp/", "library/structures/phase-native-shared-prefix-slp.md", "library/laws/phase-slp-reverse-scan-and-inlining-laws.md", "library/derivations/right-end-induction-births-and-phase-widths.md", "library/realisations/phase-slp-checker/"]
-mechanisms = ["phase-slp:reverse-scan-ownership-and-copy-balance", "phase-slp:threshold-inlining-and-dispatch-tradeoff", "right-end-induction:formal-birth-twin-adjacency-and-phase-width-obstruction"]
-programmes = ["construction-discovery"]
-question = "Formalise n-ary shared-prefix (phase-native) straight-line programs <U; V_1,...,V_k> arising from same-winner phases of right-end induction: prove the exact reverse-scan ownership and deferred-copy balance laws (and why last-use consecutive-operand ownership fails while first-encounter ownership holds with exact copy-delta (m-1)(1-d) and storage-capacity boundary), characterise L-threshold inlining splits and O(1) expansion dispatch versus nested transducer chain-depth obstructions, prove formal birth uniqueness, twin-birth left-adjacency, and the phase-loser-width non-monotonicity obstruction (Omega(k) width-inspection lower bound without auxiliary prefix trees), and ship an exhaustive Python reference checker."
-draws_on = ["docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "composition-and-summaries--shared-prefix-transducer-actions"]
-checkpoint = "work/phase-native-shared-prefix-slp"
+instance = "731c02dfff1db8ed"
+session = "e76bd524b7de"
+claimed_at = "2026-12-09T02:28:54+00:00"
+expires = "2026-12-09T10:28:54+00:00"
+owned_paths = ["research/monoids-and-congruences/rle1-summary-monoid-and-congruences/", "library/structures/threshold-rle-summary-monoid.md", "library/laws/rle1-summary-monoid-greens-relations.md", "library/derivations/rle1-syntactic-congruence-vs-transition-monoid.md", "library/realisations/rle1-summary-monoid-checker.md"]
+mechanisms = ["rle1:summary-monoid-greens-relations", "rle1:syntactic-congruence-vs-transition-monoid"]
+programmes = ["monoids-and-congruences"]
+question = "Turn the founding RLE1 summary-monoid and congruence leads into standalone reusable automata-theory records usable without bzip2 knowledge (checking pinned and newer mibz2 journal results): (1) compute the complete Green's-relation picture (R, L, H, D, J, idempotents, maximal subgroups, J-order) of the threshold-L run-length interval summary monoid (specialising at L=4 to RLE1, with small worked example q=2, L=2) and relate it to the 4-element exit-selector monoid; (2) compute and compare the syntactic (two-sided contextual) congruence, right Myhill-Nerode / Choffrut residual congruence (minimal sequential transducer), transition monoid, and interval tag monoid for both word-valued and length-valued threshold RLE, proving exact cardinalities and minimal witnesses where they differ, with an independent stdlib checker."
+draws_on = ["docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "docs/campaigns/2026-12-08.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"]
+checkpoint = "work/rle1-summary-monoid-and-congruences"
 base = "d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"
 released = false
