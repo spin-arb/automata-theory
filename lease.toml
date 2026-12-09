@@ -11,4 +11,4 @@ question = "Establish exact minimality, left-cancellativity dichotomy, prepend-s
 draws_on = ["docs/REMIT.md@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "sources/registry.tsv@d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea", "composition-and-summaries--shared-prefix-transducer-actions"]
 checkpoint = "work/shared-prefix-obstructions-and-checker"
 base = "d9720dc088f6eaa9b5a2cefbbac2cd95f395e8ea"
-released = false
+released = true
