@@ -1,0 +1,11 @@
+action = "merge-pr-25"
+by = "agy"
+claim = "transducers-and-sequential-functions--wfst-affine-period-collapse-and-cover"
+critical = false
+declared_at = 1796785014
+dep = "pr:25@de5ecd5cf954ed9ec80d76e040d4cda1c030e87f"
+independent = false
+key = "transducers-and-sequential-functions--wfst-affine-period-collapse-and-cover--merge-pr-25"
+next = "After GitHub REST rate limit resets (2026-12-09T03:28:39Z), verify PR #25 head de5ecd5cf954ed9ec80d76e040d4cda1c030e87f via coord.py head-sha and green Actions runs (48216567596, 48216567549, 48216567503), then squash-merge PR #25 with explicit commit_title/commit_message and expectedHeadSha, and verify coord.py head-sha --merged."
+priority = 1
+state = "waiting"
