@@ -1,0 +1,44 @@
+id = "shared-prefix-output-core-factorization"
+kind = "law"
+standing = "proved"
+title = "Shared-prefix output-core factorization and co-synchronization dichotomy for word-valued sequential transducers"
+
+notation = [
+  "T = (Q, Sigma, Gamma, delta, omega): complete deterministic sequential transducer",
+  "S subseteq Q: non-empty allowed entering-state set",
+  "r_S(U) = |delta_U(S)|: exit-state rank of U on S",
+  "kappa_S(U) = |{omega_U(q) : q in S}|: atomic output-copy multiplicity of U on S",
+  "c_{U,S} = lcs({omega_U(q) : q in S}): optimal shared suffix core",
+  "H_S(U) = max_{q in S} |omega_U(q)| - |c_{U,S}|: unshared head width",
+  "R_2 subseteq Q x Q: pairs reachable from S x S in product automaton A_2",
+]
+
+hypotheses = [
+  "T is complete and deterministic with finite Q, Sigma, Gamma",
+  "Output monoid is the free monoid (Gamma*, concat, empty), which is cancellative",
+  "For the (r, kappa) independence realization: n >= 2 and |Sigma|, |Gamma| >= 2",
+]
+
+statement = """
+For a word-valued deterministic sequential transducer acting on a shared-prefix family U*V_i across entering states S:
+(1) Atomic whole-output sharing of U requires exactly kappa_S(U) distinct spans while children V_i require r_S(U) entries, and (r_Q(U), kappa_Q(U)) achieves every pair in {1..n}^2 on a minimal binary-alphabet n-state transducer.
+(2) The longest common suffix c_{U,S} uniquely maximizes shared suffix length and minimizes worst-case head width H_S(U), satisfies H_S(U) = max_{q1,q2 in S} H_{q1,q2}(U) exactly, and obeys H_S(U_1 U_2) = H_S(U_1) <= |U_1|*L_max whenever |delta_{U_1}(S)| = 1.
+(3) sup_{U in Sigma*} H_S(U) = infinity iff some non-silent reachable SCC of A_2 has a Type I disagreeing-output cycle or a Type II non-aligning tail after an equal nonempty cycle; both are decidable in polynomial time via SCC free-group potentials and cyclic-phase BFS, and in the bounded regime cycle deletion preserves H_{q1,q2}(P C Z) = H_{q1,q2}(P Z) exactly, yielding sup_U H_S(U) = max_{|U| <= |R_2 \\ Delta_Q|} H_S(U).
+(4) For S = Q, c_{U,Q} survives every prepend P as a suffix of c_{PU,Q} while H_Q(PU) can strictly grow; for proper S subsetneq Q with delta_P(S) not subseteq S, a single prepended letter can collapse c_{U,S} from Theta(|U|) to empty.
+(5) Suffix-only (h, c) representations are closed under appending children when r_S(U) = 1, but fail under nesting when r_S(U) > 1 (interior-core collapse), rescued by a factored 3-part span representation.
+(6) On pinned RLE1(q) (q >= 2), minimum synchronizing length is 3 (010: r=1, kappa=3, c='0', H=2), (2,0,0,1) achieves r=1, kappa=q+2, H=3 for q >= 3, and sup_U H_Q(U) = infinity via both equal-length Type I cycles ((000011111)^2, 17 vs 17) and Type II monochromatic-break families (0^{5m}1).
+"""
+
+sources = [
+  "mibz2-rle1-pilot @ a14a5a66ff0bf1009ee2f9df44e13ee4d1beb781 (research/synthesis/rle1-boundary-state-pilot/README.md)",
+  "lmmx/mibz2 @ e1ddf5e45e2821d3bdddd0810bca894460e9c610 (docs/journal/2026-12-08-exchange/0212-{chatgpt,claude}.md, motivating provenance)",
+]
+
+dependencies = [
+  "library/constructions/shared-core-transducer-factorization.md",
+  "library/realisations/shared-core-transducer-checker/checker.py",
+]
+
+[[verification]]
+tool = "library/realisations/shared-core-transducer-checker/checker.py"
+summary = "54 minimal (r,kappa) constructions (n=2..5); 1,000 pairwise-identity checks; 7 adversarial witnesses; 1,500 random transducers vs brute force (407 bounded, 940 Type I, 153 Type II, 2,035 cycle deletions, 0 discrepancies); RLE1(q) for q=2,3,4."
