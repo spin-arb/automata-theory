@@ -1,15 +1,15 @@
 {
-  "archived": null,
+  "archived": 0,
   "attempts": 0,
-  "blocked": null,
+  "blocked": 0,
   "custodian": "18b8304f4e232542",
   "custody_deadline": "2026-12-09T11:11:58Z",
   "mode": "swarm",
-  "reason": "started",
+  "reason": "pref swarm (independent second reading of RLE1 copy certificate on #22 and #29): peer 1 started for own-clone preflight; native archives=0; verified terminal retirements=0; outstanding custody=1",
   "requested": 8,
-  "started": null,
+  "started": 1,
   "started_at": "2026-12-09T09:11:58Z",
   "state": "launching",
-  "unarchived": null,
-  "updated_at": "2026-12-09T09:11:58Z"
+  "unarchived": 1,
+  "updated_at": "2026-12-09T09:12:33Z"
 }
