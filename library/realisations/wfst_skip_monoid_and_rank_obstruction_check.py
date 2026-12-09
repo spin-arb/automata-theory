@@ -164,6 +164,35 @@ def direct_rle1_decode(text):
     return states, offsets, is_count
 
 
+def rle1_canonical_encode(raw):
+    """Canonical bzip2 RLE1 encoder (max chunk 4 + 255 = 259 identical bytes)."""
+    out = []
+    for val, grp in groupby(raw):
+        rem = len(list(grp))
+        while rem > 0:
+            chunk = min(rem, 259)
+            out.extend([val] * min(chunk, 4))
+            if chunk >= 4:
+                out.append(chunk - 4)
+            rem -= chunk
+    return tuple(out)
+
+
+def rle1_decode_bytes(text):
+    """Decode an RLE1 stream into (decoded_bytes, final_state)."""
+    out = []
+    prev, streak = -1, 0
+    for x in text:
+        if streak == 4:
+            out.extend([prev] * x)
+            prev, streak = -1, 0
+        else:
+            out.append(x)
+            streak = streak + 1 if x == prev else 1
+            prev = x
+    return tuple(out), (prev, streak)
+
+
 # ---------------------------------------------------------------------------
 # Suite 1: Stepwise-agreement partition monoid, stabilisation & separations
 # ---------------------------------------------------------------------------
@@ -341,11 +370,32 @@ def suite_1_stepwise_monoid_and_stabilisation():
     assert w1v[idx3[(3, 3)]] == w1v[idx3['idle']] == 12
     assert w2v[idx3[(3, 3)]] == w2v[idx3['pending']] == 14
 
+    # Canonical bzip2 RLE1 witness that equal net weight + equal exit state
+    # STILL fails to determine interior-cut offsets:
+    # raw = 0^4 1^4 0 1 -> enc = 000001111001, factor 001 at 3 and 9.
+    raw_001 = (0,) * 4 + (1,) * 4 + (0, 1)
+    enc_001 = rle1_canonical_encode(raw_001)
+    assert enc_001 == (0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1)
+    st_001, off_001, _ = direct_rle1_decode(enc_001)
+    assert enc_001[3:6] == enc_001[9:12] == (0, 0, 1)
+    assert st_001[3] == (0, 3) and st_001[9] == (1, 4)
+    assert st_001[6] == st_001[12] == (1, 1)  # equal exit state
+    assert off_001[6] - off_001[3] == off_001[12] - off_001[9] == 2  # equal net weight
+    # Interior cut j = 1 differs: D(1) - D(0) = (off[10]-off[9]) - (off[4]-off[3]) = 0 - 1 = -1 != 0
+    assert (off_001[10] - off_001[9]) == 0 and (off_001[4] - off_001[3]) == 1
+    st01, idx01, tr01, wt01, _ = build_rle1_len_transducer((0, 1))
+    (f01, pi01), (sig01, w01) = word_action_direct(len(st01), tr01, wt01, (0, 0, 1))
+    s_a, s_b = idx01[(0, 3)], idx01['pending']
+    assert f01[s_a] == f01[s_b] == idx01[(1, 1)] and w01[s_a] == w01[s_b] == 2
+    assert partition_block_ids(len(st01), sig01)[s_a] == partition_block_ids(len(st01), sig01)[s_b]
+    assert partition_block_ids(len(st01), pi01)[s_a] != partition_block_ids(len(st01), pi01)[s_b]
+
     print(
         f"[Suite 1 PASS] {hom_checks} random machines ({cut_checks} cuts, "
         f"{stab_checks} periodic stabilisations, max m*={max_observed_mstar}); "
         f"m*=|Q|-1 tight for |Q|=2..12; coprime-cycle separation verified; "
-        f"rank-1 syntactic collapse, RLE1 2^5 cancellation, and (f_u, Sigma_u) "
+        f"rank-1 syntactic collapse, RLE1 2^5 cancellation, canonical 000001111001 "
+        f"equal-net+exit interior-cut witness, and (f_u, Sigma_u) "
         f"non-composability witnesses verified."
     )
 
@@ -567,14 +617,20 @@ def suite_3_rle1_exact_partition_classification():
 
     cases = [
         ((1,), 1),
+        ((0,), 5),
         ((2,), 5),
+        ((0, 2), 8),
         ((2, 3), 8),
         ((2, 3, 4), 11),
         ((2, 3, 4, 5), 14),
+        ((0, 2, 3, 4, 5), 17),
+        ((0, 1), 9),
         ((1, 2), 9),
         ((1, 2, 3), 12),
         ((0, 1, 2), 12),
+        ((0, 1, 255), 12),
         ((1, 2, 3, 4), 15),
+        ((0, 1, 2, 3, 4), 18),
     ]
     for alpha, exp_glob in cases:
         q = len(alpha)
@@ -599,9 +655,9 @@ def suite_3_rle1_exact_partition_classification():
                 assert exp_glob == 3 * q + 2
 
     print(
-        "[Suite 3 PASS] Exact RLE1 BFS closure verified across 9 alphabets: "
-        "|P_glob| = 1 ({1}), 3q+2 (1 not in A: q=1..4 -> 5,8,11,14), "
-        "3q+3 (1 in A, q>=2: q=2..4 -> 9,12,15); local 5-case union = 9 "
+        f"[Suite 3 PASS] Exact RLE1 BFS closure verified across {len(cases)} alphabets: "
+        "|P_glob| = 1 ({1}), 3q+2 (1 not in A: q=1..5 -> 5,8,11,14,17), "
+        "3q+3 (1 in A, q>=2: q=2..5 -> 9,12,15,18); local 5-case union = 9 "
         "(4 from b!=1, 6 from b=1, overlap 1) and non-matching-letter collapse exact."
     )
 
@@ -713,10 +769,41 @@ def suite_4_same_topology_two_loop_obstruction():
             bits = tuple(rng.randrange(2) for _ in range(k))
             verify_one(bits)
 
+    # Canonical bzip2 RLE1 completion: appending trailing count byte 0 ($ < 0 < # = 1)
+    # makes both realisations strictly canonical bzip2 RLE1 blocks with identical SA/BWT/LF
+    # and the same unbroken 16k-edge adjacency chain rank[j] == rank[shift + j] + 1.
+    sym1_c = {**sym1, 0: '0'}
+    sym2_c = {**sym2, 0: '0'}
+    canon_checked = 0
+    for k in range(1, 5):
+        for bits in product((0, 1), repeat=k):
+            t1, m = build_two_loop_text(bits, map1)
+            t2, _ = build_two_loop_text(bits, map2)
+            tc1, tc2 = t1 + (0,), t2 + (0,)
+            raw1, end1 = rle1_decode_bytes(tc1)
+            raw2, end2 = rle1_decode_bytes(tc2)
+            assert end1 == (-1, 0) and end2 == (-1, 0)
+            assert rle1_canonical_encode(raw1) == tc1
+            assert rle1_canonical_encode(raw2) == tc2
+            sa1_c = sorted(range(len(tc1) + 1), key=lambda p: tc1[p:])
+            sa2_c = sorted(range(len(tc2) + 1), key=lambda p: tc2[p:])
+            assert sa1_c == sa2_c
+            bwt1_c = ['$' if p == 0 else sym1_c[tc1[p - 1]] for p in sa1_c]
+            bwt2_c = ['$' if p == 0 else sym2_c[tc2[p - 1]] for p in sa2_c]
+            assert bwt1_c == bwt2_c
+            rank_c = [0] * len(sa1_c)
+            for i, p in enumerate(sa1_c):
+                rank_c[p] = i
+            shift = m + 5
+            for j in range(m + 1):
+                assert rank_c[j] == rank_c[shift + j] + 1
+            canon_checked += 1
+
     print(
         f"[Suite 4 PASS] {instances_checked} two-loop T(B) instances "
         f"({cuts_checked} interior cuts; exhaustive 2^k bijection for k=1..6 "
-        f"plus seeded k<=32): identical SA/BWT/LF/pair-states verified; "
+        f"plus seeded k<=32) + {canon_checked} canonical T(B)0$ completions: "
+        f"identical SA/BWT/LF/pair-states verified; "
         f"universal affine potential ({len(universal_potential)} pair states, "
         f"range {min(universal_potential.values())}..{max(universal_potential.values())}) "
         f"exact on (2,3,4,5,6,7); exact 2j+#_V prefix-rank on (2,3,4,6,7,8)."
@@ -757,6 +844,7 @@ def check_rle1_acquisition_one(text):
     for i, p in enumerate(sa):
         rank[p] = i
     bwt = [-1 if p == 0 else text[p - 1] for p in sa]
+    first_col = [-1 if p == n else text[p] for p in sa]
     # Psi(i) = rank[SA[i] + 1] for SA[i] < n
     psi = [rank[p + 1] if p < n else -1 for p in sa]
 
@@ -764,7 +852,7 @@ def check_rle1_acquisition_one(text):
     alphabet = sorted(set(text))
     bwt_candidates = []
     endpoint_starts = []  # rows in I(x^4) with BWT[i] != x -> maximal run starts
-    endpoint_tail4 = []   # rows in I(x^4) \ I(x^5) -> maximal run end - 4
+    endpoint_tail4 = []   # rows in I(x^4) \ I(x^5) -> (hi, x, F[Psi^4(i)] or None)
     for x in alphabet:
         pat4 = (x, x, x, x)
         pat5 = (x, x, x, x, x)
@@ -784,7 +872,10 @@ def check_rle1_acquisition_one(text):
             if bwt[i] != x:
                 endpoint_starts.append((sa[i], x))
             if i not in i_x5:
-                endpoint_tail4.append((sa[i] + 4, x))
+                assert valid
+                # r == 0 iff SA[r] == n (unique least endmarker $)
+                f_byte = None if r == 0 else first_col[r]
+                endpoint_tail4.append((sa[i] + 4, x, f_byte))
 
     bwt_candidates.sort()
     assert bwt_candidates == candidates
@@ -815,36 +906,37 @@ def check_rle1_acquisition_one(text):
             cur = nxt.get(cur)
     assert resolved == {t for t, c in enumerate(true_counts) if c}
 
-    # 3. Verify O(H) endpoint-marking sweep recovers exact decoded offset Z_p at ALL cuts!
+    # 3. Verify O(H) endpoint-marking sweep recovers exact decoded offset Z_p at ALL cuts
+    #    using ONLY marked coordinates + BWT-derived follower bytes F[Psi^4(i)] (no text[hi] reads!).
     endpoint_starts.sort()
     endpoint_tail4.sort()
     assert len(endpoint_starts) == len(endpoint_tail4)
     runs_h = []
-    for (lo, x1), (hi, x2) in zip(endpoint_starts, endpoint_tail4):
+    for (lo, x1), (hi, x2, f_byte) in zip(endpoint_starts, endpoint_tail4):
         assert x1 == x2 and hi - lo >= 4
-        runs_h.append((lo, hi, x1))
+        runs_h.append((lo, hi, x1, f_byte))
 
     # Left-to-right O(H) sweep determining 1-bit entry phase of each long run & follower counts
-    # Each long run r_i = (lo, hi, x) may consume byte lo as a count if the preceding run
+    # Each long run r_i = (lo, hi, x, f_byte) may consume byte lo as a count if the preceding run
     # ended with streak == 4 at lo (which requires preceding run's hi == lo and
     # (phase_prev + (hi_prev - lo_prev)) % 5 == 4).
     run_entry_count = []
     follower_counts = {}  # pos -> weight if pos is a follower count outside long runs
     prev_hi = -1
     prev_ends_pending = False
-    for lo, hi, x in runs_h:
+    for lo, hi, x, f_byte in runs_h:
         entry_is_count = (prev_hi == lo) and prev_ends_pending
         run_entry_count.append(entry_is_count)
         phase = 4 if entry_is_count else 0
         ends_pending = ((phase + (hi - lo)) % 5 == 4)
-        # If hi < n and hi is NOT the start of the next long run, and ends_pending,
-        # then text[hi] is a standalone follower count byte!
-        if ends_pending and hi < n:
-            follower_counts[hi] = text[hi]
+        # If hi < n (f_byte is not None) and hi is NOT the start of the next long run,
+        # and ends_pending, then f_byte = F[Psi^4(i)] is a standalone follower count byte!
+        if ends_pending and f_byte is not None:
+            follower_counts[hi] = f_byte
         prev_hi = hi
         prev_ends_pending = ends_pending
     # Remove any follower_counts entry that actually starts the next long run (handled by entry_is_count)
-    long_starts = {lo for lo, _, _ in runs_h}
+    long_starts = {lo for lo, _, _, _ in runs_h}
     for lo in long_starts:
         follower_counts.pop(lo, None)
 
@@ -855,7 +947,7 @@ def check_rle1_acquisition_one(text):
     cur_z = 0
     f_sorted = sorted(follower_counts.items())
     fi = 0
-    for (lo, hi, x), entry_cnt in zip(runs_h, run_entry_count):
+    for (lo, hi, x, _), entry_cnt in zip(runs_h, run_entry_count):
         while fi < len(f_sorted) and f_sorted[fi][0] < lo:
             fp, fw = f_sorted[fi]
             if cur_pos < fp:
@@ -922,6 +1014,21 @@ def suite_5_rle1_preinversion_acquisition():
                 zero_count_texts += z0
                 one_count_texts += z1
 
+    edge_cases = [
+        (),
+        (0,),
+        (2, 2, 2, 2),
+        (2, 2, 2, 2, 0),
+        (2, 2, 2, 2, 1),
+        (2, 2, 2, 2, 3, 3, 3, 3),
+        (2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4),
+        (2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4),
+        (2, 2, 2, 2, 0, 3, 3, 3, 3, 1, 4, 4, 4, 4, 0),
+        (2,) * 9 + (3,) * 5 + (0,) * 6 + (1,) * 10,
+    ]
+    for ec in edge_cases:
+        check_rle1_acquisition_one(ec)
+
     rng = Random(20261212)
     seeded = 0
     for _ in range(1000):
@@ -937,10 +1044,10 @@ def suite_5_rle1_preinversion_acquisition():
 
     assert linked_texts > 0 and zero_count_texts > 0 and one_count_texts > 0
     print(
-        f"[Suite 5 PASS] {exhaustive} exhaustive + {seeded} seeded RLE1 texts "
-        f"verified (linked candidate chains={linked_texts}, count-0 texts={zero_count_texts}, "
+        f"[Suite 5 PASS] {exhaustive} exhaustive + {seeded} seeded + {len(edge_cases)} abutting/boundary "
+        f"RLE1 texts verified (linked candidate chains={linked_texts}, count-0 texts={zero_count_texts}, "
         f"count-1 texts={one_count_texts}): recurrence, BWT candidate-chain resolution, "
-        f"and O(H) endpoint-marking sweep 100% exact at every cut."
+        f"and strict BWT-only O(H) endpoint-marking sweep (F[Psi^4(i)] follower reads) 100% exact at every cut."
     )
 
 
