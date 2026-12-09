@@ -1,0 +1,2908 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on finite-state computation on words: automata, transducers, monoid-valued evaluations and their congruences.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/automata-theory/rle1-syntactic-congruence-vs-transition-monoid/">
+      
+      
+      
+        <link rel="prev" href="../transducer-action-output-spelling-move-hierarchy/">
+      
+      
+        <link rel="next" href="../shared-prefix-transducer-checker/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Syntactic congruence, transition monoid, and minimal transducer for threshold run-length coding - Automata theory</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Automata theory" class="md-header__button md-logo" aria-label="Automata theory" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Automata theory">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Automata theory
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Syntactic congruence, transition monoid, and minimal transducer for threshold run-length coding
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Automata theory" class="md-nav__button md-logo" aria-label="Automata theory" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Automata theory">
+
+    </a>
+    Automata theory
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Automata theory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structures
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Structures
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ordered-family-fragmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ordered-family fragmentation, coarsest convex factor, and the L-threshold run-length transducer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase-native-shared-prefix-slp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Phase-Native Shared-Prefix Straight-Line Program (Phase-SLP)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-length-escape-transducer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run-Length Escape Transducer T_q, k, v
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-length-summary-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structure: Threshold-r run-length transducer and its five-monoid summary diamond
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../threshold-rle-summary-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Threshold run-length escape transducer and its summary monoids
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructions
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Constructions
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unknown-entry-interval-summaries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Composable Interval Summaries under Unknown Entering State: Streaming State, State-Change Monoid, and Weighted Length Summary
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle-summary-monoid-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Exact checker for the threshold-r run-length summary monoid family
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-copy-certificate-transducer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Fixed-Length Copy Discovery via Wheeler Prefix Classes, Primary Seam, and Sparse Orbit-Position Aggregation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-tropical-rauzy-copy-acquisition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructive Wheeler Prefix-Class Copy Acquisition via Resettable-Tropical Weighted Rauzy Induction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fl-rauzy-first-visit-rle1-cert-fl-endpoint-refined-first-visit-cocycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FL Endpoint-Refined Accelerated Rauzy First-Visit Cocycle for Wheeler Prefix-Class Copy Discovery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../floor-fragmentation-trichotomy-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Floor Fragmentation Trichotomy and Coloured Convexity Reference Checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-class-copy-discovery-resetting-tropical-phi-inv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Resetting Tropical Rauzy Construction for Wheeler Prefix-Class Copy Discovery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fl-rauzy-first-visit-rle1-cert-rle1-output-certificate-and-product-cocycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RLE1 Output-Byte Certificate Partial Order and State-Annotated FL Orbit-Grammar Product Cocycle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-run-record-cocycle-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run-Record Cocycle Evaluation: Beatty Floor-Sum Collapse and Rauzy–Veech SLP Annotation for Weighted FSTs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-orbit-min-and-rle1-cert-seam-rotated-orbit-min-and-rle1-certificate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Seam-Rotated Orbit-Minimum Acquisition and Exact RLE1 Output-Byte Certificate
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-core-transducer-factorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-Core Transducer Factorization and Co-Synchronization Decision Construction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-transducer-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-prefix weighted transducer actions: minimal child payloads, prepend survival, nesting, and decoder-vs-construction separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-vs-fragmentation-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Standalone order-versus-fragmentation verification checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../state-partitioned-one-scan-transducer-emission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  State-partitioned one-scan transducer emission on nested phase-rule DAGs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phi-inv-tropical-prefix-class-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tropical prefix-class reset monoid over ^-1 weighted Rauzy induction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-acq-and-mark-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler Length-L Prefix-Class Acquisition, Primary-Seam Copy Discovery, and RLE1 Count-Shadow Certificates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-class-copy-discovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler Prefix-Class Copy Discovery (Record Set)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Laws
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weighted-transducer-affine-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Affine Sampling of Weighted Finite-State Transducers Along BWT Forward Chains
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-localisation-and-uniform-mean/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Bad-stretch localisation, uniform-cycle-mean affine collapse, and RLE1 pair-graph SCC classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coloured-finite-convex-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Coloured Finite Convex Refinement of Lexicographic Order
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../floor-fragmentation-trichotomy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Complete-Floor Fragmentation Growth Trichotomy and Order-Invariance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-green-l-and-multiplier-congruences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Green's L-preorder, multiplier-profile right congruences, and prepend closure for shared-prefix weighted transducers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-summary-monoid-greens-relations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Green's relations of the threshold run-length summary monoids
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle-summary-monoid-greens-structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Law: Complete Green's-relation picture, Rees matrix isomorphism, idempotent-generation parity dichotomy, and prepend-cascade law of the threshold-r run-length summary monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-vs-fragmentation-two-tag-lower-bound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Order versus fragmentation: two-tag exponential lower bound under every trie order
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unbounded-hypothetical-output-difference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pair-Cycle Criterion for Unbounded Hypothetical Output-Length Differences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-reduced-holonomy-birkhoff-normal-form/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reduced Holonomy, Spanning-Tree Birkhoff Normal Forms, and RLE1 Pair-SCC Collapse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../restricted-action-congruence-and-cross-phase-reuse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Restricted action right-congruence, separation closure, and cross-phase child-payload reuse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase-slp-reverse-scan-and-inlining-laws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reverse-Scan Ownership, Copy Balance, Threshold Inlining, and Dispatch Laws for Phase-SLPs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-left-multiplier-kernel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-prefix left-multiplier kernel, prepend survival, and nesting asymmetry
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-output-core-factorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-Prefix Output-Core Factorization and Co-Synchronization Dichotomy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-rank-ideals-and-kernel-floor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-Prefix Rank Ideals, Minimal-Kernel Floor, and the Image-vs-L-Preorder Gap
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-action-obstructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-prefix weighted transducer actions: minimal payloads, prepend survival, and nesting obstructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../laws-wheeler-prefix-acq-and-mark-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sparse Writer-Mark Sufficiency Laws, Minimal Obstructions, and RLE1 Output-vs-Exit Separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-skip-monoid-and-rank-obstruction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Stepwise-Agreement Partition Monoids, Same-Topology Two-Loop Obstructions, and Pre-Inversion Cut Acquisition for Weighted FSTs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-affine-grammar-separation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Twinned Access Splits, RLE1 Affine-to-Grammar Separation, and Bad-Stretch Leakage in Weighted Finite-State Transducers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fragmentation-vs-colex-width/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Two-Way Separation Between Fragmentation and Co-Lexicographic Width
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../convex-evaluation-acyclicity-criterion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Universal convexity of finite-state evaluations: acyclicity criterion and floor separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-class-copy-and-rle1-certificate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler prefix-class copy discovery: primary-seam laws, run-end obstructions, and RLE1 output-byte certificates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../laws-wheeler-tropical-rauzy-copy-acquisition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler Prefix-Class Copy Discovery: Seam Invariance, Run-End Obstructions, and the 4 RLE1 Certificate Laws
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-orbit-min-and-rle1-cert-wheeler-prefix-class-orbit-minimum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler Prefix-Class Orbit Minimum and Run-End Obstructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Derivations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-output-certificate-hierarchy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivation: Exact Transducer Output-Byte Copy-Certificate Hierarchy and Minimal RLE1 Boundary Information
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle-syntactic-transition-transducer-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivation: Syntactic congruence, transition monoid, finite-tag monoids, and minimal sequential transducer on the threshold-r run-length pilot
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-rank-spectrum-and-shared-prefix-collapse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact 1, 2, 5 Rank Spectrum, 3-Interval Input-Kernel Collapse, and Shared-Prefix Compression for RLE1 Automata
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-exit-selectors-and-locality-counterexample/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exit-selector monoid of T_L,w, parity obstruction, and the `#abac#abba#abbc` locality counterexample
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle-convex-coarsening-and-head-spine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Finest Convex Coarsening Collapse and Linear Palindromic Head Spine of the 4-Run Escape Transducer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fl-rauzy-first-visit-rle1-cert-prefix-class-copy-obstructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minimal Obstructions and Separations for Wheeler Prefix-Class Copy Discovery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-rank-trichotomy-shared-prefix-collapse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Parameterized RLE1 rank trichotomy, shared-prefix payload collapse, and construction-move separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../right-end-induction-births-and-phase-widths/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Right-End Induction: Formal Birth Uniqueness, Twin-Birth Left-Adjacency, and Phase-Width Realisability Obstruction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-class-copy-discovery-run-end-obstruction-and-rle1-certificate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run-End Position Obstructions and the Exact RLE1 Output-Byte Certificate
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decoder-action-vs-construction-move-separation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Separation of decoder-action equivalence from future construction-move equivalence in right-end interval-exchange induction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transducer-action-output-spelling-move-hierarchy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Strict four-level hierarchy separating decoder actions, output functions, spellings, and construction moves
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Syntactic congruence, transition monoid, and minimal transducer for threshold run-length coding
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Syntactic congruence, transition monoid, and minimal transducer for threshold run-length coding
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-congruence-lattice-and-what-each-quotient-forgets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. The congruence lattice and what each quotient forgets
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-proofs-of-the-structural-theorems" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Proofs of the structural theorems
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Proofs of the structural theorems">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-1-minimality-of-qmathrmlen_ql-for-v_ql-and-fmathrmlen_ql" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 1: Minimality of <span class="arithmatex">\(Q^{\mathrm{len}}_{q,L}\)</span> for <span class="arithmatex">\(V_{q,L}\)</span> and <span class="arithmatex">\(f^{\mathrm{len}}_{q,L}\)</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theorem-2-exact-characterisations-of-sim_fmathrmword-and-sim_fmathrmlen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 2: Exact characterisations of <span class="arithmatex">\(\sim_{f^{\mathrm{word}}}\)</span> and <span class="arithmatex">\(\sim_{f^{\mathrm{len}}}\)</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theorem-3-exact-kernel-of-widehatm_ql-twoheadrightarrow-e_ql" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 3: Exact kernel of <span class="arithmatex">\(\widehat{M}_{q,L} \twoheadrightarrow E_{q,L}\)</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-minimal-distinguishing-witnesses-general-q-l-and-worked-2-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Minimal distinguishing witnesses (general <span class="arithmatex">\((q, L)\)</span> and worked <span class="arithmatex">\((2, 2)\)</span>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Realisations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Realisations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-transducer-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Executable reference checker for shared-prefix weighted transducer laws and decoder-vs-construction separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase-slp-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Phase-SLP and Right-End Induction Reference Checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-summary-monoid-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference verifier for threshold run-length summary monoids and congruences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-shared-prefix-exit-poset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RLE1 shared-prefix reachable-exit poset, prepend rank-collapse law, and action-congruence separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-core-transducer-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-Core Transducer Factorization Reference Checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-green-l-and-emission-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-prefix Green's L-preorder and state-partitioned emission checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-congruence-lattice-and-what-each-quotient-forgets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. The congruence lattice and what each quotient forgets
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-proofs-of-the-structural-theorems" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Proofs of the structural theorems
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Proofs of the structural theorems">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-1-minimality-of-qmathrmlen_ql-for-v_ql-and-fmathrmlen_ql" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 1: Minimality of <span class="arithmatex">\(Q^{\mathrm{len}}_{q,L}\)</span> for <span class="arithmatex">\(V_{q,L}\)</span> and <span class="arithmatex">\(f^{\mathrm{len}}_{q,L}\)</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theorem-2-exact-characterisations-of-sim_fmathrmword-and-sim_fmathrmlen" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 2: Exact characterisations of <span class="arithmatex">\(\sim_{f^{\mathrm{word}}}\)</span> and <span class="arithmatex">\(\sim_{f^{\mathrm{len}}}\)</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theorem-3-exact-kernel-of-widehatm_ql-twoheadrightarrow-e_ql" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 3: Exact kernel of <span class="arithmatex">\(\widehat{M}_{q,L} \twoheadrightarrow E_{q,L}\)</span>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-minimal-distinguishing-witnesses-general-q-l-and-worked-2-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Minimal distinguishing witnesses (general <span class="arithmatex">\((q, L)\)</span> and worked <span class="arithmatex">\((2, 2)\)</span>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="syntactic-congruence-transition-monoid-and-minimal-transducer-for-threshold-run-length-coding">Syntactic congruence, transition monoid, and minimal transducer for threshold run-length coding<a class="headerlink" href="#syntactic-congruence-transition-monoid-and-minimal-transducer-for-threshold-run-length-coding" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<div markdown="block">
+
+On the threshold-$L$ run-length transducer $R_{q,L}$ ($q \ge 2, L \ge 2$), the minimal subsequential transducer, the transition monoid, the literal finite tag monoid, the cut-cocycle normal form, and the syntactic congruences of the word, length, and validity evaluations form an **eight-node strict lattice of two-sided congruences** plus two **strictly one-sided right congruences** (the minimal transducers). In particular:
+
+1. The minimal DFA of the validity language $V_{q,L}$ is $Q^{\mathrm{len}}_{q,L}$ of exact size $(L-1)q + 2$ ($3q + 2$ at $L = 4$), with pairwise separating words of length $\le L - 1$; consequently, the minimal subsequential length transducer has exact state count $(L-1)q + 2$, and $\sim_{V_{q,L}} = \ker(\tau_{M^{\mathrm{len}}})$.
+2. The two-sided syntactic congruence $\sim_{f^{\mathrm{word}}}$ is strictly coarser than word equality (witnessed by $010^L 11 \sim_{f^{\mathrm{word}}} 010^L 001$), infinite-index, $\mathcal{J}$-trivial, and strictly finer than $\ker(\mathrm{nf})$.
+3. The cut-cocycle normal form $\ker(\mathrm{nf})$ is strictly finer than the full $(Lq+1)$-state-and-length semantic congruence $\ker(E)$; the kernel of $\widehat{M}_{q,L} \twoheadrightarrow E_{q,L}$ is generated completely by three elementary identities (step-shift, $r = 0$ head-forgetting, and unit-byte constancy).
+4. The length syntactic congruence $\sim_{f^{\mathrm{len}}}$ is the exact quotient of $\ker(E)$ forgetting pending exit letters, is infinite-index and $\mathcal{J}$-trivial, refines $M^{\mathrm{len}}_{q,L}$, and is **incomparable** with both $T_{q,L}$ and $M^{\mathrm{state}}_{q,L}$.
+5. Choffrut's minimal byte and length transducers ($\equiv_R^{\mathrm{word}}$, $Lq+1$ classes; $\equiv_R^{\mathrm{len}}$, $(L-1)q + 2$ classes) are right congruences that are **not** two-sided; their largest contained two-sided congruences are precisely $\ker(\tau_{M^{\mathrm{state}}})$ and $\ker(\tau_{M^{\mathrm{len}}}) = \sim_{V_{q,L}}$.
+
+
+</div>
+<div class="record-standing" markdown="block">
+
+**Standing** `independently-proved` (every equality, strict inclusion, incomparability, minimal DFA size, and the exact kernel characterisation of $\widehat{M}_{q,L} \twoheadrightarrow E_{q,L}$ proved for all $q \ge 2, L \ge 2$); `computational-evidence` (all general-$(q, L)$ witnesses verified for $(q, L) \in \{2, 3, 4\}^2$ and exact $\widehat{M}_{q,L} \twoheadrightarrow E_{q,L}$ kernel verified exhaustively over 12,696 words with 0 mismatches by `check_rle1_monoid.py`).
+
+
+</div>
+</div>
+
+<h2 id="1-the-congruence-lattice-and-what-each-quotient-forgets">1. The congruence lattice and what each quotient forgets<a class="headerlink" href="#1-the-congruence-lattice-and-what-each-quotient-forgets" title="Permanent link">&para;</a></h2>
+<p>Write <span class="arithmatex">\(\rho_1 \subsetneq \rho_2\)</span> when <span class="arithmatex">\(\rho_1\)</span> is strictly finer than <span class="arithmatex">\(\rho_2\)</span> (every <span class="arithmatex">\(\rho_1\)</span>-class lies inside a <span class="arithmatex">\(\rho_2\)</span>-class, and strictly so). The two-sided congruences on <span class="arithmatex">\(A^*\)</span> form the following exact poset (every downward arrow is a strict coarsening):</p>
+<p><code>=_{A*}   (free monoid; infinite, J-trivial)
+                        |
+                   ~_{f^word}  (word syntactic congruence; infinite, J-trivial)
+                        |
+                    ker(nf)    (cut-cocycle normal form M_hat_{q,L}; infinite, J-trivial)
+                   /        \
+               ker(E)     ker(pi_tag)  (literal tag monoid T_{q,L}; finite, non-aperiodic)
+              /     \        |
+       ~_{f^len}    ker(tau_{M^state}) (byte transition monoid M^state_{q,L}; finite)
+              \     /
+        ker(tau_{M^len}) = ~_{V_{q,L}} (length/validity syntactic &amp; transition monoid M^len_{q,L}; finite)</code></p>
+<p>In addition, the two Choffrut right residual equivalences sit <strong>outside</strong> the two-sided lattice:</p>
+<ul>
+<li><span class="arithmatex">\(\ker(\tau_{M^{\mathrm{state}}}) \subsetneq \equiv_R^{\mathrm{word}}\)</span> (right congruence only, <span class="arithmatex">\(Lq + 1\)</span> classes);</li>
+<li><span class="arithmatex">\(\ker(\tau_{M^{\mathrm{len}}}) \subsetneq \equiv_R^{\mathrm{len}}\)</span> (right congruence only, <span class="arithmatex">\((L-1)q + 2\)</span> classes).</li>
+</ul>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Equivalence / Monoid</th>
+<th>Two-sided?</th>
+<th>Index (size)</th>
+<th>Green structure</th>
+<th>What it keeps / forgets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(=_{A^*}\)</span></td>
+<td>Yes</td>
+<td><span class="arithmatex">\(\infty\)</span></td>
+<td><span class="arithmatex">\(\mathcal{J}\)</span>-trivial</td>
+<td>Exact input word</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sim_{f^{\mathrm{word}}}\)</span></td>
+<td>Yes</td>
+<td><span class="arithmatex">\(\infty\)</span></td>
+<td><span class="arithmatex">\(\mathcal{J}\)</span>-trivial</td>
+<td>Exact map <span class="arithmatex">\(s \mapsto (\delta(s,\cdot), \lambda(s,\cdot))\)</span>; forgets count-vs-literal re-encodings after reaching <span class="arithmatex">\(P(c)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\ker(\mathrm{nf})\)</span> (<span class="arithmatex">\(\widehat{M}_{q,L}\)</span>)</td>
+<td>Yes</td>
+<td><span class="arithmatex">\(\infty\)</span></td>
+<td><span class="arithmatex">\(\mathcal{J}\)</span>-trivial</td>
+<td><span class="arithmatex">\((b, m \bmod (L+1), A, B; N, D)\)</span>; forgets actual emitted bytes, keeps literal head <span class="arithmatex">\((b, m \bmod (L+1))\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\ker(E)\)</span> (<span class="arithmatex">\(E_{q,L}\)</span>)</td>
+<td>Yes</td>
+<td><span class="arithmatex">\(\infty\)</span></td>
+<td><span class="arithmatex">\(\mathcal{J}\)</span>-trivial</td>
+<td>Exact map <span class="arithmatex">\(s \mapsto (\delta(s,\cdot), \ell(s,\cdot))\)</span> on <span class="arithmatex">\(Q^{\mathrm{word}}_{q,L}\)</span>; forgets redundant <span class="arithmatex">\((b, r)\)</span> parameters via Step-Shift / <span class="arithmatex">\(r=0\)</span> / unit-byte laws</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sim_{f^{\mathrm{len}}}\)</span> (<span class="arithmatex">\(M^{\mathrm{syn,len}}_{q,L}\)</span>)</td>
+<td>Yes</td>
+<td><span class="arithmatex">\(\infty\)</span></td>
+<td><span class="arithmatex">\(\mathcal{J}\)</span>-trivial</td>
+<td>Exact map <span class="arithmatex">\(s \mapsto (\delta^{\mathrm{len}}(s,\cdot), \ell(s,\cdot))\)</span> on <span class="arithmatex">\(Q^{\mathrm{len}}_{q,L}\)</span>; additionally forgets pending exit letter <span class="arithmatex">\(c\)</span> in <span class="arithmatex">\(P(c)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\ker(\pi_{\mathrm{tag}})\)</span> (<span class="arithmatex">\(T_{q,L}\)</span>)</td>
+<td>Yes</td>
+<td><span class="arithmatex">\((3L+2)(L+1)q^2 + 2(L+1)q + 1\)</span></td>
+<td><span class="arithmatex">\(q+3\)</span> <span class="arithmatex">\(\mathcal{D}\)</span>-classes (<span class="arithmatex">\(C_{L+1}, C_2\)</span>)</td>
+<td>Keeps literal head <span class="arithmatex">\((b, r)\)</span> and exit pair <span class="arithmatex">\((A, B)\)</span>; forgets counters <span class="arithmatex">\((N, D)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\ker(\tau_{M^{\mathrm{state}}})\)</span> (<span class="arithmatex">\(M^{\mathrm{state}}_{q,L}\)</span>)</td>
+<td>Yes</td>
+<td><span class="arithmatex">\(2L(L+1)q^2 + (4L+3)q + 2\)</span></td>
+<td><span class="arithmatex">\(q+3\)</span> <span class="arithmatex">\(\mathcal{D}\)</span>-classes (<span class="arithmatex">\(C_{L+1}, C_2\)</span>)</td>
+<td>Exact state map on <span class="arithmatex">\(Q^{\mathrm{word}}_{q,L}\)</span>; forgets head on <span class="arithmatex">\(K\)</span> and <span class="arithmatex">\(b\)</span> at <span class="arithmatex">\(r=0\)</span> in <span class="arithmatex">\(D_2\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\ker(\tau_{M^{\mathrm{len}}}) = \sim_{V_{q,L}}\)</span> (<span class="arithmatex">\(M^{\mathrm{len}}_{q,L}\)</span>)</td>
+<td>Yes</td>
+<td><span class="arithmatex">\(2L^2 q^2 + 6Lq + 5\)</span></td>
+<td><span class="arithmatex">\(q+3\)</span> <span class="arithmatex">\(\mathcal{D}\)</span>-classes (<span class="arithmatex">\(C_{L+1}, C_2\)</span>)</td>
+<td>Exact state map on <span class="arithmatex">\(Q^{\mathrm{len}}_{q,L}\)</span>; forgets pending letter <span class="arithmatex">\(c\)</span> in <span class="arithmatex">\(P(c)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\equiv_R^{\mathrm{word}}\)</span></td>
+<td>Right only</td>
+<td><span class="arithmatex">\(Lq + 1\)</span></td>
+<td>—</td>
+<td>Known-entry minimal byte streaming state (Choffrut)</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\equiv_R^{\mathrm{len}}\)</span></td>
+<td>Right only</td>
+<td><span class="arithmatex">\((L-1)q + 2\)</span></td>
+<td>—</td>
+<td>Known-entry minimal length / validity streaming state</td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr />
+<h2 id="2-proofs-of-the-structural-theorems">2. Proofs of the structural theorems<a class="headerlink" href="#2-proofs-of-the-structural-theorems" title="Permanent link">&para;</a></h2>
+<h3 id="theorem-1-minimality-of-qmathrmlen_ql-for-v_ql-and-fmathrmlen_ql">Theorem 1: Minimality of <span class="arithmatex">\(Q^{\mathrm{len}}_{q,L}\)</span> for <span class="arithmatex">\(V_{q,L}\)</span> and <span class="arithmatex">\(f^{\mathrm{len}}_{q,L}\)</span><a class="headerlink" href="#theorem-1-minimality-of-qmathrmlen_ql-for-v_ql-and-fmathrmlen_ql" title="Permanent link">&para;</a></h3>
+<p><strong>Claim.</strong> For all <span class="arithmatex">\(q \ge 2\)</span> and <span class="arithmatex">\(L \ge 2\)</span>, the <span class="arithmatex">\((L-1)q + 2\)</span>-state automaton <span class="arithmatex">\(Q^{\mathrm{len}}_{q,L}\)</span> is the minimal DFA of <span class="arithmatex">\(V_{q,L}\)</span>, with pairwise separating words of length <span class="arithmatex">\(\le L - 1\)</span>. Consequently, the minimal subsequential transducer for <span class="arithmatex">\(f^{\mathrm{len}}_{q,L}\)</span> has exact state count <span class="arithmatex">\((L-1)q + 2\)</span> (<span class="arithmatex">\(3q + 2\)</span> at <span class="arithmatex">\(L = 4\)</span>), and <span class="arithmatex">\(\sim_{V_{q,L}} = \ker(\tau_{M^{\mathrm{len}}})\)</span>.</p>
+<p><em>Proof.</em> Every state of <span class="arithmatex">\(Q^{\mathrm{len}}_{q,L}\)</span> is reachable from <span class="arithmatex">\(I\)</span> (<span class="arithmatex">\(\varepsilon \mapsto I\)</span>, <span class="arithmatex">\(c^k \mapsto (c, k)\)</span> for <span class="arithmatex">\(1 \le k \le L - 1\)</span>, <span class="arithmatex">\(0^L \mapsto P\)</span>). For pairwise separation:</p>
+<ul>
+<li><span class="arithmatex">\(P\)</span> is the unique rejecting state, so <span class="arithmatex">\(\varepsilon\)</span> separates <span class="arithmatex">\(P\)</span> from every other state.</li>
+<li>For any <span class="arithmatex">\((c, k)\)</span> with <span class="arithmatex">\(1 \le k \le L - 1\)</span>, the word <span class="arithmatex">\(c^{L-k}\)</span> (length <span class="arithmatex">\(L - k \le L - 1\)</span>) drives <span class="arithmatex">\((c, k)\)</span> to <span class="arithmatex">\(P\)</span> (rejected), while from <span class="arithmatex">\(I\)</span> or <span class="arithmatex">\((d, j)\)</span> (<span class="arithmatex">\(d \ne c, 1 \le j \le L-1\)</span>) it reaches <span class="arithmatex">\((c, L-k) \ne P\)</span> (accepted).</li>
+<li>For two states <span class="arithmatex">\((c, k_1)\)</span> and <span class="arithmatex">\((c, k_2)\)</span> on the same letter with <span class="arithmatex">\(1 \le k_2 &lt; k_1 \le L - 1\)</span>, the word <span class="arithmatex">\(c^{L-k_1}\)</span> drives <span class="arithmatex">\((c, k_1)\)</span> to <span class="arithmatex">\(P\)</span> (rejected) and drives <span class="arithmatex">\((c, k_2)\)</span> to <span class="arithmatex">\((c, L - (k_1 - k_2))\)</span> with <span class="arithmatex">\(1 \le L - (k_1 - k_2) \le L - 1\)</span> (accepted).</li>
+</ul>
+<p>Because <span class="arithmatex">\(Q^{\mathrm{len}}_{q,L}\)</span> computes <span class="arithmatex">\(f^{\mathrm{len}}_{q,L}\)</span> and already needs all <span class="arithmatex">\((L-1)q + 2\)</span> states merely to decide whether <span class="arithmatex">\(f^{\mathrm{len}}_{q,L}(w) = \bot\)</span>, no subsequential transducer for <span class="arithmatex">\(f^{\mathrm{len}}_{q,L}\)</span> can have fewer states (settling the general-<span class="arithmatex">\(q\)</span> distinctness half left conjectured in <code>mibz2-rle1-pilot</code>). By the Myhill–Nerode theorem, the syntactic monoid <span class="arithmatex">\(A^*/{\sim_{V_{q,L}}}\)</span> equals the transition monoid <span class="arithmatex">\(M^{\mathrm{len}}_{q,L}\)</span> of its minimal DFA. <span class="arithmatex">\(\square\)</span></p>
+<h3 id="theorem-2-exact-characterisations-of-sim_fmathrmword-and-sim_fmathrmlen">Theorem 2: Exact characterisations of <span class="arithmatex">\(\sim_{f^{\mathrm{word}}}\)</span> and <span class="arithmatex">\(\sim_{f^{\mathrm{len}}}\)</span><a class="headerlink" href="#theorem-2-exact-characterisations-of-sim_fmathrmword-and-sim_fmathrmlen" title="Permanent link">&para;</a></h3>
+<p><strong>Claim.</strong> For all <span class="arithmatex">\(q \ge 2, L \ge 2\)</span> and all <span class="arithmatex">\(u, v \in A^*\)</span>:</p>
+<ol>
+<li><span class="arithmatex">\(u \sim_{f^{\mathrm{word}}} v \iff \forall s \in Q^{\mathrm{word}}_{q,L},\; (\delta(s, u), \lambda(s, u)) = (\delta(s, v), \lambda(s, v))\)</span>.</li>
+<li><span class="arithmatex">\(u \sim_{f^{\mathrm{len}}} v \iff \forall s \in Q^{\mathrm{len}}_{q,L},\; (\delta^{\mathrm{len}}(s, u), \ell(s, u)) = (\delta^{\mathrm{len}}(s, v), \ell(s, v))\)</span>.</li>
+<li>Moreover, <span class="arithmatex">\(u \sim_{f^{\mathrm{word}}} v \implies \mathrm{nf}(u) = \mathrm{nf}(v)\)</span> (in fact <span class="arithmatex">\(u\)</span> and <span class="arithmatex">\(v\)</span> have the exact same initial letter <span class="arithmatex">\(b\)</span> and exact same initial run length <span class="arithmatex">\(m\)</span>).</li>
+</ol>
+<p><em>Proof.</em></p>
+<ul>
+<li><strong>Sufficiency in (1) and (2)</strong> is immediate from determinism of <span class="arithmatex">\(\delta\)</span> and concatenation/additivity of <span class="arithmatex">\(\lambda\)</span> and <span class="arithmatex">\(\ell\)</span>.</li>
+<li><strong>Necessity in (2):</strong> Suppose <span class="arithmatex">\(u \sim_{f^{\mathrm{len}}} v\)</span>. Every <span class="arithmatex">\(s \in Q^{\mathrm{len}}_{q,L}\)</span> is reached by some prefix <span class="arithmatex">\(x\)</span>. For every <span class="arithmatex">\(y \in A^*\)</span>, <span class="arithmatex">\(\delta^{\mathrm{len}}(\delta^{\mathrm{len}}(s, u), y) = P \iff f^{\mathrm{len}}(xuy) = \bot \iff f^{\mathrm{len}}(xvy) = \bot \iff \delta^{\mathrm{len}}(\delta^{\mathrm{len}}(s, v), y) = P\)</span>. By Theorem 1, <span class="arithmatex">\(\delta^{\mathrm{len}}(s, u) = \delta^{\mathrm{len}}(s, v) =: t\)</span>. Choosing a valid continuation <span class="arithmatex">\(y\)</span> from <span class="arithmatex">\(t\)</span> (<span class="arithmatex">\(y = \varepsilon\)</span> if <span class="arithmatex">\(t \ne P\)</span>, <span class="arithmatex">\(y = 0\)</span> if <span class="arithmatex">\(t = P\)</span>) gives <span class="arithmatex">\(\ell(I, x) + \ell(s, u) + \ell(t, y) = \ell(I, x) + \ell(s, v) + \ell(t, y)\)</span>, hence <span class="arithmatex">\(\ell(s, u) = \ell(s, v)\)</span>.</li>
+<li><strong>Necessity in (1):</strong> Suppose <span class="arithmatex">\(u \sim_{f^{\mathrm{word}}} v\)</span>. Every <span class="arithmatex">\(s \in Q^{\mathrm{word}}_{q,L}\)</span> is reached by some prefix <span class="arithmatex">\(x\)</span>. By the same argument on validity, <span class="arithmatex">\(t_1 = \delta(s, u)\)</span> and <span class="arithmatex">\(t_2 = \delta(s, v)\)</span> agree in <span class="arithmatex">\(Q^{\mathrm{len}}_{q,L}\)</span>: either <span class="arithmatex">\(t_1 = t_2 \notin \{P(c)\}\)</span>, or <span class="arithmatex">\(t_1 = P(c_1)\)</span> and <span class="arithmatex">\(t_2 = P(c_2)\)</span>. In the non-pending case, taking <span class="arithmatex">\(y = \varepsilon\)</span> gives <span class="arithmatex">\(\lambda(I, x)\lambda(s, u) = \lambda(I, x)\lambda(s, v)\)</span> and left cancellation in the free monoid <span class="arithmatex">\(A^*\)</span> gives <span class="arithmatex">\(\lambda(s, u) = \lambda(s, v)\)</span>. In the pending case, taking <span class="arithmatex">\(y = 0\)</span> (count 0, emitting <span class="arithmatex">\(\varepsilon\)</span>) gives <span class="arithmatex">\(\lambda(s, u) = \lambda(s, v)\)</span>, and taking <span class="arithmatex">\(y = 1\)</span> (count 1, emitting <span class="arithmatex">\(c_1\)</span> vs <span class="arithmatex">\(c_2\)</span>) gives <span class="arithmatex">\(\lambda(s, u) c_1 = \lambda(s, v) c_2\)</span>, forcing <span class="arithmatex">\(c_1 = c_2\)</span>, i.e., <span class="arithmatex">\(t_1 = t_2\)</span>.</li>
+<li><strong>Proof of (3):</strong> Suppose <span class="arithmatex">\(u \sim_{f^{\mathrm{word}}} v\)</span>. If <span class="arithmatex">\(u = \varepsilon\)</span>, then <span class="arithmatex">\(\lambda(I, v) = \varepsilon\)</span>, forcing <span class="arithmatex">\(v = \varepsilon\)</span> (any nonempty word emits at least 1 letter from <span class="arithmatex">\(I\)</span>). Otherwise both are nonempty, and the first emitted letter of <span class="arithmatex">\(\lambda(I, u) = \lambda(I, v)\)</span> equals the first input letter <span class="arithmatex">\(b\)</span> of both <span class="arithmatex">\(u\)</span> and <span class="arithmatex">\(v\)</span>. Suppose <span class="arithmatex">\(u = b^{m_1} d_1 \dots\)</span> and <span class="arithmatex">\(v = b^{m_2} d_2 \dots\)</span> (allowing <span class="arithmatex">\(u = b^{m_1}\)</span> with no <span class="arithmatex">\(d_1\)</span>) with <span class="arithmatex">\(m_1 &lt; m_2\)</span>. Choose <span class="arithmatex">\(i = (-m_1) \bmod (L+1) \in \{0, \dots, L\}\)</span> and an entering state <span class="arithmatex">\(s\)</span> of phase <span class="arithmatex">\(i\)</span> on <span class="arithmatex">\(b\)</span>'s cycle (<span class="arithmatex">\(s = I\)</span> if <span class="arithmatex">\(i = 0\)</span>, <span class="arithmatex">\(s = (b, i)\)</span> if <span class="arithmatex">\(1 \le i \le L-1\)</span>, <span class="arithmatex">\(s = P(b)\)</span> if <span class="arithmatex">\(i = L\)</span>). After reading the common prefix <span class="arithmatex">\(b^{m_1}\)</span>, both <span class="arithmatex">\(u\)</span> and <span class="arithmatex">\(v\)</span> arrive at state <span class="arithmatex">\(I\)</span> having emitted the same prefix <span class="arithmatex">\(b^K\)</span>. On the <span class="arithmatex">\((m_1+1)\)</span>-st input letter, <span class="arithmatex">\(v\)</span> reads <span class="arithmatex">\(b\)</span> from <span class="arithmatex">\(I\)</span> and emits <span class="arithmatex">\(b\)</span>, whereas <span class="arithmatex">\(u\)</span> either terminates (so <span class="arithmatex">\(|\lambda(s, u)| &lt; |\lambda(s, v)|\)</span>) or reads <span class="arithmatex">\(d_1 \ne b\)</span> from <span class="arithmatex">\(I\)</span> and emits <span class="arithmatex">\(d_1 \ne b\)</span>. Either way <span class="arithmatex">\(\lambda(s, u) \ne \lambda(s, v)\)</span>, contradiction. Hence <span class="arithmatex">\(m_1 = m_2\)</span>, and since <span class="arithmatex">\(u\)</span> and <span class="arithmatex">\(v\)</span> have identical <span class="arithmatex">\((\delta(s, \cdot), \ell(s, \cdot))\)</span> for all <span class="arithmatex">\(s\)</span>, their two-track exits <span class="arithmatex">\((A, B)\)</span> and counters <span class="arithmatex">\((N, D)\)</span> also match: <span class="arithmatex">\(\mathrm{nf}(u) = \mathrm{nf}(v)\)</span>. <span class="arithmatex">\(\square\)</span></li>
+</ul>
+<h3 id="theorem-3-exact-kernel-of-widehatm_ql-twoheadrightarrow-e_ql">Theorem 3: Exact kernel of <span class="arithmatex">\(\widehat{M}_{q,L} \twoheadrightarrow E_{q,L}\)</span><a class="headerlink" href="#theorem-3-exact-kernel-of-widehatm_ql-twoheadrightarrow-e_ql" title="Permanent link">&para;</a></h3>
+<p><strong>Claim.</strong> Two cut-cocycle normal forms in <span class="arithmatex">\(\widehat{M}_{q,L}\)</span> induce the same full <span class="arithmatex">\((Lq+1)\)</span>-state-and-length map <span class="arithmatex">\(E(w) : s \mapsto (\delta(s, w), \ell(s, w))\)</span> if and only if they have the same canonical form under the following three reductions (for break forms <span class="arithmatex">\((\mathrm{brk}, b, r, A, B, N, D)\)</span>):</p>
+<ol>
+<li>
+<p><strong>Step-Shift Identity:</strong> Whenever <span class="arithmatex">\(A = B\)</span> and <span class="arithmatex">\(D = b - 1\)</span>:</p>
+<ul>
+<li>if <span class="arithmatex">\(0 \le r \le L - 1\)</span>, <span class="arithmatex">\((\mathrm{brk}, b, r, A, A, N, b - 1) \equiv_E (\mathrm{brk}, b, r + 1, A, A, N, 0)\)</span>;</li>
+<li>if <span class="arithmatex">\(r = L\)</span>, <span class="arithmatex">\((\mathrm{brk}, b, L, A, A, N, b - 1) \equiv_E \mathrm{const}(A, N + b - 1)\)</span> (identical to <span class="arithmatex">\((\mathrm{brk}, b', 0, A, A, N + b - 1, 0)\)</span> for any <span class="arithmatex">\(b'\)</span>).</li>
+</ul>
+</li>
+<li>
+<p><strong><span class="arithmatex">\(r = 0\)</span> Head-Forgetting:</strong> For any <span class="arithmatex">\(b, b' \in A\)</span> and any <span class="arithmatex">\(A, B, N, D\)</span>, <span class="arithmatex">\((\mathrm{brk}, b, 0, A, B, N, D) \equiv_E (\mathrm{brk}, b', 0, A, B, N, D)\)</span> (all non-pending states get <span class="arithmatex">\((A, N)\)</span> and all pending states get <span class="arithmatex">\((B, N + D)\)</span>).</p>
+</li>
+<li><strong>Unit-Byte Constant Collapse:</strong> Whenever <span class="arithmatex">\(b = 1\)</span>, <span class="arithmatex">\(A = B\)</span>, and <span class="arithmatex">\(D = 0\)</span>, <span class="arithmatex">\((\mathrm{brk}, 1, r, A, A, N, 0) \equiv_E \mathrm{const}(A, N)\)</span> for all <span class="arithmatex">\(r \in \{0, \dots, L\}\)</span>.</li>
+</ol>
+<p><em>Proof.</em></p>
+<ul>
+<li><strong>Soundness:</strong> In a break form, <span class="arithmatex">\(\ell_i = N + (b - 1)\mathbf{1}[i \ge L + 1 - r] + D\mathbf{1}[i = (L - r)\bmod(L+1)]\)</span> for <span class="arithmatex">\(i \in \{0, \dots, L\}\)</span>. When <span class="arithmatex">\(A = B\)</span> and <span class="arithmatex">\(D = b - 1\)</span>, the spike at <span class="arithmatex">\(i^* = L - r\)</span> extends the step function by one position to the left: <span class="arithmatex">\(\mathbf{1}[i \ge L + 1 - r] + \mathbf{1}[i = L - r] = \mathbf{1}[i \ge L - r]\)</span> for <span class="arithmatex">\(0 \le r \le L - 1\)</span>, and equals <span class="arithmatex">\(1\)</span> for all <span class="arithmatex">\(i \in \{0, \dots, L\}\)</span> when <span class="arithmatex">\(r = L\)</span>. When <span class="arithmatex">\(r = 0\)</span>, <span class="arithmatex">\(i^* = L\)</span> and <span class="arithmatex">\(r + i \le L &lt; L + 1\)</span> for all <span class="arithmatex">\(i\)</span>, so <span class="arithmatex">\(\ell_i\)</span> and <span class="arithmatex">\(\delta_i\)</span> depend only on whether <span class="arithmatex">\(s\)</span> is pending. When <span class="arithmatex">\(b = 1, A = B, D = 0\)</span>, both <span class="arithmatex">\((b-1)\)</span> and <span class="arithmatex">\(D\)</span> vanish identically.</li>
+<li>
+<p><strong>Completeness:</strong> The state image size separates single-run (<span class="arithmatex">\(L + 1\)</span>), rank-2 break (<span class="arithmatex">\(2\)</span>), and rank-1 break (<span class="arithmatex">\(1\)</span>) forms.</p>
+<ul>
+<li><em>Single-run:</em> The image <span class="arithmatex">\(\{I, (b, 1), \dots, (b, L)\}\)</span> fixes <span class="arithmatex">\(b\)</span>; <span class="arithmatex">\(\delta(I, b^m)\)</span> fixes <span class="arithmatex">\(m \bmod (L+1)\)</span>; and adding <span class="arithmatex">\(L + 1\)</span> to <span class="arithmatex">\(m\)</span> adds <span class="arithmatex">\(L + b \ge L \ge 2\)</span> to <span class="arithmatex">\(\ell(I, b^m)\)</span>, fixing <span class="arithmatex">\(m\)</span> uniquely.</li>
+<li><em>Rank-2 break (<span class="arithmatex">\(A \ne B\)</span>):</em> The <span class="arithmatex">\(B\)</span>-fibre is <span class="arithmatex">\(\{(c, L)\}\)</span> if <span class="arithmatex">\(r = 0\)</span> (which collapses only across <span class="arithmatex">\(b\)</span>, covered by Reduction 2, while <span class="arithmatex">\((A, B, N, D)\)</span> are recovered from <span class="arithmatex">\(I\)</span> and <span class="arithmatex">\(P(0)\)</span>); singleton <span class="arithmatex">\(\{(b, L-r)\}\)</span> if <span class="arithmatex">\(1 \le r \le L-1\)</span> (uniquely fixing <span class="arithmatex">\(b, r, A, B, N, D\)</span>); and <span class="arithmatex">\(\{I\} \cup \{(c, k) : c \ne b, k &lt; L\}\)</span> if <span class="arithmatex">\(r = L\)</span> (whose non-pending complement <span class="arithmatex">\(\{(b, 1), \dots, (b, L-1)\}\)</span> is nonempty since <span class="arithmatex">\(L \ge 2\)</span>, uniquely fixing <span class="arithmatex">\(b, r = L, A, B, N, D\)</span>).</li>
+<li><em>Rank-1 break (<span class="arithmatex">\(A = B\)</span>):</em> Apply Reduction 1 first so no form has <span class="arithmatex">\(D = b - 1\)</span>, and apply Reductions 2–3 to any form whose non-pending states all receive the same length <span class="arithmatex">\(\ell_0\)</span> (a direct check over <span class="arithmatex">\(r = 0\)</span>, <span class="arithmatex">\(r = 1\)</span>, <span class="arithmatex">\(2 \le r \le L-1\)</span>, and <span class="arithmatex">\(r = L\)</span> shows <span class="arithmatex">\(\ell_1 = \dots = \ell_{L-1} = \ell_0\)</span> holds precisely in the reduced cases <span class="arithmatex">\(r = 0\)</span>, <span class="arithmatex">\((r = 1, D = 0)\)</span> which reduces via Reduction 1 from <span class="arithmatex">\(r = 0\)</span>, <span class="arithmatex">\((b = 1, D = 0)\)</span>, and <span class="arithmatex">\((r = L, D = b - 1)\)</span>). For every remaining form, <span class="arithmatex">\(\{s \text{ non-pending} : \ell(s) \ne \ell(I)\}\)</span> is a nonempty subset of <span class="arithmatex">\(\{(b, 1), \dots, (b, L-1)\}\)</span>; since <span class="arithmatex">\(q \ge 2\)</span>, every <span class="arithmatex">\((c, 1)\)</span> with <span class="arithmatex">\(c \ne b\)</span> has <span class="arithmatex">\(\ell((c, 1)) = \ell(I)\)</span>, uniquely fixing <span class="arithmatex">\(b\)</span>. With <span class="arithmatex">\(b\)</span> fixed and <span class="arithmatex">\(D \ne b - 1\)</span>, compare two distinct residues <span class="arithmatex">\(1 \le r_1 &lt; r_2 \le L\)</span> via <span class="arithmatex">\(\Delta_i := \ell_i - \ell_0\)</span>:</li>
+<li>If <span class="arithmatex">\(r_2 = L\)</span>, then <span class="arithmatex">\(\Delta_1 = \dots = \Delta_L = (b - 1) - D_2 \ne 0\)</span>. For <span class="arithmatex">\(r_1 \le L - 2\)</span>, <span class="arithmatex">\(\Delta_1 = 0\)</span> (contradiction); for <span class="arithmatex">\(r_1 = L - 1\)</span>, <span class="arithmatex">\(\Delta_1 = D_1\)</span> and <span class="arithmatex">\(\Delta_2 = \dots = \Delta_L = b - 1\)</span>, forcing <span class="arithmatex">\(D_1 = b - 1\)</span> (already eliminated by Reduction 1).</li>
+<li>If <span class="arithmatex">\(r_2 \le L - 1\)</span>, then <span class="arithmatex">\(1 \le L - r_2 &lt; L - r_1 \le L - 1\)</span>; evaluating at <span class="arithmatex">\(i = L - r_1\)</span> gives <span class="arithmatex">\(\Delta^{(1)}_{L-r_1} = D_1\)</span> and <span class="arithmatex">\(\Delta^{(2)}_{L-r_1} = b - 1\)</span>, again forcing <span class="arithmatex">\(D_1 = b - 1\)</span>, contradiction.
+Finally, for fixed <span class="arithmatex">\((b, r)\)</span>, <span class="arithmatex">\(N\)</span> and <span class="arithmatex">\(D\)</span> are uniquely recovered from <span class="arithmatex">\(\ell_0\)</span> and <span class="arithmatex">\(\ell_{i^*}\)</span>. <span class="arithmatex">\(\square\)</span></li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="3-minimal-distinguishing-witnesses-general-q-l-and-worked-2-2">3. Minimal distinguishing witnesses (general <span class="arithmatex">\((q, L)\)</span> and worked <span class="arithmatex">\((2, 2)\)</span>)<a class="headerlink" href="#3-minimal-distinguishing-witnesses-general-q-l-and-worked-2-2" title="Permanent link">&para;</a></h2>
+<p>Let <span class="arithmatex">\(p_0 := 010^L\)</span> (synchronises all <span class="arithmatex">\(Lq + 1\)</span> states to <span class="arithmatex">\(P(0)\)</span>) and <span class="arithmatex">\(p_I := p_0 0 = 010^{L+1}\)</span> (synchronises all states to <span class="arithmatex">\(I\)</span>). Every strict relation and incomparability in the lattice is witnessed uniformly for all <span class="arithmatex">\(q \ge 2, L \ge 2\)</span>:</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Relation proved</th>
+<th>General <span class="arithmatex">\((q, L)\)</span> witness <span class="arithmatex">\((u, v)\)</span></th>
+<th>Concrete <span class="arithmatex">\((q=2, L=2)\)</span> witness</th>
+<th>Why it separates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(=_{A^*} \subsetneq \sim_{f^{\mathrm{word}}}\)</span></td>
+<td><span class="arithmatex">\((p_0 11,\; p_0 001)\)</span></td>
+<td><code>(010011, 0100001)</code></td>
+<td><span class="arithmatex">\(p_0\)</span> syncs all states to <span class="arithmatex">\(P(0)\)</span>; from <span class="arithmatex">\(P(0)\)</span>, <code>11</code> and <code>001</code> both emit <code>01</code> and exit at <code>(1, 1)</code></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sim_{f^{\mathrm{word}}} \subsetneq \ker(\mathrm{nf})\)</span></td>
+<td><span class="arithmatex">\((p_I 0^L 1,\; p_I 1^L 1)\)</span></td>
+<td><code>(01000001, 01000111)</code></td>
+<td>Same <span class="arithmatex">\(\mathrm{nf}\)</span> (both add length <span class="arithmatex">\(L+1\)</span> from <span class="arithmatex">\(I\)</span> and exit at <span class="arithmatex">\(I\)</span>), different emitted suffixes (<span class="arithmatex">\(0^{L+1}\)</span> vs <span class="arithmatex">\(1^{L+1}\)</span>)</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\ker(\mathrm{nf}) \subsetneq \ker(E)\)</span> and <span class="arithmatex">\(\ker(E) \not\subseteq \ker(\pi_{\mathrm{tag}})\)</span></td>
+<td><span class="arithmatex">\((1^{L+1} 01,\; 010^{L+1} 1)\)</span></td>
+<td><code>(11101, 010001)</code></td>
+<td>Step-shift collapse: <span class="arithmatex">\(\mathrm{nf}\)</span> is <code>(1,0,(1,1),(1,1),L+3,-1)</code> vs <code>(0,1,(1,1),(1,1),L+3,0)</code>, identical <span class="arithmatex">\(E\)</span>, distinct tags</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\ker(E) \subsetneq \sim_{f^{\mathrm{len}}}\)</span> and <span class="arithmatex">\(\sim_{f^{\mathrm{len}}} \not\subseteq \ker(\tau_{M^{\mathrm{state}}})\)</span></td>
+<td><span class="arithmatex">\((p_I 0^L,\; p_I 1^L)\)</span></td>
+<td><code>(0100000, 0100011)</code></td>
+<td>Identical length from all states and both exit at <span class="arithmatex">\(P\)</span> in <span class="arithmatex">\(Q^{\mathrm{len}}\)</span>, but exit at <span class="arithmatex">\(P(0) \ne P(1)\)</span> in <span class="arithmatex">\(Q^{\mathrm{word}}\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\ker(\pi_{\mathrm{tag}}) \subsetneq \ker(\tau_{M^{\mathrm{state}}})\)</span> (in <span class="arithmatex">\(D_2\)</span>)</td>
+<td><span class="arithmatex">\((0^{L+1} 1,\; 1^{L+1} 0^{L+1} 1)\)</span></td>
+<td><code>(0001, 1110001)</code></td>
+<td>Same rank-2 map (<code>pending -&gt; I</code>, <code>non-pending -&gt; (1,1)</code>), distinct head letters <span class="arithmatex">\(0 \ne 1\)</span> in <span class="arithmatex">\(T_{q,L}\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\ker(\pi_{\mathrm{tag}}) \subsetneq \ker(\tau_{M^{\mathrm{state}}})\)</span> (in <span class="arithmatex">\(K\)</span>)</td>
+<td><span class="arithmatex">\((010,\; 1010)\)</span></td>
+<td><code>(010, 1010)</code></td>
+<td>Same constant map to <code>(0, 1)</code>, distinct head letters <span class="arithmatex">\(0 \ne 1\)</span> in <span class="arithmatex">\(T_{q,L}\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\ker(\tau_{M^{\mathrm{state}}}) \subsetneq \ker(\tau_{M^{\mathrm{len}}})\)</span></td>
+<td><span class="arithmatex">\((010^L,\; 101^L)\)</span></td>
+<td><code>(0100, 1011)</code></td>
+<td>Constant maps to <span class="arithmatex">\(P(0) \ne P(1)\)</span>, merged to constant <span class="arithmatex">\(P\)</span> in <span class="arithmatex">\(M^{\mathrm{len}}_{q,L}\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sim_{f^{\mathrm{len}}} \subsetneq \ker(\tau_{M^{\mathrm{len}}})\)</span> and <span class="arithmatex">\(\ker(\tau_{M^{\mathrm{state}}}) \not\subseteq \sim_{f^{\mathrm{len}}}\)</span></td>
+<td><span class="arithmatex">\((010,\; 01010)\)</span></td>
+<td><code>(010, 01010)</code></td>
+<td>Same constant state map to <code>(0, 1)</code>, lengths <span class="arithmatex">\(3 \ne 5\)</span> from <span class="arithmatex">\(I\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\ker(\pi_{\mathrm{tag}}) \not\subseteq \ker(E)\)</span></td>
+<td><span class="arithmatex">\((0,\; 0^{L+2})\)</span></td>
+<td><code>(0, 0000)</code></td>
+<td>Same single-run tag <span class="arithmatex">\((\mathrm{run}, 0, 1)\)</span>, lengths <span class="arithmatex">\(1 \ne L + 1\)</span> from <span class="arithmatex">\(I\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\equiv_R^{\mathrm{word}}, \equiv_R^{\mathrm{len}}\)</span> not left-compatible</td>
+<td><span class="arithmatex">\((1,\; 01)\)</span> with left context <span class="arithmatex">\(1^{L-1}\)</span></td>
+<td><code>(1, 01)</code> with left <code>1</code></td>
+<td>Both reach <code>(1, 1)</code> from <span class="arithmatex">\(I\)</span>, yet <span class="arithmatex">\(1^{L-1}\cdot 1 = 1^L\)</span> is invalid (<span class="arithmatex">\(P(1)\)</span>) while <span class="arithmatex">\(1^{L-1}\cdot 01\)</span> is valid</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Consequence for minimal representations.</strong> The three classical objects of Question 4 (<code>docs/REMIT.md</code>) answer three genuinely different questions on <span class="arithmatex">\(R_{q,L}\)</span>:</p>
+<ul>
+<li>The <strong>minimal sequential/subsequential transducer</strong> (<span class="arithmatex">\(\equiv_R\)</span>) gives the smallest <em>left-to-right</em> state when the entering state is known (<span class="arithmatex">\(Lq + 1\)</span> for bytes, <span class="arithmatex">\((L-1)q + 2\)</span> for length/validity), and is not a two-sided congruence.</li>
+<li>The <strong>transition monoid</strong> (<span class="arithmatex">\(M^{\mathrm{state}}_{q,L}\)</span> or <span class="arithmatex">\(M^{\mathrm{len}}_{q,L}\)</span>) is the smallest <em>two-sided</em> state-summary monoid (and equals the syntactic monoid of the validity language <span class="arithmatex">\(V_{q,L}\)</span> in the length case), with rich non-aperiodic Green structure (<span class="arithmatex">\(C_{L+1}\)</span> and <span class="arithmatex">\(C_2\)</span>).</li>
+<li>The <strong>syntactic congruence of the output function</strong> (<span class="arithmatex">\(\sim_{f^{\mathrm{word}}}\)</span> or <span class="arithmatex">\(\sim_{f^{\mathrm{len}}}\)</span>) is infinite and <span class="arithmatex">\(\mathcal{J}\)</span>-trivial because additive/concatenative output accumulates across cuts; for length it is strictly coarser than the cut-cocycle normal form <span class="arithmatex">\(\widehat{M}_{q,L}\)</span> (via the Step-Shift, <span class="arithmatex">\(r=0\)</span>, unit-byte, and pending-letter collapses), while for bytes it is strictly coarser than word equality (via synchronising into <span class="arithmatex">\(P(c)\)</span>) and strictly finer than <span class="arithmatex">\(\widehat{M}_{q,L}\)</span>.</li>
+</ul>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/automata-theory/rle1-syntactic-congruence-vs-transition-monoid/">rle1-syntactic-congruence-vs-transition-monoid</a></dd>
+<dt>Record type</dt><dd markdown="block">
+
+`derivation`
+
+
+</dd>
+<dt>Notation</dt><dd markdown="block">
+
+As in `threshold-rle-summary-monoid`: $q \ge 2$, $L \ge 2$, $A = \{0, \dots, q-1\}$, transducer $R_{q,L}$ with word evaluation $f^{\mathrm{word}}_{q,L} : A^* \to A^* \cup \{\bot\}$, length evaluation $f^{\mathrm{len}}_{q,L} : A^* \to \mathbb{N} \cup \{\bot\}$, and validity language $V_{q,L} \subseteq A^*$. For any map $f : A^* \to Y$, its two-sided **syntactic (contextual) congruence** is $u \sim_f v \iff \forall x, y \in A^*,\; f(xuy) = f(xvy)$. For a sequential/subsequential consumer, $\equiv_R^{\mathrm{word}}$ and $\equiv_R^{\mathrm{len}}$ denote the right Myhill–Nerode / Choffrut residual equivalences (identifying prefixes with equal residuals). Also $\mathrm{nf} : A^* \to \widehat{M}_{q,L}$, $E(w) : s \mapsto (\delta(s, w), \ell(s, w))$ on $Q^{\mathrm{word}}_{q,L}$, $\pi_{\mathrm{tag}} : A^* \to T_{q,L}$, $\tau_{M^{\mathrm{state}}} : A^* \to M^{\mathrm{state}}_{q,L}$, and $\tau_{M^{\mathrm{len}}} : A^* \to M^{\mathrm{len}}_{q,L}$.
+
+
+</dd>
+<dt>Hypotheses</dt><dd markdown="block">
+
+$q \ge 2$ and $L \ge 2$.
+
+
+</dd>
+<dt>Source locators</dt><dd markdown="block">
+
+- `mibz2-rle1-pilot` (`lmmx/mibz2` commit `a14a5a66ff0bf1009ee2f9df44e13ee4d1beb781`, `research/synthesis/rle1-boundary-state-pilot/README.md`, Choffrut minimal states $4q+1$ and conjectured $3q+2$).
+- `mibz2-cut-cocycle` (`lmmx/mibz2` commit `0f095e397fbddd94cd295439a6784f917b0d9dd8`, `research/synthesis/cut-cocycle-decoder/README.md` §1–§3, normal form $\widehat{M}_{q,4}$).
+- `lmmx/mibz2` commit `a5d331be12c06443164baa5626254ca7386dfa21` (`docs/journal/2026-12-08-routing-and-spelling/README.md`, 14:28Z, and `rle1_floor_convexity.py`, noting that $E$ forgets first-byte distinctions on length-8 words).
+- `docs/REMIT.md` Question 4 and `docs/campaigns/2026-12-08.md` (syntactic congruence, transition monoid, and minimal transducer comparison).
+
+
+</dd>
+<dt>Dependencies</dt><dd markdown="block">
+
+`threshold-rle-summary-monoid`, `rle1-summary-monoid-greens-relations`.
+
+
+</dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/automata-theory/blob/f350bbc712ccf3b77b06cbf1c1afa0ffa71c3dc3/library/derivations/rle1-syntactic-congruence-vs-transition-monoid.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/automata-theory/pull/15">Integration #15</a> · <a href="../sources/">Sources and standing</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Automata theory · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>

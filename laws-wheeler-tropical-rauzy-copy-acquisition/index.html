@@ -1,0 +1,2882 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on finite-state computation on words: automata, transducers, monoid-valued evaluations and their congruences.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/automata-theory/laws-wheeler-tropical-rauzy-copy-acquisition/">
+      
+      
+      
+        <link rel="prev" href="../wheeler-prefix-class-copy-and-rle1-certificate/">
+      
+      
+        <link rel="next" href="../wheeler-orbit-min-and-rle1-cert-wheeler-prefix-class-orbit-minimum/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Wheeler Prefix-Class Copy Discovery: Seam Invariance, Run-End Obstructions, and the 4 RLE1 Certificate Laws - Automata theory</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Automata theory" class="md-header__button md-logo" aria-label="Automata theory" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Automata theory">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Automata theory
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Wheeler Prefix-Class Copy Discovery: Seam Invariance, Run-End Obstructions, and the 4 RLE1 Certificate Laws
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Automata theory" class="md-nav__button md-logo" aria-label="Automata theory" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Automata theory">
+
+    </a>
+    Automata theory
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Automata theory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structures
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Structures
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ordered-family-fragmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ordered-family fragmentation, coarsest convex factor, and the L-threshold run-length transducer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase-native-shared-prefix-slp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Phase-Native Shared-Prefix Straight-Line Program (Phase-SLP)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-length-escape-transducer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run-Length Escape Transducer T_q, k, v
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-length-summary-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structure: Threshold-r run-length transducer and its five-monoid summary diamond
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../threshold-rle-summary-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Threshold run-length escape transducer and its summary monoids
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructions
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Constructions
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unknown-entry-interval-summaries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Composable Interval Summaries under Unknown Entering State: Streaming State, State-Change Monoid, and Weighted Length Summary
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle-summary-monoid-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Exact checker for the threshold-r run-length summary monoid family
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-copy-certificate-transducer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Fixed-Length Copy Discovery via Wheeler Prefix Classes, Primary Seam, and Sparse Orbit-Position Aggregation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-tropical-rauzy-copy-acquisition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructive Wheeler Prefix-Class Copy Acquisition via Resettable-Tropical Weighted Rauzy Induction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fl-rauzy-first-visit-rle1-cert-fl-endpoint-refined-first-visit-cocycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FL Endpoint-Refined Accelerated Rauzy First-Visit Cocycle for Wheeler Prefix-Class Copy Discovery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../floor-fragmentation-trichotomy-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Floor Fragmentation Trichotomy and Coloured Convexity Reference Checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-class-copy-discovery-resetting-tropical-phi-inv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Resetting Tropical Rauzy Construction for Wheeler Prefix-Class Copy Discovery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fl-rauzy-first-visit-rle1-cert-rle1-output-certificate-and-product-cocycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RLE1 Output-Byte Certificate Partial Order and State-Annotated FL Orbit-Grammar Product Cocycle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-run-record-cocycle-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run-Record Cocycle Evaluation: Beatty Floor-Sum Collapse and Rauzy–Veech SLP Annotation for Weighted FSTs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-orbit-min-and-rle1-cert-seam-rotated-orbit-min-and-rle1-certificate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Seam-Rotated Orbit-Minimum Acquisition and Exact RLE1 Output-Byte Certificate
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-core-transducer-factorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-Core Transducer Factorization and Co-Synchronization Decision Construction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-transducer-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-prefix weighted transducer actions: minimal child payloads, prepend survival, nesting, and decoder-vs-construction separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-vs-fragmentation-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Standalone order-versus-fragmentation verification checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../state-partitioned-one-scan-transducer-emission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  State-partitioned one-scan transducer emission on nested phase-rule DAGs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phi-inv-tropical-prefix-class-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tropical prefix-class reset monoid over ^-1 weighted Rauzy induction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-acq-and-mark-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler Length-L Prefix-Class Acquisition, Primary-Seam Copy Discovery, and RLE1 Count-Shadow Certificates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-class-copy-discovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler Prefix-Class Copy Discovery (Record Set)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Laws
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weighted-transducer-affine-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Affine Sampling of Weighted Finite-State Transducers Along BWT Forward Chains
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-localisation-and-uniform-mean/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Bad-stretch localisation, uniform-cycle-mean affine collapse, and RLE1 pair-graph SCC classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coloured-finite-convex-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Coloured Finite Convex Refinement of Lexicographic Order
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../floor-fragmentation-trichotomy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Complete-Floor Fragmentation Growth Trichotomy and Order-Invariance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-green-l-and-multiplier-congruences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Green's L-preorder, multiplier-profile right congruences, and prepend closure for shared-prefix weighted transducers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-summary-monoid-greens-relations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Green's relations of the threshold run-length summary monoids
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle-summary-monoid-greens-structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Law: Complete Green's-relation picture, Rees matrix isomorphism, idempotent-generation parity dichotomy, and prepend-cascade law of the threshold-r run-length summary monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-vs-fragmentation-two-tag-lower-bound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Order versus fragmentation: two-tag exponential lower bound under every trie order
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unbounded-hypothetical-output-difference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pair-Cycle Criterion for Unbounded Hypothetical Output-Length Differences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-reduced-holonomy-birkhoff-normal-form/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reduced Holonomy, Spanning-Tree Birkhoff Normal Forms, and RLE1 Pair-SCC Collapse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../restricted-action-congruence-and-cross-phase-reuse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Restricted action right-congruence, separation closure, and cross-phase child-payload reuse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase-slp-reverse-scan-and-inlining-laws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reverse-Scan Ownership, Copy Balance, Threshold Inlining, and Dispatch Laws for Phase-SLPs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-left-multiplier-kernel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-prefix left-multiplier kernel, prepend survival, and nesting asymmetry
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-output-core-factorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-Prefix Output-Core Factorization and Co-Synchronization Dichotomy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-rank-ideals-and-kernel-floor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-Prefix Rank Ideals, Minimal-Kernel Floor, and the Image-vs-L-Preorder Gap
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-action-obstructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-prefix weighted transducer actions: minimal payloads, prepend survival, and nesting obstructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../laws-wheeler-prefix-acq-and-mark-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sparse Writer-Mark Sufficiency Laws, Minimal Obstructions, and RLE1 Output-vs-Exit Separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-skip-monoid-and-rank-obstruction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Stepwise-Agreement Partition Monoids, Same-Topology Two-Loop Obstructions, and Pre-Inversion Cut Acquisition for Weighted FSTs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-affine-grammar-separation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Twinned Access Splits, RLE1 Affine-to-Grammar Separation, and Bad-Stretch Leakage in Weighted Finite-State Transducers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fragmentation-vs-colex-width/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Two-Way Separation Between Fragmentation and Co-Lexicographic Width
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../convex-evaluation-acyclicity-criterion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Universal convexity of finite-state evaluations: acyclicity criterion and floor separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-class-copy-and-rle1-certificate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler prefix-class copy discovery: primary-seam laws, run-end obstructions, and RLE1 output-byte certificates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler Prefix-Class Copy Discovery: Seam Invariance, Run-End Obstructions, and the 4 RLE1 Certificate Laws
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler Prefix-Class Copy Discovery: Seam Invariance, Run-End Obstructions, and the 4 RLE1 Certificate Laws
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-primary-seam-exactness-and-the-minimal-encoded-aggregate-mc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Primary-Seam Exactness and the Minimal Encoded Aggregate <span class="arithmatex">\(m(C)\)</span>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Primary-Seam Exactness and the Minimal Encoded Aggregate \(m(C)\)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#law-1-encoded-byte-fixed-l-sufficiency-grammar-boundary-invariance-independently-proved-checks-2-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Law 1 (Encoded-byte fixed-<span class="arithmatex">\(L\)</span> sufficiency &amp; grammar-boundary invariance — <code>independently-proved</code>; Checks 2, 5)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-run-end-insufficiency-obstructions-and-finite-k-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Run-End Insufficiency Obstructions and Finite-<span class="arithmatex">\(k\)</span> Separation
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Run-End Insufficiency Obstructions and Finite-\(k\) Separation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#obstruction-2a-2b-minimal-binary-run-end-insufficiency-witnesses-independently-proved-exhaustively-checked-check-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Obstruction 2A &amp; 2B (Minimal binary run-end insufficiency witnesses — <code>independently-proved</code> + <code>exhaustively-checked</code>; Check 2)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#obstruction-2c-parametric-mode-c-unbounded-rank-separation-family-t_kl-independently-proved-check-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Obstruction 2C (Parametric Mode C: unbounded rank-separation family <span class="arithmatex">\(T_{k,L}\)</span> — <code>independently-proved</code>; Check 2)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-4zeta-rle1-seam-trigger-theorem-sharp-l-ge-3-threshold-and-obstructions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. The <span class="arithmatex">\(4\zeta\)</span> RLE1 Seam-Trigger Theorem, Sharp <span class="arithmatex">\(L \ge 3\)</span> Threshold, and Obstructions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. The \(4\zeta\) RLE1 Seam-Trigger Theorem, Sharp \(L \ge 3\) Threshold, and Obstructions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#law-3-4zeta-rle1-seam-trigger-exit-state-synchronization-theorem-independently-proved-check-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Law 3 (<span class="arithmatex">\(4\zeta\)</span> RLE1 Seam-Trigger &amp; Exit-State Synchronization Theorem — <code>independently-proved</code>; Check 6)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#obstructions-3a3d-exact-rle1-witnesses-independently-proved-checked-check-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Obstructions 3A–3D (Exact RLE1 witnesses — <code>independently-proved</code> + <code>checked</code>; Check 6)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-orbit-min-and-rle1-cert-wheeler-prefix-class-orbit-minimum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler Prefix-Class Orbit Minimum and Run-End Obstructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Derivations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-output-certificate-hierarchy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivation: Exact Transducer Output-Byte Copy-Certificate Hierarchy and Minimal RLE1 Boundary Information
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle-syntactic-transition-transducer-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivation: Syntactic congruence, transition monoid, finite-tag monoids, and minimal sequential transducer on the threshold-r run-length pilot
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-rank-spectrum-and-shared-prefix-collapse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact 1, 2, 5 Rank Spectrum, 3-Interval Input-Kernel Collapse, and Shared-Prefix Compression for RLE1 Automata
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-exit-selectors-and-locality-counterexample/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exit-selector monoid of T_L,w, parity obstruction, and the `#abac#abba#abbc` locality counterexample
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle-convex-coarsening-and-head-spine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Finest Convex Coarsening Collapse and Linear Palindromic Head Spine of the 4-Run Escape Transducer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fl-rauzy-first-visit-rle1-cert-prefix-class-copy-obstructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minimal Obstructions and Separations for Wheeler Prefix-Class Copy Discovery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-rank-trichotomy-shared-prefix-collapse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Parameterized RLE1 rank trichotomy, shared-prefix payload collapse, and construction-move separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../right-end-induction-births-and-phase-widths/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Right-End Induction: Formal Birth Uniqueness, Twin-Birth Left-Adjacency, and Phase-Width Realisability Obstruction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-class-copy-discovery-run-end-obstruction-and-rle1-certificate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run-End Position Obstructions and the Exact RLE1 Output-Byte Certificate
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decoder-action-vs-construction-move-separation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Separation of decoder-action equivalence from future construction-move equivalence in right-end interval-exchange induction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transducer-action-output-spelling-move-hierarchy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Strict four-level hierarchy separating decoder actions, output functions, spellings, and construction moves
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-syntactic-congruence-vs-transition-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Syntactic congruence, transition monoid, and minimal transducer for threshold run-length coding
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Realisations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Realisations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-transducer-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Executable reference checker for shared-prefix weighted transducer laws and decoder-vs-construction separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase-slp-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Phase-SLP and Right-End Induction Reference Checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-summary-monoid-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference verifier for threshold run-length summary monoids and congruences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-shared-prefix-exit-poset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RLE1 shared-prefix reachable-exit poset, prepend rank-collapse law, and action-congruence separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-core-transducer-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-Core Transducer Factorization Reference Checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-green-l-and-emission-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-prefix Green's L-preorder and state-partitioned emission checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-primary-seam-exactness-and-the-minimal-encoded-aggregate-mc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Primary-Seam Exactness and the Minimal Encoded Aggregate <span class="arithmatex">\(m(C)\)</span>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Primary-Seam Exactness and the Minimal Encoded Aggregate \(m(C)\)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#law-1-encoded-byte-fixed-l-sufficiency-grammar-boundary-invariance-independently-proved-checks-2-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Law 1 (Encoded-byte fixed-<span class="arithmatex">\(L\)</span> sufficiency &amp; grammar-boundary invariance — <code>independently-proved</code>; Checks 2, 5)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-run-end-insufficiency-obstructions-and-finite-k-separation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Run-End Insufficiency Obstructions and Finite-<span class="arithmatex">\(k\)</span> Separation
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Run-End Insufficiency Obstructions and Finite-\(k\) Separation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#obstruction-2a-2b-minimal-binary-run-end-insufficiency-witnesses-independently-proved-exhaustively-checked-check-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Obstruction 2A &amp; 2B (Minimal binary run-end insufficiency witnesses — <code>independently-proved</code> + <code>exhaustively-checked</code>; Check 2)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#obstruction-2c-parametric-mode-c-unbounded-rank-separation-family-t_kl-independently-proved-check-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Obstruction 2C (Parametric Mode C: unbounded rank-separation family <span class="arithmatex">\(T_{k,L}\)</span> — <code>independently-proved</code>; Check 2)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-4zeta-rle1-seam-trigger-theorem-sharp-l-ge-3-threshold-and-obstructions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. The <span class="arithmatex">\(4\zeta\)</span> RLE1 Seam-Trigger Theorem, Sharp <span class="arithmatex">\(L \ge 3\)</span> Threshold, and Obstructions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. The \(4\zeta\) RLE1 Seam-Trigger Theorem, Sharp \(L \ge 3\) Threshold, and Obstructions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#law-3-4zeta-rle1-seam-trigger-exit-state-synchronization-theorem-independently-proved-check-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Law 3 (<span class="arithmatex">\(4\zeta\)</span> RLE1 Seam-Trigger &amp; Exit-State Synchronization Theorem — <code>independently-proved</code>; Check 6)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#obstructions-3a3d-exact-rle1-witnesses-independently-proved-checked-check-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Obstructions 3A–3D (Exact RLE1 witnesses — <code>independently-proved</code> + <code>checked</code>; Check 6)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#computational-realisations-and-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Computational realisations and evidence
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="wheeler-prefix-class-copy-discovery-seam-invariance-run-end-obstructions-and-the-4zeta-rle1-certificate-laws">Wheeler Prefix-Class Copy Discovery: Seam Invariance, Run-End Obstructions, and the <span class="arithmatex">\(4\zeta\)</span> RLE1 Certificate Laws<a class="headerlink" href="#wheeler-prefix-class-copy-discovery-seam-invariance-run-end-obstructions-and-the-4zeta-rle1-certificate-laws" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<div markdown="block">
+
+1. **Primary-seam invariance & exact encoded aggregate (Law 1):** For every legal non-wrapping target $p \in [0, n-L]$ in cyclic prefix class $C = I(w)$, the single scalar $m(C) = \min_{x \in C} \mathrm{SA}[x]$ is exact and minimal for both overlap-allowing ($m(C) < p$) and ordinary ($m(C) \le p - L$) encoded-byte queries, with zero wrapping corruption and complete invariance to grammar boundaries.
+2. **Run-end & finite-$k$ obstructions (Obstructions 2A–2C):** Knowing $C = I(w)$ together with all run-end and primary-seam positions $\{\mathrm{SA}[x] : x \in C \cap E_{\mathrm{end}}\}$ is **insufficient** to find an earlier usable source in two distinct structural modes, both minimal over binary alphabets at length $n = 7$: Mode A (`aaabaab`, $L=2$: $C$ contains zero run ends) and Mode B (`ababbab`, $L=2$: $C$ straddles an internal BWT run boundary yet every run end in $C$ has $\mathrm{SA} \ge p$). Moreover, for every $k \ge 1$ and $L \ge 2$, the parametric family $T_{k,L}$ places $m(C) = 0$ at rank distance $> k$ from target $p$ while all $2k$ rank neighbours within radius $k$ have $\mathrm{SA} > p$ (Mode C).
+3. **RLE1 $4\zeta$ seam-trigger law, sharp $L \ge 3$ exit-state threshold, and obstructions (Law 3 & Obstructions 3A–3D):** On every valid RLE1 stream, $|B_{\mathrm{RLE1}}| \le 4\zeta$ (at most $\zeta$ contiguous intervals). For every non-wrapping $p \notin B_{\mathrm{RLE1}}$, $\mathrm{out}_w(s(p)) = \mathrm{out}_w(\bot, 0)$ for all $L \ge 1$ and $\delta_w(s(p)) = \delta_w(\bot, 0)$ for all $L \ge 3$ (sharp at $L = 2$); for clean pairs $q, p \notin B_{\mathrm{RLE1}}$ in $C$, decoded non-overlap $\mathrm{out\_pos}(q) + \mathrm{out\_len}(q, L) \le \mathrm{out\_pos}(p)$ holds iff $q + L \le p$. Conversely: (3A) $m(C)$ alone can be poisoned by a trigger occurrence in $B_{\mathrm{RLE1}}$ even when a clean earlier source exists (witness $n=10, L=2$ and $L=4$); (3B) exit-state synchronization outside $B_{\mathrm{RLE1}}$ fails at $L = 2$ (witness $n = 8$); (3C) bounded backward Wheeler context of any depth $d$ cannot determine $s(p)$ (period-5 stream $1^{5k}$); and (3D) $p \notin B_{\mathrm{RLE1}}$ is sufficient but not necessary for $\mathrm{out}_w(s(p)) = \mathrm{out}_w(\bot, 0)$ (witness $n = 8$).
+
+
+</div>
+<div class="record-standing" markdown="block">
+
+**Standing** `independently-proved` (Laws 1–3 and Obstructions 2A–2C, 3A–3D proved below) with `computational-evidence` (`research/composition-and-summaries/wheeler-tropical-rauzy-copy-acquisition/verify_wheeler_tropical.py`, `report.txt`, Checks 2, 5, 6).
+
+
+</div>
+</div>
+
+<h2 id="1-primary-seam-exactness-and-the-minimal-encoded-aggregate-mc">1. Primary-Seam Exactness and the Minimal Encoded Aggregate <span class="arithmatex">\(m(C)\)</span><a class="headerlink" href="#1-primary-seam-exactness-and-the-minimal-encoded-aggregate-mc" title="Permanent link">&para;</a></h2>
+<h3 id="law-1-encoded-byte-fixed-l-sufficiency-grammar-boundary-invariance-independently-proved-checks-2-5">Law 1 (Encoded-byte fixed-<span class="arithmatex">\(L\)</span> sufficiency &amp; grammar-boundary invariance — <code>independently-proved</code>; Checks 2, 5)<a class="headerlink" href="#law-1-encoded-byte-fixed-l-sufficiency-grammar-boundary-invariance-independently-proved-checks-2-5" title="Permanent link">&para;</a></h3>
+<p>Let <span class="arithmatex">\(T \in \Sigma^n\)</span> be primitive cyclic with primary seam at <span class="arithmatex">\(0\)</span>, fix <span class="arithmatex">\(L \in \{1, \dots, n-1\}\)</span>, and let <span class="arithmatex">\(C = I(w)\)</span> be a cyclic length-<span class="arithmatex">\(L\)</span> Wheeler prefix class with <span class="arithmatex">\(m(C) := \min_{x \in C} \mathrm{SA}[x]\)</span>. For every non-wrapping target <span class="arithmatex">\(p \in \mathrm{SA}(C)\)</span> with <span class="arithmatex">\(p + L \le n\)</span>:</p>
+<ol>
+<li><strong>No wrapping contamination:</strong> Any cyclic wrapping rotation <span class="arithmatex">\(q \in \mathrm{SA}(C)\)</span> has <span class="arithmatex">\(q &gt; n - L \ge p\)</span>, so no wrapping rotation can ever satisfy <span class="arithmatex">\(q &lt; p\)</span>. Conversely, any <span class="arithmatex">\(q \in \mathrm{SA}(C)\)</span> with <span class="arithmatex">\(q &lt; p\)</span> satisfies <span class="arithmatex">\(q + L &lt; p + L \le n\)</span>, so both <span class="arithmatex">\([q, q+L)\)</span> and <span class="arithmatex">\([p, p+L)\)</span> lie strictly inside <span class="arithmatex">\([0, n)\)</span> and <span class="arithmatex">\(T[q..q+L-1] = T[p..p+L-1] = w\)</span>.</li>
+<li>
+<p><strong>Exactness &amp; minimality of <span class="arithmatex">\(m(C)\)</span>:</strong></p>
+<ul>
+<li>An earlier overlap-allowing encoded source exists <span class="arithmatex">\(\iff m(C) &lt; p\)</span>, attained by <span class="arithmatex">\(q = m(C)\)</span>.</li>
+<li>An earlier ordinary (non-overlapping) encoded source exists <span class="arithmatex">\(\iff m(C) \le p - L\)</span>, attained by <span class="arithmatex">\(q = m(C)\)</span>.</li>
+<li>No proper quotient of <span class="arithmatex">\(m(C)\)</span> suffices: if <span class="arithmatex">\(m(C_1) \neq m(C_2)\)</span> (say <span class="arithmatex">\(m(C_1) &lt; m(C_2)\)</span>), choosing target <span class="arithmatex">\(p = m(C_2)\)</span> (or <span class="arithmatex">\(m(C_2) + L - 1\)</span> for ordinary) separates their usability.</li>
+</ul>
+</li>
+<li>
+<p><strong>Grammar-boundary invariance:</strong> <span class="arithmatex">\(C = I(w)\)</span> and <span class="arithmatex">\(m(C)\)</span> depend solely on <span class="arithmatex">\(T\)</span> and physical coordinates, not on any SLP/orbit-grammar parse. In <code>Check 5</code>, RePair parsing of <code>xaxaxaxabcdydydydy_ababab_cdcdcd_abcd!</code> (<span class="arithmatex">\(n = 38, L = 4\)</span>) assigns distinct parse-tree boundary-depth signatures to <span class="arithmatex">\((q = 0, p = 4)\)</span> (<code>w = 'xaxa'</code>, signatures <code>(0,2,1,2,0)</code> vs <code>(0,1,0,0,2)</code>), and in <code>Check 7</code>, <strong>33.3%–92.6%</strong> of all ordinary copies certified by <span class="arithmatex">\(m(C)\)</span> on stride-8 sparse marks cross distinct RePair parse-tree boundary signatures.</p>
+</li>
+</ol>
+<p><strong>Proof.</strong>
+Direct from the inequality <span class="arithmatex">\(q &lt; p \le n - L \implies q + L &lt; n\)</span>: neither interval wraps past <span class="arithmatex">\(n \equiv 0\)</span>, so cyclic prefix agreement <span class="arithmatex">\(T_{\mathrm{cyc}}[q..+L] = T_{\mathrm{cyc}}[p..+L]\)</span> is equivalent to linear physical agreement <span class="arithmatex">\(T[q..+L] = T[p..+L]\)</span>. Since <span class="arithmatex">\(q' \in \mathrm{SA}(C)\)</span> with <span class="arithmatex">\(q' &lt; p\)</span> (resp. <span class="arithmatex">\(q' \le p - L\)</span>) implies <span class="arithmatex">\(m(C) \le q' &lt; p\)</span> (resp. <span class="arithmatex">\(m(C) \le q' \le p - L\)</span>), the single minimum <span class="arithmatex">\(m(C)\)</span> is simultaneously necessary and sufficient. <span class="arithmatex">\(\square\)</span></p>
+<hr />
+<h2 id="2-run-end-insufficiency-obstructions-and-finite-k-separation">2. Run-End Insufficiency Obstructions and Finite-<span class="arithmatex">\(k\)</span> Separation<a class="headerlink" href="#2-run-end-insufficiency-obstructions-and-finite-k-separation" title="Permanent link">&para;</a></h2>
+<h3 id="obstruction-2a-2b-minimal-binary-run-end-insufficiency-witnesses-independently-proved-exhaustively-checked-check-2">Obstruction 2A &amp; 2B (Minimal binary run-end insufficiency witnesses — <code>independently-proved</code> + <code>exhaustively-checked</code>; Check 2)<a class="headerlink" href="#obstruction-2a-2b-minimal-binary-run-end-insufficiency-witnesses-independently-proved-exhaustively-checked-check-2" title="Permanent link">&para;</a></h3>
+<p>Knowing the exact prefix interval <span class="arithmatex">\(C = I(w)\)</span> together with all run-end and primary-seam physical positions <span class="arithmatex">\(\{\mathrm{SA}[x] : x \in C \cap E_{\mathrm{end}}\}\)</span> does <strong>not</strong> suffice to find an earlier usable source (overlap or ordinary). Exhaustive enumeration over all primitive binary words of lengths <span class="arithmatex">\(n = 2..6\)</span> proves that <strong><span class="arithmatex">\(n = 7\)</span> is the exact minimum binary length</strong> for both structural failure modes:</p>
+<ul>
+<li>
+<p><strong>Mode A (Empty-sample interior-of-run prefix class):</strong>
+    <span class="arithmatex">\(T = \texttt{aaabaab}\)</span> (<span class="arithmatex">\(n = 7\)</span>, <span class="arithmatex">\(L = 2\)</span>, <span class="arithmatex">\(w = \texttt{ab}\)</span>).</p>
+<ul>
+<li>Exact cyclic tables (<code>Check 2</code>): <span class="arithmatex">\(\mathrm{SA} = [0, 4, 1, 5, 2, 6, 3]\)</span>, <span class="arithmatex">\(L_{\mathrm{BWT}} = \texttt{bbaaaaa}\)</span>, <span class="arithmatex">\(\mathrm{LCP}_{\mathrm{cyc}} = [0, 2, 5, 1, 4, 0, 3]\)</span>, and <span class="arithmatex">\(E_{\mathrm{end}} = \{0, 1, 2, 6\}\)</span> (run heads <span class="arithmatex">\(\{0, 2\}\)</span>, run tails <span class="arithmatex">\(\{1, 6\}\)</span>, primary row <span class="arithmatex">\(x = 0\)</span>).</li>
+<li>Prefix class <span class="arithmatex">\(I(\texttt{ab}) = [3, 4]\)</span> (<span class="arithmatex">\(\mathrm{SA}[3] = 5\)</span>, <span class="arithmatex">\(\mathrm{SA}[4] = 2\)</span>) sits strictly inside the BWT run <code>aaaaa</code> (ranks <span class="arithmatex">\(2..6\)</span>), so <span class="arithmatex">\(I(\texttt{ab}) \cap E_{\mathrm{end}} = \emptyset\)</span>—zero run-end or primary-seam samples inside <span class="arithmatex">\(I(\texttt{ab})\)</span>. Yet target <span class="arithmatex">\(p = 5\)</span> has certified ordinary source <span class="arithmatex">\(q = m(I(\texttt{ab})) = 2 \le 5 - 2\)</span> (<code>T[2:4] == T[5:7] == "ab"</code>).</li>
+</ul>
+</li>
+<li>
+<p><strong>Mode B (Run-boundary-straddling class with interior minimum):</strong>
+    <span class="arithmatex">\(T = \texttt{ababbab}\)</span> (<span class="arithmatex">\(n = 7\)</span>, <span class="arithmatex">\(L = 2\)</span>, <span class="arithmatex">\(w = \texttt{ba}\)</span>).</p>
+<ul>
+<li>Exact cyclic tables (<code>Check 2</code>): <span class="arithmatex">\(\mathrm{SA} = [5, 0, 2, 4, 6, 1, 3]\)</span>, <span class="arithmatex">\(L_{\mathrm{BWT}} = \texttt{bbbbaaa}\)</span>, <span class="arithmatex">\(\mathrm{LCP}_{\mathrm{cyc}} = [0, 4, 2, 0, 5, 3, 1]\)</span>, and <span class="arithmatex">\(E_{\mathrm{end}} = \{0, 1, 3, 4, 6\}\)</span> (run heads <span class="arithmatex">\(\{0, 4\}\)</span>, run tails <span class="arithmatex">\(\{3, 6\}\)</span>, primary row <span class="arithmatex">\(x = 1\)</span>).</li>
+<li>Prefix class <span class="arithmatex">\(I(\texttt{ba}) = [3, 4, 5]\)</span> straddles the internal BWT run boundary between rank <span class="arithmatex">\(3\)</span> (<span class="arithmatex">\(L_{\mathrm{BWT}}[3] = \texttt{b}\)</span>) and rank <span class="arithmatex">\(4\)</span> (<span class="arithmatex">\(L_{\mathrm{BWT}}[4] = \texttt{a}\)</span>). Its run-end samples are <span class="arithmatex">\(I(\texttt{ba}) \cap E_{\mathrm{end}} = \{3, 4\}\)</span>, with physical positions <span class="arithmatex">\(\{\mathrm{SA}[3], \mathrm{SA}[4]\} = \{4, 6\}\)</span> (minimum <span class="arithmatex">\(4\)</span>). Yet target <span class="arithmatex">\(p = 4\)</span> has certified ordinary source at the <strong>unsampled interior rank <span class="arithmatex">\(5 \notin E_{\mathrm{end}}\)</span></strong>, with <span class="arithmatex">\(\mathrm{SA}[5] = 1 \le 4 - 2\)</span> (<code>T[1:3] == T[4:6] == "ba"</code>).</li>
+</ul>
+</li>
+<li>
+<p><strong>Missing aggregate:</strong> In both Mode A and Mode B, the exact missing aggregate on <span class="arithmatex">\(C\)</span> is <span class="arithmatex">\(m(C) = \min_{x \in C} \mathrm{SA}[x]\)</span> (rather than <span class="arithmatex">\(\min_{x \in C \cap E_{\mathrm{end}}} \mathrm{SA}[x]\)</span>), which our resettable-tropical <span class="arithmatex">\(\Phi^{-1}\)</span>-Rauzy construction acquires directly without full SA.</p>
+</li>
+</ul>
+<h3 id="obstruction-2c-parametric-mode-c-unbounded-rank-separation-family-t_kl-independently-proved-check-2">Obstruction 2C (Parametric Mode C: unbounded rank-separation family <span class="arithmatex">\(T_{k,L}\)</span> — <code>independently-proved</code>; Check 2)<a class="headerlink" href="#obstruction-2c-parametric-mode-c-unbounded-rank-separation-family-t_kl-independently-proved-check-2" title="Permanent link">&para;</a></h3>
+<p>For every <span class="arithmatex">\(k \ge 1\)</span> and <span class="arithmatex">\(L \ge 2\)</span>, fix <span class="arithmatex">\(U \in \{100, \dots, 255\}^L\)</span> of distinct bytes and distinct separators <span class="arithmatex">\(1 &lt; 2 &lt; \dots &lt; 2k+2 &lt; 100\)</span>. Define the primitive word</p>
+<div class="arithmatex">\[T_{k,L} := (U \cdot 1)\;(U \cdot (k+2))\;\prod_{j=2}^{k+1} (U \cdot j)\;\prod_{j=k+3}^{2k+2} (U \cdot j).\]</div>
+<p>Then inside <span class="arithmatex">\(I(U)\)</span> (size <span class="arithmatex">\(2k + 2\)</span>):</p>
+<ul>
+<li>The target <span class="arithmatex">\(p = L + 1\)</span> (prefix <span class="arithmatex">\(U \cdot (k+2)\)</span>) sits at internal offset <span class="arithmatex">\(k + 1\)</span> of <span class="arithmatex">\(I(U)\)</span>, flanked on the left by the <span class="arithmatex">\(k\)</span> later suffixes <span class="arithmatex">\(U \cdot 2, \dots, U \cdot (k+1)\)</span> and on the right by the <span class="arithmatex">\(k\)</span> later suffixes <span class="arithmatex">\(U \cdot (k+3), \dots, U \cdot (2k+2)\)</span>, <strong>all</strong> having <span class="arithmatex">\(\mathrm{SA} &gt; p\)</span>.</li>
+<li>Thus every radius-<span class="arithmatex">\(k\)</span> neighbour sweep finds <strong>zero</strong> earlier sources for <span class="arithmatex">\(p\)</span>, whereas <span class="arithmatex">\(m(I(U)) = 0 \le p - L\)</span> is an exact ordinary source (verified across all 32 cases <span class="arithmatex">\(k \in \{1..8\}, L \in \{2, 4, 8, 16\}\)</span> in <code>Check 2</code>).</li>
+</ul>
+<hr />
+<h2 id="3-the-4zeta-rle1-seam-trigger-theorem-sharp-l-ge-3-threshold-and-obstructions">3. The <span class="arithmatex">\(4\zeta\)</span> RLE1 Seam-Trigger Theorem, Sharp <span class="arithmatex">\(L \ge 3\)</span> Threshold, and Obstructions<a class="headerlink" href="#3-the-4zeta-rle1-seam-trigger-theorem-sharp-l-ge-3-threshold-and-obstructions" title="Permanent link">&para;</a></h2>
+<h3 id="law-3-4zeta-rle1-seam-trigger-exit-state-synchronization-theorem-independently-proved-check-6">Law 3 (<span class="arithmatex">\(4\zeta\)</span> RLE1 Seam-Trigger &amp; Exit-State Synchronization Theorem — <code>independently-proved</code>; Check 6)<a class="headerlink" href="#law-3-4zeta-rle1-seam-trigger-exit-state-synchronization-theorem-independently-proved-check-6" title="Permanent link">&para;</a></h3>
+<p>Let <span class="arithmatex">\(T \in \Sigma^n\)</span> be a valid bzip2 RLE1 stream with count-byte positions <span class="arithmatex">\(Z\)</span> (<span class="arithmatex">\(\zeta = |Z|\)</span>), seam-trigger set <span class="arithmatex">\(B_{\mathrm{RLE1}} := \bigcup_{j \in Z} \{j-3, j-2, j-1, j\} \cap [0, n-1]\)</span> (<span class="arithmatex">\(|B_{\mathrm{RLE1}}| \le 4\zeta\)</span>, a union of at most <span class="arithmatex">\(\zeta\)</span> contiguous intervals), and fix <span class="arithmatex">\(L \in \{1, \dots, n-1\}\)</span>.</p>
+<ol>
+<li><strong>Per-step &amp; output-byte universality (all <span class="arithmatex">\(L \ge 1\)</span>):</strong> Every non-wrapping position <span class="arithmatex">\(p \in [0, n-L] \setminus B_{\mathrm{RLE1}}\)</span> with <span class="arithmatex">\(w = T[p..p+L-1]\)</span> satisfies not only <span class="arithmatex">\(\mathrm{out}_w(s(p)) = \mathrm{out}_w(\bot, 0)\)</span> but <strong>per-encoded-step emission equality</strong> <span class="arithmatex">\(\mathrm{emit}_w(s(p)) = \mathrm{emit}_w(\bot, 0)\)</span> (where <span class="arithmatex">\(\mathrm{emit}_w(s) = (\mathrm{emit}_0, \dots, \mathrm{emit}_{L-1})\)</span> is the length-<span class="arithmatex">\(L\)</span> tuple of step emissions). Consequently, any two clean occurrences <span class="arithmatex">\(q, p \in \mathrm{SA}(C) \setminus B_{\mathrm{RLE1}}\)</span> (<span class="arithmatex">\(q &lt; p \le n-L\)</span>) emit <strong>byte-for-byte identical decoded outputs</strong> of identical decoded length <span class="arithmatex">\(|\mathrm{out}_w(\bot, 0)|\)</span> <strong>and</strong> have identical relative decoded offsets <span class="arithmatex">\(\mathrm{out\_pos}(q+i) - \mathrm{out\_pos}(q) = \mathrm{out\_pos}(p+i) - \mathrm{out\_pos}(p)\)</span> at every interior encoded cut <span class="arithmatex">\(0 \le i \le L\)</span>.</li>
+<li>
+<p><strong>Exact exit-state synchronization threshold (all <span class="arithmatex">\(L \ge 3\)</span>):</strong> For every <span class="arithmatex">\(L \ge 3\)</span> and every <span class="arithmatex">\(p \in [0, n-L] \setminus B_{\mathrm{RLE1}}\)</span>,</p>
+<div class="arithmatex">\[\delta_w(s(p)) = \delta_w(\bot, 0).\]</div>
+<p>Hence for all <span class="arithmatex">\(L \ge 3\)</span>, copying <span class="arithmatex">\([q, q+L) \to [p, p+L)\)</span> between clean occurrences is <strong>100% composable</strong>: it preserves decoded output bytes, interior encoded-cut offsets, and the downstream RLE1 continuation state.</p>
+</li>
+<li>
+<p><strong>Exact decoded-buffer non-overlap equivalence &amp; address map:</strong> For every <span class="arithmatex">\(p \in [0, n]\)</span>,</p>
+<div class="arithmatex">\[\mathrm{out\_pos}(p) = p + \sum_{j \in Z,\; j &lt; p} (\mathrm{val}(T[j]) - 1)\]</div>
+<p>(computable in <span class="arithmatex">\(O(\log \zeta)\)</span> from a <span class="arithmatex">\(\zeta\)</span>-entry prefix-sum table). For any clean pair <span class="arithmatex">\(q, p \in \mathrm{SA}(C) \setminus B_{\mathrm{RLE1}}\)</span> with <span class="arithmatex">\(q &lt; p \le n-L\)</span>:</p>
+<ul>
+<li><span class="arithmatex">\(\mathrm{out\_pos}(q) &lt; \mathrm{out\_pos}(p)\)</span> strictly (even across zero-count bytes), and</li>
+<li><span class="arithmatex">\(\mathrm{out\_pos}(q) + \mathrm{out\_len}(q, L) \le \mathrm{out\_pos}(p) \iff q + L \le p\)</span> (encoded non-overlap and decoded-buffer non-overlap are <strong>equivalent</strong>).</li>
+</ul>
+</li>
+</ol>
+<p><strong>Proof.</strong>
+(1) Let <span class="arithmatex">\(p \notin B_{\mathrm{RLE1}}\)</span> and <span class="arithmatex">\(w = a^h u\)</span> with <span class="arithmatex">\(a = w[0]\)</span> and maximal leading <span class="arithmatex">\(a\)</span>-run length <span class="arithmatex">\(h \in [1, L]\)</span>. Because <span class="arithmatex">\(p \notin Z\)</span>, <span class="arithmatex">\(s(p) \neq (\cdot, 4)\)</span>. Suppose for contradiction that <span class="arithmatex">\(s(p) = (a, c)\)</span> with <span class="arithmatex">\(c \in \{1, 2, 3\}\)</span> and <span class="arithmatex">\(c + h \ge 4\)</span>. Then <span class="arithmatex">\(T[p - c .. p + h - 1]\)</span> contains <span class="arithmatex">\(c + h \ge 4\)</span> consecutive literal <span class="arithmatex">\(a\)</span>'s starting at <span class="arithmatex">\(p - c\)</span>, so in any valid bzip2 RLE1 stream (which never ends at run <span class="arithmatex">\(4\)</span>) the byte at index <span class="arithmatex">\(j = (p - c) + 4 = p + (4 - c) &lt; n\)</span> <strong>must be a count byte</strong> (<span class="arithmatex">\(j \in Z\)</span>). Since <span class="arithmatex">\(4 - c \in \{1, 2, 3\}\)</span>, this forces <span class="arithmatex">\(p = j - (4 - c) \in \{j-3, j-2, j-1\} \subseteq B_{\mathrm{RLE1}}\)</span>, contradiction. Therefore either <span class="arithmatex">\(s(p) = (\bot, 0)\)</span>, or <span class="arithmatex">\(s(p) = (b, c)\)</span> with <span class="arithmatex">\(b \neq a, c \le 3\)</span> (which transitions on <span class="arithmatex">\(w[0] = a\)</span> to <span class="arithmatex">\((a, 1)\)</span> identically to <span class="arithmatex">\((\bot, 0)\)</span>), or <span class="arithmatex">\(s(p) = (a, c)\)</span> with <span class="arithmatex">\(c + h \le 3\)</span> (which emits literal <span class="arithmatex">\(a\)</span> at every step <span class="arithmatex">\(0 \le i &lt; h\)</span> without hitting run <span class="arithmatex">\(4\)</span>, identically to <span class="arithmatex">\((\bot, 0)\)</span>, and if <span class="arithmatex">\(h &lt; L\)</span> transitions on <span class="arithmatex">\(w[h] \neq a\)</span> to <span class="arithmatex">\((w[h], 1)\)</span> identically to <span class="arithmatex">\((\bot, 0)\)</span>). In all three cases, every per-encoded-step emission <span class="arithmatex">\(\mathrm{emit}_i\)</span> agrees with <span class="arithmatex">\((\bot, 0)\)</span> (<span class="arithmatex">\(\mathrm{emit}_w(s(p)) = \mathrm{emit}_w(\bot, 0)\)</span>), so both <span class="arithmatex">\(\mathrm{out}_w(s(p)) = \mathrm{out}_w(\bot, 0)\)</span> and all interior encoded-cut offsets agree.</p>
+<p>(2) Assume <span class="arithmatex">\(L \ge 3\)</span> and <span class="arithmatex">\(p \notin B_{\mathrm{RLE1}}\)</span>. If <span class="arithmatex">\(w\)</span> is not monochromatic (<span class="arithmatex">\(h &lt; L\)</span>), then byte <span class="arithmatex">\(w[h] \neq a\)</span> resets the run counter to <span class="arithmatex">\((w[h], 1)\)</span> (or a count byte inside <span class="arithmatex">\(a^h\)</span> resets to <span class="arithmatex">\((\bot, 0)\)</span> if <span class="arithmatex">\(h \ge 4\)</span>), making <span class="arithmatex">\(\delta_w(s(p)) = \delta_w(\bot, 0)\)</span>. If <span class="arithmatex">\(w = a^L\)</span> with <span class="arithmatex">\(L \ge 3\)</span>, then <span class="arithmatex">\(c + L \ge 4\)</span> for every <span class="arithmatex">\(c \in \{1, 2, 3\}\)</span>, so by the proof of (1) we cannot have <span class="arithmatex">\(s(p) = (a, c)\)</span> with <span class="arithmatex">\(c \ge 1\)</span>; hence <span class="arithmatex">\(s(p)\)</span> enters <span class="arithmatex">\(w\)</span> at run count <span class="arithmatex">\(0\)</span> on <span class="arithmatex">\(a\)</span> and satisfies <span class="arithmatex">\(\delta_w(s(p)) = \delta_w(\bot, 0)\)</span>.</p>
+<p>(3) Every non-count byte emits 1 byte and every count byte <span class="arithmatex">\(j \in Z\)</span> emits <span class="arithmatex">\(\mathrm{val}(T[j])\)</span> bytes (net delta <span class="arithmatex">\(\mathrm{val}(T[j]) - 1\)</span>), giving the prefix-sum formula. Because <span class="arithmatex">\(q \notin B_{\mathrm{RLE1}}\)</span> and <span class="arithmatex">\(p \notin B_{\mathrm{RLE1}}\)</span> are both literal bytes emitting 1 byte each: <span class="arithmatex">\(q &lt; p \implies \mathrm{out\_pos}(p) - \mathrm{out\_pos}(q) \ge 1 &gt; 0\)</span>; <span class="arithmatex">\(q + L \le p \implies \mathrm{out\_pos}(q) + \mathrm{out\_len}(q, L) = \mathrm{out\_pos}(q+L) \le \mathrm{out\_pos}(p)\)</span>; and conversely if <span class="arithmatex">\(q &lt; p &lt; q + L\)</span>, then <span class="arithmatex">\(\mathrm{out\_pos}(q + L) - \mathrm{out\_pos}(p) \ge |\mathrm{out}_{T[p]}(s(p))| = 1 &gt; 0\)</span>, so <span class="arithmatex">\(\mathrm{out\_pos}(q) + \mathrm{out\_len}(q, L) &gt; \mathrm{out\_pos}(p)\)</span>. <span class="arithmatex">\(\square\)</span></p>
+<h3 id="obstructions-3a3d-exact-rle1-witnesses-independently-proved-checked-check-6">Obstructions 3A–3D (Exact RLE1 witnesses — <code>independently-proved</code> + <code>checked</code>; Check 6)<a class="headerlink" href="#obstructions-3a3d-exact-rle1-witnesses-independently-proved-checked-check-6" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p><strong>Obstruction 3A (Minimum-position poisoning — why <span class="arithmatex">\(m(C)\)</span> alone fails for RLE1):</strong>
+    On valid RLE1 stream <span class="arithmatex">\(T = [2, 2, 2, 2, 1, 2, 1, 2, 1, 1]\)</span> (<span class="arithmatex">\(n = 10\)</span>, <span class="arithmatex">\(Z = \{4\}\)</span>, <span class="arithmatex">\(B_{\mathrm{RLE1}} = \{1, 2, 3, 4\}\)</span>) at <span class="arithmatex">\(L = 2\)</span>, <span class="arithmatex">\(w = [2, 1]\)</span> occurs at <span class="arithmatex">\(q_1 = 3\)</span> (poisoned: <span class="arithmatex">\(s(3) = (2, 3) \implies\)</span> output <span class="arithmatex">\([2, 2]\)</span>), <span class="arithmatex">\(q_2 = 5\)</span> (clean: output <span class="arithmatex">\([2, 1]\)</span>), and <span class="arithmatex">\(p = 7\)</span> (clean: output <span class="arithmatex">\([2, 1]\)</span>). Encoded minimum <span class="arithmatex">\(m(C) = 3\)</span> is invalid for target <span class="arithmatex">\(p = 7\)</span>, while clean minimum <span class="arithmatex">\(m_{\mathrm{clean}}(C) = 5 \le 7 - 2\)</span> is a valid ordinary RLE1 source. (At <span class="arithmatex">\(L = 4\)</span>, valid stream <code>T = [2,2,2,2,1,2,1,3, 2,1,2,1,3, 2,1,2,1,3]</code> gives the same poisoning with <span class="arithmatex">\(q_1 = 3\)</span>, <span class="arithmatex">\(q_2 = 8\)</span>, <span class="arithmatex">\(p = 13\)</span>. The same poisoning occurs in <strong>strictly canonical</strong> bzip2 RLE1 at the same length <span class="arithmatex">\(n = 10, L = 2\)</span> on <code>T_canon = [2,2,2,2,1,3,2,1,2,1]</code>, raw <code>2^5 3 2 1 2 1</code>, where <span class="arithmatex">\(m(C) = 3 \in B_{\mathrm{RLE1}}\)</span> emits <code>[2,2]</code> while clean <span class="arithmatex">\(m_{\mathrm{clean}}(C) = 6 \le 8 - 2\)</span> matches target <span class="arithmatex">\(p = 8\)</span>.)</p>
+</li>
+<li>
+<p><strong>Obstruction 3B (Sharpness of <span class="arithmatex">\(L \ge 3\)</span> exit-state threshold — canonical bzip2 RLE1):</strong>
+    On canonical <span class="arithmatex">\(T = [2, 1, 1, 2, 1, 1, 1, 2]\)</span> (<span class="arithmatex">\(n = 8\)</span>, <span class="arithmatex">\(Z = \emptyset\)</span>, so <span class="arithmatex">\(B_{\mathrm{RLE1}} = \emptyset\)</span>) at <span class="arithmatex">\(L = 2\)</span>, <span class="arithmatex">\(w = [1, 1]\)</span> at <span class="arithmatex">\(q = 1\)</span> and <span class="arithmatex">\(p = 5\)</span> both emit per-step <code>([1], [1])</code> (total <code>[1, 1]</code>), yet exit states differ: <span class="arithmatex">\(\delta_{[1,1]}(s(1)) = (1, 2) \neq (1, 3) = \delta_{[1,1]}(s(5))\)</span>. (Even on canonical <code>T = [0, 0]</code>, <span class="arithmatex">\(w = [0]\)</span> at <span class="arithmatex">\(q = 0, p = 1\)</span> shares per-step emission <code>([0],)</code> with distinct exits <code>(0, 1) != (0, 2)</code>.)</p>
+</li>
+<li>
+<p><strong>Obstruction 3C (Unbounded left-context obstruction against pure backward Wheeler state certification):</strong>
+    For any backward depth <span class="arithmatex">\(d \ge 1\)</span>, the valid RLE1 stream <span class="arithmatex">\(T = 1^{5k} 2\)</span> (<span class="arithmatex">\(5k &gt; d + 10\)</span>; or strictly canonical bzip2 stream <span class="arithmatex">\(\mathtt{255}^{5k} \cdot 2\)</span> encoding <span class="arithmatex">\(\mathtt{255}^{259k} \cdot 2\)</span>) has positions <span class="arithmatex">\(p_1 = 5m + 4\)</span> (count byte, state <span class="arithmatex">\((a, 4)\)</span>) and <span class="arithmatex">\(p_2 = 5m + 3\)</span> (4th literal, state <span class="arithmatex">\((a, 3)\)</span>) sharing identical <span class="arithmatex">\(d\)</span>-byte left context <span class="arithmatex">\(a^d\)</span>. Thus no fixed-depth backward LF search can certify RLE1 entry state without forward state / count-byte positions <span class="arithmatex">\(Z\)</span>.</p>
+</li>
+<li>
+<p><strong>Obstruction 3D (Accidental trigger-equals-clean and trigger-regime interior-cut split — canonical bzip2 RLE1):</strong>
+    On canonical <span class="arithmatex">\(T = [1, 1, 1, 1, 1, 2, 1, 2]\)</span> (<span class="arithmatex">\(n = 8\)</span>, <span class="arithmatex">\(Z = \{4\}\)</span>, so <span class="arithmatex">\(q = 4 \in B_{\mathrm{RLE1}}\)</span> is a count byte with value <span class="arithmatex">\(1\)</span> for byte <span class="arithmatex">\(1\)</span>) at <span class="arithmatex">\(L = 2\)</span>, <span class="arithmatex">\(w = [1, 2]\)</span> at <span class="arithmatex">\(q = 4 \in B_{\mathrm{RLE1}}\)</span> emits per-step <code>([1], [2])</code> with exit state <span class="arithmatex">\((2, 1)\)</span>—identical to clean <span class="arithmatex">\(p = 6 \notin B_{\mathrm{RLE1}}\)</span>. Thus <span class="arithmatex">\(m_{\mathrm{clean}}(C)\)</span> is a sound, high-coverage (<span class="arithmatex">\(1 - 4\zeta/n\)</span>) certificate that preserves whole-copy output, per-step interior encoded-cut offsets (all <span class="arithmatex">\(L \ge 1\)</span>), and continuation exit state (all <span class="arithmatex">\(L \ge 3\)</span>). Conversely, <strong>inside</strong> <span class="arithmatex">\(B_{\mathrm{RLE1}}\)</span>, equal total output plus equal exit state does <strong>not</strong> determine per-step emissions or interior encoded-cut offsets: on canonical <span class="arithmatex">\(T = [0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1]\)</span> (raw <code>0^4 1^4 0 1</code>, <span class="arithmatex">\(Z = \{4, 9\}\)</span>, <span class="arithmatex">\(B_{\mathrm{RLE1}} = \{1, 2, 3, 4, 6, 7, 8, 9\}\)</span>), <span class="arithmatex">\(w = [0, 0, 1]\)</span> occurs at <span class="arithmatex">\(q = 3 \in B_{\mathrm{RLE1}}\)</span> (<span class="arithmatex">\(s(3) = (0, 3)\)</span>) and <span class="arithmatex">\(p = 9 \in B_{\mathrm{RLE1}}\)</span> (<span class="arithmatex">\(s(9) = (1, 4)\)</span>) with identical total output <code>[0, 1]</code> and identical exit state <code>(1, 1)</code>, yet distinct per-step emissions <code>([0], [], [1])</code> vs <code>([], [0], [1])</code> (relative decoded offset after 1 encoded byte is <code>+1</code> vs <code>+0</code>). Capturing residual trigger-regime pairs beyond <span class="arithmatex">\(m_{\mathrm{clean}}(C)\)</span> therefore requires tagging the <span class="arithmatex">\(\le 4\zeta\)</span> positions of <span class="arithmatex">\(B_{\mathrm{RLE1}}\)</span> by the specific certificate required (whole-copy output, composable output+exit, or per-step emission).</p>
+</li>
+</ul>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/automata-theory/laws-wheeler-tropical-rauzy-copy-acquisition/">wheeler-tropical-rauzy-copy-laws</a></dd>
+<dt>Record type</dt><dd markdown="block">
+
+`law` (with proved characterisations, obstructions, and exact minimal witnesses)
+
+
+</dd>
+<dt>Notation</dt><dd markdown="block">
+
+- $T = T[0..n-1] \in \Sigma^n$: primitive cyclic word ($n \ge 2$) with physical coordinates anchored at the primary seam $0$.
+- $\mathrm{SA}$, $\mathrm{ISA}$, $L_{\mathrm{BWT}}$, $\mathrm{LCP}_{\mathrm{cyc}}$, $\mathrm{PLCP}_{\mathrm{cyc}}$: cyclic rotation structures.
+- $C = I(w) = \{x \in [0, n-1] : T_{\mathrm{cyc}}[\mathrm{SA}[x]..+L] = w\}$: Wheeler length-$L$ prefix class; $m(C) := \min_{x \in C} \mathrm{SA}[x]$.
+- $E_{\mathrm{end}} := \{x \in [0, n-1] : x \in \{0, n-1\} \text{ or } L_{\mathrm{BWT}}[x] \neq L_{\mathrm{BWT}}[x-1] \text{ or } L_{\mathrm{BWT}}[x] \neq L_{\mathrm{BWT}}[x+1] \text{ or } \mathrm{SA}[x] = 0\}$: set of BWT run heads, run tails, and primary row.
+- $\mathcal{T}_{\mathrm{RLE1}}$: bzip2 RLE1 sequential transducer with states $Q_{\mathrm{RLE1}} = \{(\bot, 0)\} \cup (\Sigma \times \{1, 2, 3, 4\})$; entry state $s(p)$ before byte $p$; exit state $\delta_w(s)$ and decoded output $\mathrm{out}_w(s)$ on $w \in \Sigma^L$; count-byte set $Z = \{j : s(j) = (\cdot, 4)\}$ ($\zeta = |Z|$); seam-trigger set $B_{\mathrm{RLE1}} = \bigcup_{j \in Z} \{j-3, j-2, j-1, j\} \cap [0, n-1]$; decoded byte offset $\mathrm{out\_pos}(p) = \sum_{i < p} |\mathrm{out}_{T[i]}(s(i))|$.
+
+
+</dd>
+<dt>Hypotheses</dt><dd markdown="block">
+
+Primitive cyclic word $T \in \Sigma^n$ ($n \ge 2$); for Law 3 and Obstructions 3A–3D, $T$ is a valid bzip2 RLE1 stream starting at $(\bot, 0)$ and never terminating in state $(\cdot, 4)$.
+
+
+</dd>
+<dt>Source locators</dt><dd markdown="block">
+
+- `appendens/exp@c90ffe52222528f1523a02a92bc271a3bc1ae80a`, `2026/12/mus-staircase.md` (post 9 / Fig. 8)
+- `lmmx/mibz2@5a0146ee89a5aa7a59e857f7fbfb3a1baee21568`, `docs/journal/2026-12-08-exchange/2225-chatgpt.md`, `0029-chatgpt.md`, `docs/journal/2026-12-08-routing-and-spelling/k_local_emitter_witnesses.py`
+- `mibz2-rle1-pilot` (`lmmx/mibz2@a14a5a66ff0bf1009ee2f9df44e13ee4d1beb781`), `mibz2-cut-cocycle` (`lmmx/mibz2@0f095e397fbddd94cd295439a6784f917b0d9dd8`)
+
+
+</dd>
+<dt>Dependencies</dt><dd markdown="block">
+
+`docs/REMIT.md`, `sources/registry.tsv`, `library/constructions/wheeler-tropical-rauzy-copy-acquisition/README.md`
+
+
+</dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/automata-theory/blob/3610eb6c815e595cd0ace1deaa2d50406da05fd6/library/laws/wheeler-tropical-rauzy-copy-acquisition/README.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/automata-theory/pull/21">Integration #21</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="computational-realisations-and-evidence">Computational realisations and evidence<a class="headerlink" href="#computational-realisations-and-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://github.com/spin-arb/automata-theory/blob/3610eb6c815e595cd0ace1deaa2d50406da05fd6/research/composition-and-summaries/wheeler-tropical-rauzy-copy-acquisition/verify_wheeler_tropical.py">verify_wheeler_tropical.py</a></li>
+</ul>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../wheeler-tropical-rauzy-copy-acquisition/">Constructive Wheeler Prefix-Class Copy Acquisition via Resettable-Tropical Weighted Rauzy Induction</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Automata theory · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>

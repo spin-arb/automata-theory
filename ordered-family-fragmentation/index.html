@@ -1,0 +1,2948 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on finite-state computation on words: automata, transducers, monoid-valued evaluations and their congruences.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/automata-theory/ordered-family-fragmentation/">
+      
+      
+      
+        <link rel="prev" href="../catalogue/">
+      
+      
+        <link rel="next" href="../phase-native-shared-prefix-slp/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Ordered-family fragmentation, coarsest convex factor, and the L-threshold run-length transducer - Automata theory</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Automata theory" class="md-header__button md-logo" aria-label="Automata theory" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Automata theory">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Automata theory
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Ordered-family fragmentation, coarsest convex factor, and the L-threshold run-length transducer
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Automata theory" class="md-nav__button md-logo" aria-label="Automata theory" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Automata theory">
+
+    </a>
+    Automata theory
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Automata theory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structures
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Structures
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ordered-family fragmentation, coarsest convex factor, and the L-threshold run-length transducer
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ordered-family fragmentation, coarsest convex factor, and the L-threshold run-length transducer
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-ordered-families-and-fragmentation-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Ordered families and fragmentation metrics
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Ordered families and fragmentation metrics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hierarchy-of-trie-compatible-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Hierarchy of trie-compatible orders
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-exact-prefix-trie-and-bucket-boundary-formulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Exact prefix-trie and bucket boundary formulas
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Exact prefix-trie and bucket boundary formulas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#proposition-21-prefix-trie-boundary-formula-standing-proved-computationally-checked" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proposition 2.1 (Prefix-trie boundary formula; <em>standing: proved, computationally checked</em>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposition-22-bucket-reordering-boundary-formula-standing-proved-computationally-checked" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proposition 2.2 (Bucket-reordering boundary formula; <em>standing: proved, computationally checked</em>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-coarsest-convex-factor-chi_varphi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Coarsest convex factor <span class="arithmatex">\(\chi_\varphi\)</span>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Coarsest convex factor \(\chi_\varphi\)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#proposition-31-universal-property-and-left-prepend-compatibility-of-chi_varphi-standing-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proposition 3.1 (Universal property and left-prepend compatibility of <span class="arithmatex">\(\chi_\varphi\)</span>; <em>standing: proved</em>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-abstract-l-threshold-run-length-transducer-mathcalt_l-w" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. The abstract <span class="arithmatex">\(L\)</span>-threshold run-length transducer <span class="arithmatex">\(\mathcal{T}_{L, w}\)</span>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. The abstract \(L\)-threshold run-length transducer \(\mathcal{T}_{L, w}\)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#definition-41-mathcalt_l-w-state-machine-and-length-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Definition 4.1 (<span class="arithmatex">\(\mathcal{T}_{L, w}\)</span> state machine and length output)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#definition-42-representative-entering-cases-and-full-evaluation-varphi_l-w" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Definition 4.2 (Representative entering cases and full evaluation <span class="arithmatex">\(\varphi_{L, w}\)</span>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#small-worked-example-l-2-m-3-a-a-b-wa-1-wb-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Small worked example (<span class="arithmatex">\(L = 2\)</span>, <span class="arithmatex">\(M = 3\)</span>, <span class="arithmatex">\(A = \{a, b\}\)</span>, <span class="arithmatex">\(w(a) = 1\)</span>, <span class="arithmatex">\(w(b) = 2\)</span>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Verification
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#used-by" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Used by
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase-native-shared-prefix-slp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Phase-Native Shared-Prefix Straight-Line Program (Phase-SLP)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-length-escape-transducer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run-Length Escape Transducer T_q, k, v
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-length-summary-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structure: Threshold-r run-length transducer and its five-monoid summary diamond
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../threshold-rle-summary-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Threshold run-length escape transducer and its summary monoids
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructions
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Constructions
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unknown-entry-interval-summaries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Composable Interval Summaries under Unknown Entering State: Streaming State, State-Change Monoid, and Weighted Length Summary
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle-summary-monoid-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Exact checker for the threshold-r run-length summary monoid family
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-copy-certificate-transducer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Fixed-Length Copy Discovery via Wheeler Prefix Classes, Primary Seam, and Sparse Orbit-Position Aggregation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-tropical-rauzy-copy-acquisition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructive Wheeler Prefix-Class Copy Acquisition via Resettable-Tropical Weighted Rauzy Induction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fl-rauzy-first-visit-rle1-cert-fl-endpoint-refined-first-visit-cocycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FL Endpoint-Refined Accelerated Rauzy First-Visit Cocycle for Wheeler Prefix-Class Copy Discovery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../floor-fragmentation-trichotomy-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Floor Fragmentation Trichotomy and Coloured Convexity Reference Checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-class-copy-discovery-resetting-tropical-phi-inv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Resetting Tropical Rauzy Construction for Wheeler Prefix-Class Copy Discovery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fl-rauzy-first-visit-rle1-cert-rle1-output-certificate-and-product-cocycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RLE1 Output-Byte Certificate Partial Order and State-Annotated FL Orbit-Grammar Product Cocycle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-run-record-cocycle-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run-Record Cocycle Evaluation: Beatty Floor-Sum Collapse and Rauzy–Veech SLP Annotation for Weighted FSTs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-orbit-min-and-rle1-cert-seam-rotated-orbit-min-and-rle1-certificate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Seam-Rotated Orbit-Minimum Acquisition and Exact RLE1 Output-Byte Certificate
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-core-transducer-factorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-Core Transducer Factorization and Co-Synchronization Decision Construction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-transducer-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-prefix weighted transducer actions: minimal child payloads, prepend survival, nesting, and decoder-vs-construction separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-vs-fragmentation-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Standalone order-versus-fragmentation verification checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../state-partitioned-one-scan-transducer-emission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  State-partitioned one-scan transducer emission on nested phase-rule DAGs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phi-inv-tropical-prefix-class-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tropical prefix-class reset monoid over ^-1 weighted Rauzy induction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-acq-and-mark-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler Length-L Prefix-Class Acquisition, Primary-Seam Copy Discovery, and RLE1 Count-Shadow Certificates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-class-copy-discovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler Prefix-Class Copy Discovery (Record Set)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Laws
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weighted-transducer-affine-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Affine Sampling of Weighted Finite-State Transducers Along BWT Forward Chains
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-localisation-and-uniform-mean/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Bad-stretch localisation, uniform-cycle-mean affine collapse, and RLE1 pair-graph SCC classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coloured-finite-convex-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Coloured Finite Convex Refinement of Lexicographic Order
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../floor-fragmentation-trichotomy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Complete-Floor Fragmentation Growth Trichotomy and Order-Invariance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-green-l-and-multiplier-congruences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Green's L-preorder, multiplier-profile right congruences, and prepend closure for shared-prefix weighted transducers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-summary-monoid-greens-relations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Green's relations of the threshold run-length summary monoids
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle-summary-monoid-greens-structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Law: Complete Green's-relation picture, Rees matrix isomorphism, idempotent-generation parity dichotomy, and prepend-cascade law of the threshold-r run-length summary monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-vs-fragmentation-two-tag-lower-bound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Order versus fragmentation: two-tag exponential lower bound under every trie order
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unbounded-hypothetical-output-difference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pair-Cycle Criterion for Unbounded Hypothetical Output-Length Differences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-reduced-holonomy-birkhoff-normal-form/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reduced Holonomy, Spanning-Tree Birkhoff Normal Forms, and RLE1 Pair-SCC Collapse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../restricted-action-congruence-and-cross-phase-reuse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Restricted action right-congruence, separation closure, and cross-phase child-payload reuse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase-slp-reverse-scan-and-inlining-laws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reverse-Scan Ownership, Copy Balance, Threshold Inlining, and Dispatch Laws for Phase-SLPs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-left-multiplier-kernel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-prefix left-multiplier kernel, prepend survival, and nesting asymmetry
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-output-core-factorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-Prefix Output-Core Factorization and Co-Synchronization Dichotomy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-rank-ideals-and-kernel-floor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-Prefix Rank Ideals, Minimal-Kernel Floor, and the Image-vs-L-Preorder Gap
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-action-obstructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-prefix weighted transducer actions: minimal payloads, prepend survival, and nesting obstructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../laws-wheeler-prefix-acq-and-mark-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sparse Writer-Mark Sufficiency Laws, Minimal Obstructions, and RLE1 Output-vs-Exit Separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-skip-monoid-and-rank-obstruction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Stepwise-Agreement Partition Monoids, Same-Topology Two-Loop Obstructions, and Pre-Inversion Cut Acquisition for Weighted FSTs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-affine-grammar-separation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Twinned Access Splits, RLE1 Affine-to-Grammar Separation, and Bad-Stretch Leakage in Weighted Finite-State Transducers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fragmentation-vs-colex-width/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Two-Way Separation Between Fragmentation and Co-Lexicographic Width
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../convex-evaluation-acyclicity-criterion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Universal convexity of finite-state evaluations: acyclicity criterion and floor separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-class-copy-and-rle1-certificate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler prefix-class copy discovery: primary-seam laws, run-end obstructions, and RLE1 output-byte certificates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../laws-wheeler-tropical-rauzy-copy-acquisition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler Prefix-Class Copy Discovery: Seam Invariance, Run-End Obstructions, and the 4 RLE1 Certificate Laws
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-orbit-min-and-rle1-cert-wheeler-prefix-class-orbit-minimum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler Prefix-Class Orbit Minimum and Run-End Obstructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Derivations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-output-certificate-hierarchy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivation: Exact Transducer Output-Byte Copy-Certificate Hierarchy and Minimal RLE1 Boundary Information
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle-syntactic-transition-transducer-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivation: Syntactic congruence, transition monoid, finite-tag monoids, and minimal sequential transducer on the threshold-r run-length pilot
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-rank-spectrum-and-shared-prefix-collapse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact 1, 2, 5 Rank Spectrum, 3-Interval Input-Kernel Collapse, and Shared-Prefix Compression for RLE1 Automata
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-exit-selectors-and-locality-counterexample/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exit-selector monoid of T_L,w, parity obstruction, and the `#abac#abba#abbc` locality counterexample
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle-convex-coarsening-and-head-spine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Finest Convex Coarsening Collapse and Linear Palindromic Head Spine of the 4-Run Escape Transducer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fl-rauzy-first-visit-rle1-cert-prefix-class-copy-obstructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minimal Obstructions and Separations for Wheeler Prefix-Class Copy Discovery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-rank-trichotomy-shared-prefix-collapse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Parameterized RLE1 rank trichotomy, shared-prefix payload collapse, and construction-move separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../right-end-induction-births-and-phase-widths/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Right-End Induction: Formal Birth Uniqueness, Twin-Birth Left-Adjacency, and Phase-Width Realisability Obstruction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-class-copy-discovery-run-end-obstruction-and-rle1-certificate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run-End Position Obstructions and the Exact RLE1 Output-Byte Certificate
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decoder-action-vs-construction-move-separation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Separation of decoder-action equivalence from future construction-move equivalence in right-end interval-exchange induction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transducer-action-output-spelling-move-hierarchy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Strict four-level hierarchy separating decoder actions, output functions, spellings, and construction moves
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-syntactic-congruence-vs-transition-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Syntactic congruence, transition monoid, and minimal transducer for threshold run-length coding
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Realisations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Realisations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-transducer-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Executable reference checker for shared-prefix weighted transducer laws and decoder-vs-construction separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase-slp-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Phase-SLP and Right-End Induction Reference Checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-summary-monoid-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference verifier for threshold run-length summary monoids and congruences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-shared-prefix-exit-poset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RLE1 shared-prefix reachable-exit poset, prepend rank-collapse law, and action-congruence separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-core-transducer-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-Core Transducer Factorization Reference Checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-green-l-and-emission-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-prefix Green's L-preorder and state-partitioned emission checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-ordered-families-and-fragmentation-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Ordered families and fragmentation metrics
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Ordered families and fragmentation metrics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hierarchy-of-trie-compatible-orders" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Hierarchy of trie-compatible orders
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-exact-prefix-trie-and-bucket-boundary-formulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Exact prefix-trie and bucket boundary formulas
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Exact prefix-trie and bucket boundary formulas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#proposition-21-prefix-trie-boundary-formula-standing-proved-computationally-checked" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proposition 2.1 (Prefix-trie boundary formula; <em>standing: proved, computationally checked</em>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposition-22-bucket-reordering-boundary-formula-standing-proved-computationally-checked" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proposition 2.2 (Bucket-reordering boundary formula; <em>standing: proved, computationally checked</em>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-coarsest-convex-factor-chi_varphi" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Coarsest convex factor <span class="arithmatex">\(\chi_\varphi\)</span>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Coarsest convex factor \(\chi_\varphi\)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#proposition-31-universal-property-and-left-prepend-compatibility-of-chi_varphi-standing-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Proposition 3.1 (Universal property and left-prepend compatibility of <span class="arithmatex">\(\chi_\varphi\)</span>; <em>standing: proved</em>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-abstract-l-threshold-run-length-transducer-mathcalt_l-w" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. The abstract <span class="arithmatex">\(L\)</span>-threshold run-length transducer <span class="arithmatex">\(\mathcal{T}_{L, w}\)</span>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. The abstract \(L\)-threshold run-length transducer \(\mathcal{T}_{L, w}\)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#definition-41-mathcalt_l-w-state-machine-and-length-output" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Definition 4.1 (<span class="arithmatex">\(\mathcal{T}_{L, w}\)</span> state machine and length output)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#definition-42-representative-entering-cases-and-full-evaluation-varphi_l-w" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Definition 4.2 (Representative entering cases and full evaluation <span class="arithmatex">\(\varphi_{L, w}\)</span>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#small-worked-example-l-2-m-3-a-a-b-wa-1-wb-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Small worked example (<span class="arithmatex">\(L = 2\)</span>, <span class="arithmatex">\(M = 3\)</span>, <span class="arithmatex">\(A = \{a, b\}\)</span>, <span class="arithmatex">\(w(a) = 1\)</span>, <span class="arithmatex">\(w(b) = 2\)</span>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-verification" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Verification
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#used-by" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Used by
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="ordered-family-fragmentation-coarsest-convex-factor-and-the-l-threshold-run-length-transducer">Ordered-family fragmentation, coarsest convex factor, and the <span class="arithmatex">\(L\)</span>-threshold run-length transducer<a class="headerlink" href="#ordered-family-fragmentation-coarsest-convex-factor-and-the-l-threshold-run-length-transducer" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<div markdown="block">
+
+Formalises fragmentation of a word evaluation across ordered families and prefix-trie orders, establishes the exact trie and bucket boundary formulas and the coarsest convex factor $\chi_\varphi$, and defines the standalone $L$-threshold run-length transducer $\mathcal{T}_{L,w}$ independently of any compression format.
+
+
+</div>
+<div class="record-standing" markdown="block">
+
+**Standing** definitions with proved structural laws (trie boundary formula, bucket boundary formula, universal property and left-prepend compatibility of $\chi_\varphi$), computationally cross-checked in `checker.py`.
+
+
+</div>
+</div>
+
+<h2 id="1-ordered-families-and-fragmentation-metrics">1. Ordered families and fragmentation metrics<a class="headerlink" href="#1-ordered-families-and-fragmentation-metrics" title="Permanent link">&para;</a></h2>
+<p>Let <span class="arithmatex">\(A\)</span> be a finite alphabet, <span class="arithmatex">\(\mathcal{F} \subseteq A^*\)</span> a finite nonempty set of words, <span class="arithmatex">\(\preceq\)</span> a linear order listing <span class="arithmatex">\(\mathcal{F}\)</span> as <span class="arithmatex">\(w_1 \prec w_2 \prec \dots \prec w_n\)</span>, and <span class="arithmatex">\(\varphi : A^* \to C\)</span> any evaluation map into a set <span class="arithmatex">\(C\)</span> of values (tags/colours).</p>
+<ul>
+<li><strong>Distinct-value count:</strong> <span class="arithmatex">\(Q_\varphi(\mathcal{F}) = |\{\varphi(w) : w \in \mathcal{F}\}|\)</span>.</li>
+<li>
+<p><strong>Contiguous-run count:</strong></p>
+<div class="arithmatex">\[G_\varphi(\mathcal{F}, \preceq) \;=\; 1 + \sum_{i=1}^{n-1} [\,\varphi(w_i) \ne \varphi(w_{i+1})\,],\]</div>
+<p>the number of maximal contiguous equal-value runs in <span class="arithmatex">\((\varphi(w_1), \dots, \varphi(w_n))\)</span>.</p>
+</li>
+<li>
+<p><strong>Fragmentation ratio:</strong> <span class="arithmatex">\(\Gamma_\varphi(\mathcal{F}, \preceq) = G_\varphi(\mathcal{F}, \preceq) / Q_\varphi(\mathcal{F}) \ge 1\)</span>.</p>
+</li>
+</ul>
+<p>We say <span class="arithmatex">\(\varphi\)</span> is <strong>convex on <span class="arithmatex">\((\mathcal{F}, \preceq)\)</span></strong> if <span class="arithmatex">\(G_\varphi(\mathcal{F}, \preceq) = Q_\varphi(\mathcal{F})\)</span> (equivalently <span class="arithmatex">\(\Gamma_\varphi = 1\)</span>): every fibre <span class="arithmatex">\(\varphi^{-1}(c) \cap \mathcal{F}\)</span> is a contiguous interval of <span class="arithmatex">\((\mathcal{F}, \preceq)\)</span>.</p>
+<h3 id="hierarchy-of-trie-compatible-orders">Hierarchy of trie-compatible orders<a class="headerlink" href="#hierarchy-of-trie-compatible-orders" title="Permanent link">&para;</a></h3>
+<p>Let <span class="arithmatex">\(T(\mathcal{F})\)</span> be the prefix trie of <span class="arithmatex">\(\mathcal{F}\)</span>, whose vertices are all prefixes of words in <span class="arithmatex">\(\mathcal{F}\)</span>. At each vertex <span class="arithmatex">\(v \in T(\mathcal{F})\)</span>, its ordered children consist of:</p>
+<ul>
+<li>a terminal sentinel leaf <span class="arithmatex">\(\bot_v\)</span> if <span class="arithmatex">\(v \in \mathcal{F}\)</span> (placed first, so every proper prefix precedes its extensions, matching <span class="arithmatex">\(&lt;_{\mathrm{lex}}\)</span>), followed by</li>
+<li>one child subtree <span class="arithmatex">\(T_a(v)\)</span> for each letter <span class="arithmatex">\(a \in A\)</span> such that <span class="arithmatex">\(va\)</span> is a vertex of <span class="arithmatex">\(T(\mathcal{F})\)</span>.</li>
+</ul>
+<p>A <strong>per-trie-node child order</strong> <span class="arithmatex">\(\pi = (\pi_v)_{v \in T(\mathcal{F})}\)</span> assigns an independent linear order <span class="arithmatex">\(\pi_v\)</span> to the outgoing letters at each vertex <span class="arithmatex">\(v\)</span> and orders <span class="arithmatex">\(\mathcal{F}\)</span> by the resulting depth-first leaf traversal. Within this class sit two natural subclasses:</p>
+<ol>
+<li><strong>Depth-dependent (level-uniform) alphabet orders</strong> <span class="arithmatex">\(\sigma = (\sigma_1, \sigma_2, \dots)\)</span>: <span class="arithmatex">\(\pi_v\)</span> depends only on the depth <span class="arithmatex">\(|v| + 1\)</span> (every node at depth <span class="arithmatex">\(j\)</span> compares the <span class="arithmatex">\((j+1)\)</span>-st letter using the same permutation <span class="arithmatex">\(\sigma_{j+1}\)</span> of <span class="arithmatex">\(A\)</span>).</li>
+<li><strong>Lexicographic orders</strong> <span class="arithmatex">\(&lt;_{\mathrm{lex}}\)</span>: <span class="arithmatex">\(\sigma_1 = \sigma_2 = \dots = \sigma\)</span> is a single fixed total order on <span class="arithmatex">\(A\)</span>.</li>
+</ol>
+<p>Thus <span class="arithmatex">\(\text{lexicographic} \subsetneq \text{depth-dependent} \subsetneq \text{per-trie-node} \subsetneq \text{all permutations of }\mathcal{F}\)</span>.</p>
+<hr />
+<h2 id="2-exact-prefix-trie-and-bucket-boundary-formulas">2. Exact prefix-trie and bucket boundary formulas<a class="headerlink" href="#2-exact-prefix-trie-and-bucket-boundary-formulas" title="Permanent link">&para;</a></h2>
+<h3 id="proposition-21-prefix-trie-boundary-formula-standing-proved-computationally-checked">Proposition 2.1 (Prefix-trie boundary formula; <em>standing: proved, computationally checked</em>)<a class="headerlink" href="#proposition-21-prefix-trie-boundary-formula-standing-proved-computationally-checked" title="Permanent link">&para;</a></h3>
+<p>For any finite nonempty family <span class="arithmatex">\(\mathcal{F} \subseteq A^*\)</span>, evaluation <span class="arithmatex">\(\varphi : A^* \to C\)</span>, and per-trie-node child order <span class="arithmatex">\(\pi\)</span>:</p>
+<div class="arithmatex">\[G_\varphi(\mathcal{F}, \pi) \;=\; 1 + \sum_{v \in T(\mathcal{F})} \sum_{i=1}^{\deg(v)-1} [\,\mathrm{last}_\pi(v_i) \ne \mathrm{first}_\pi(v_{i+1})\,],\]</div>
+<p>where <span class="arithmatex">\(v_1, \dots, v_{\deg(v)}\)</span> are the children of <span class="arithmatex">\(v\)</span> in order <span class="arithmatex">\(\pi_v\)</span> (with <span class="arithmatex">\(\bot_v\)</span> first if <span class="arithmatex">\(v \in \mathcal{F}\)</span>), and <span class="arithmatex">\(\mathrm{first}_\pi(u), \mathrm{last}_\pi(u)\)</span> denote the values of <span class="arithmatex">\(\varphi\)</span> at the first and last words of the subtree rooted at <span class="arithmatex">\(u\)</span> in the traversal <span class="arithmatex">\(\pi\)</span>.</p>
+<p><strong>Proof.</strong> Every pair <span class="arithmatex">\((w_r, w_{r+1})\)</span> of adjacent words in the depth-first traversal <span class="arithmatex">\(\pi\)</span> has a unique lowest common ancestor <span class="arithmatex">\(v = \mathrm{lca}(w_r, w_{r+1})\)</span> in <span class="arithmatex">\(T(\mathcal{F})\)</span>. Since the traversal visits each child subtree of <span class="arithmatex">\(v\)</span> contiguously in order <span class="arithmatex">\(v_1, \dots, v_{\deg(v)}\)</span>, the pair <span class="arithmatex">\((w_r, w_{r+1})\)</span> crosses between two consecutive children <span class="arithmatex">\(v_i\)</span> and <span class="arithmatex">\(v_{i+1}\)</span> of <span class="arithmatex">\(v\)</span>, with <span class="arithmatex">\(w_r\)</span> the last word in <span class="arithmatex">\(v_i\)</span> and <span class="arithmatex">\(w_{r+1}\)</span> the first word in <span class="arithmatex">\(v_{i+1}\)</span>. Conversely, each adjacent child boundary <span class="arithmatex">\((v_i, v_{i+1})\)</span> at any vertex <span class="arithmatex">\(v\)</span> produces a unique adjacent word pair <span class="arithmatex">\((w_r, w_{r+1})\)</span> whose lowest common ancestor is <span class="arithmatex">\(v\)</span>. Hence the indicator sum over <span class="arithmatex">\(r \in \{1, \dots, |\mathcal{F}| - 1\}\)</span> partitions bijectively across the internal child boundaries of <span class="arithmatex">\(T(\mathcal{F})\)</span>. <span class="arithmatex">\(\square\)</span></p>
+<h3 id="proposition-22-bucket-reordering-boundary-formula-standing-proved-computationally-checked">Proposition 2.2 (Bucket-reordering boundary formula; <em>standing: proved, computationally checked</em>)<a class="headerlink" href="#proposition-22-bucket-reordering-boundary-formula-standing-proved-computationally-checked" title="Permanent link">&para;</a></h3>
+<p>Suppose <span class="arithmatex">\(\mathcal{F}\)</span> is partitioned into <span class="arithmatex">\(m\)</span> nonempty contiguous buckets <span class="arithmatex">\(B_1, \dots, B_m\)</span>, each retaining its internal order with internal change count <span class="arithmatex">\(g_i = G_\varphi(B_i) - 1\)</span>, first value <span class="arithmatex">\(f_i\)</span>, and last value <span class="arithmatex">\(\ell_i\)</span>. For any permutation <span class="arithmatex">\(\pi \in S_m\)</span> concatenating the buckets as <span class="arithmatex">\(B_{\pi(1)} \cdots B_{\pi(m)}\)</span>:</p>
+<div class="arithmatex">\[G_\varphi(B_{\pi(1)} \cdots B_{\pi(m)}) \;=\; 1 + \sum_{i=1}^m g_i + \sum_{k=1}^{m-1} [\,\ell_{\pi(k)} \ne f_{\pi(k+1)}\,].\]</div>
+<p>In particular, reordering <span class="arithmatex">\(m\)</span> whole buckets changes <span class="arithmatex">\(G_\varphi\)</span> by at most <span class="arithmatex">\(m - 1\)</span>; internal changes <span class="arithmatex">\(\sum_{i=1}^m g_i\)</span> are invariant under bucket permutation.</p>
+<p><strong>Proof.</strong> Adjacent pairs inside each <span class="arithmatex">\(B_i\)</span> contribute <span class="arithmatex">\(g_i\)</span> changes regardless of <span class="arithmatex">\(\pi\)</span>, and the <span class="arithmatex">\(m - 1\)</span> inter-bucket joins contribute <span class="arithmatex">\([\ell_{\pi(k)} \ne f_{\pi(k+1)}] \in \{0, 1\}\)</span>. <span class="arithmatex">\(\square\)</span></p>
+<hr />
+<h2 id="3-coarsest-convex-factor-chi_varphi">3. Coarsest convex factor <span class="arithmatex">\(\chi_\varphi\)</span><a class="headerlink" href="#3-coarsest-convex-factor-chi_varphi" title="Permanent link">&para;</a></h2>
+<p>Fix a total order <span class="arithmatex">\(&lt;\)</span> on <span class="arithmatex">\(A\)</span> and the induced lexicographic order <span class="arithmatex">\(&lt;_{\mathrm{lex}}\)</span> on <span class="arithmatex">\(A^*\)</span>. Define an equivalence relation <span class="arithmatex">\(\sim_\chi\)</span> on <span class="arithmatex">\(A^*\)</span> by:</p>
+<div class="arithmatex">\[u \sim_\chi v \;\iff\; \forall w \in A^*,\; \bigl(\min(u, v) \le_{\mathrm{lex}} w \le_{\mathrm{lex}} \max(u, v) \implies \varphi(w) = \varphi(u)\bigr).\]</div>
+<p>Let <span class="arithmatex">\(\chi_\varphi : A^* \to A^*/{\sim_\chi}\)</span> be the quotient map sending each word to its maximal lexicographically convex component inside its <span class="arithmatex">\(\varphi\)</span>-fibre.</p>
+<h3 id="proposition-31-universal-property-and-left-prepend-compatibility-of-chi_varphi-standing-proved">Proposition 3.1 (Universal property and left-prepend compatibility of <span class="arithmatex">\(\chi_\varphi\)</span>; <em>standing: proved</em>)<a class="headerlink" href="#proposition-31-universal-property-and-left-prepend-compatibility-of-chi_varphi-standing-proved" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Reflexivity, symmetry, transitivity, and convexity:</strong> <span class="arithmatex">\(\sim_\chi\)</span> is an equivalence relation refining <span class="arithmatex">\(\ker\varphi\)</span>, so <span class="arithmatex">\(\varphi = \psi \circ \chi_\varphi\)</span> for a unique map <span class="arithmatex">\(\psi\)</span>, and every <span class="arithmatex">\(\chi_\varphi\)</span>-class is convex in <span class="arithmatex">\((A^*, &lt;_{\mathrm{lex}})\)</span>.</li>
+<li><strong>Coarsest convex factor:</strong> If <span class="arithmatex">\(\theta : A^* \to D\)</span> has convex fibres in <span class="arithmatex">\((A^*, &lt;_{\mathrm{lex}})\)</span> and <span class="arithmatex">\(\varphi\)</span> factors through <span class="arithmatex">\(\theta\)</span>, then <span class="arithmatex">\(\theta\)</span> refines <span class="arithmatex">\(\chi_\varphi\)</span> (i.e., <span class="arithmatex">\(\chi_\varphi\)</span> factors through <span class="arithmatex">\(\theta\)</span>).</li>
+<li>
+<p><strong>Compatibility with left-prepending (left congruence):</strong> For every letter <span class="arithmatex">\(c \in A\)</span> and words <span class="arithmatex">\(u, v \in A^*\)</span>,</p>
+<div class="arithmatex">\[u \sim_\chi v \;\implies\; c u \sim_\chi c v\]</div>
+<p>whenever <span class="arithmatex">\(\ker\varphi\)</span> is left-compatible with prepending (in particular, for every monoid homomorphism <span class="arithmatex">\(\varphi : A^* \to S\)</span> and for the full boundary-case evaluation <span class="arithmatex">\(\varphi_{L,w}\)</span> below).</p>
+</li>
+</ol>
+<p><strong>Proof.</strong>
+(1) Clearly <span class="arithmatex">\(\sim_\chi\)</span> is reflexive and symmetric. If <span class="arithmatex">\(u \sim_\chi v\)</span> and <span class="arithmatex">\(v \sim_\chi w\)</span>, then <span class="arithmatex">\(\varphi(u) = \varphi(v) = \varphi(w)\)</span> and every word between <span class="arithmatex">\(\min(u, w)\)</span> and <span class="arithmatex">\(\max(u, w)\)</span> lies either between <span class="arithmatex">\(u\)</span> and <span class="arithmatex">\(v\)</span> or between <span class="arithmatex">\(v\)</span> and <span class="arithmatex">\(w\)</span>, so its <span class="arithmatex">\(\varphi\)</span>-value equals <span class="arithmatex">\(\varphi(u)\)</span>. Each equivalence class is an interval by definition.
+(2) If <span class="arithmatex">\(\theta(u) = \theta(v)\)</span>, convexity of <span class="arithmatex">\(\theta^{-1}(\theta(u))\)</span> implies <span class="arithmatex">\(\theta(w) = \theta(u)\)</span> for every <span class="arithmatex">\(w\)</span> between <span class="arithmatex">\(u\)</span> and <span class="arithmatex">\(v\)</span>; since <span class="arithmatex">\(\varphi\)</span> factors through <span class="arithmatex">\(\theta\)</span>, <span class="arithmatex">\(\varphi(w) = \varphi(u)\)</span> for every such <span class="arithmatex">\(w\)</span>, so <span class="arithmatex">\(u \sim_\chi v\)</span>.
+(3) Suppose <span class="arithmatex">\(u \le_{\mathrm{lex}} v\)</span> and <span class="arithmatex">\(u \sim_\chi v\)</span>. Any word <span class="arithmatex">\(z \in A^*\)</span> with <span class="arithmatex">\(cu \le_{\mathrm{lex}} z \le_{\mathrm{lex}} cv\)</span> must begin with <span class="arithmatex">\(c\)</span> (since <span class="arithmatex">\(cu\)</span> and <span class="arithmatex">\(cv\)</span> both begin with <span class="arithmatex">\(c\)</span>), so <span class="arithmatex">\(z = cw\)</span> for some <span class="arithmatex">\(w \in A^*\)</span> satisfying <span class="arithmatex">\(u \le_{\mathrm{lex}} w \le_{\mathrm{lex}} v\)</span>. Since <span class="arithmatex">\(u \sim_\chi v\)</span>, <span class="arithmatex">\(\varphi(w) = \varphi(u)\)</span>. By left-compatibility of <span class="arithmatex">\(\ker\varphi\)</span>, <span class="arithmatex">\(\varphi(cw) = \varphi(cu)\)</span>. Hence <span class="arithmatex">\(cu \sim_\chi cv\)</span>. <span class="arithmatex">\(\square\)</span></p>
+<p><em>Remark (relativised to a floor).</em> The same argument holds when <span class="arithmatex">\(\sim_\chi\)</span> is restricted to a finite family <span class="arithmatex">\(\mathcal{F}\)</span> closed under the observed predecessor map: if every surviving <span class="arithmatex">\(cw \in c\mathcal{F}\)</span> comes from <span class="arithmatex">\(w \in \mathcal{F}\)</span>, the number of <span class="arithmatex">\(\chi_\varphi\)</span>-classes on <span class="arithmatex">\(\mathcal{F}\)</span> is exactly <span class="arithmatex">\(G_\varphi(\mathcal{F}, &lt;_{\mathrm{lex}})\)</span>.</p>
+<hr />
+<h2 id="4-the-abstract-l-threshold-run-length-transducer-mathcalt_l-w">4. The abstract <span class="arithmatex">\(L\)</span>-threshold run-length transducer <span class="arithmatex">\(\mathcal{T}_{L, w}\)</span><a class="headerlink" href="#4-the-abstract-l-threshold-run-length-transducer-mathcalt_l-w" title="Permanent link">&para;</a></h2>
+<p>To state the founding run-length examples without reference to any compression format, fix an integer threshold <span class="arithmatex">\(L \ge 2\)</span>, modulus <span class="arithmatex">\(M = L + 1\)</span>, a finite alphabet <span class="arithmatex">\(A\)</span>, and a weight map <span class="arithmatex">\(w : A \to \mathbb{N}\)</span>.</p>
+<h3 id="definition-41-mathcalt_l-w-state-machine-and-length-output">Definition 4.1 (<span class="arithmatex">\(\mathcal{T}_{L, w}\)</span> state machine and length output)<a class="headerlink" href="#definition-41-mathcalt_l-w-state-machine-and-length-output" title="Permanent link">&para;</a></h3>
+<p>The deterministic length-emitting transducer <span class="arithmatex">\(\mathcal{T}_{L, w}\)</span> has state set</p>
+<div class="arithmatex">\[Q_L \;=\; \{\bot\} \;\cup\; \bigl(A \times \{1, \dots, L\}\bigr),\]</div>
+<p>where <span class="arithmatex">\(\bot = (\text{none}, 0)\)</span> is the idle state (phase <span class="arithmatex">\(0\)</span>), <span class="arithmatex">\((b, r)\)</span> for <span class="arithmatex">\(1 \le r &lt; L\)</span> records an active run of <span class="arithmatex">\(r\)</span> copies of <span class="arithmatex">\(b\)</span>, and <span class="arithmatex">\((b, L)\)</span> is the count-expecting state after <span class="arithmatex">\(L\)</span> consecutive copies of <span class="arithmatex">\(b\)</span>. On reading <span class="arithmatex">\(x \in A\)</span>, the transition and emitted length <span class="arithmatex">\(\Delta \in \mathbb{N}\)</span> are:</p>
+<div class="arithmatex">\[\bigl((b, r),\, x\bigr) \;\longmapsto\; \begin{cases} \bigl(\bot,\; w(x)\bigr) &amp; \text{if } r = L \quad\text{(count consumed, reset to idle)}, \\ \bigl((b, r + 1),\; 1\bigr) &amp; \text{if } 1 \le r &lt; L \text{ and } x = b, \\ \bigl((x, 1),\; 1\bigr) &amp; \text{otherwise (idle or } x \ne b\text{)}. \end{cases}\]</div>
+<h3 id="definition-42-representative-entering-cases-and-full-evaluation-varphi_l-w">Definition 4.2 (Representative entering cases and full evaluation <span class="arithmatex">\(\varphi_{L, w}\)</span>)<a class="headerlink" href="#definition-42-representative-entering-cases-and-full-evaluation-varphi_l-w" title="Permanent link">&para;</a></h3>
+<p>When a nonempty word <span class="arithmatex">\(u \in A^+\)</span> with first letter <span class="arithmatex">\(h = u_1\)</span> is entered in an unknown state, its output length and exit state depend on the entering state only through <span class="arithmatex">\(M = L + 1\)</span> boundary cases <span class="arithmatex">\(j \in \{0, 1, \dots, L\}\)</span>:</p>
+<ul>
+<li><span class="arithmatex">\(j = 0\)</span>: fresh or non-<span class="arithmatex">\(h\)</span> literal entry, starting from <span class="arithmatex">\(\bot\)</span>;</li>
+<li><span class="arithmatex">\(1 \le j \le L - 1\)</span>: continuing a run of <span class="arithmatex">\(j\)</span> copies of <span class="arithmatex">\(h\)</span>, starting from <span class="arithmatex">\((h, j)\)</span>;</li>
+<li><span class="arithmatex">\(j = L\)</span>: pending-count entry, starting from <span class="arithmatex">\((b', L)\)</span> (for output length and exit state, <span class="arithmatex">\(b'\)</span> is immaterial: <span class="arithmatex">\(u_1\)</span> is consumed as count <span class="arithmatex">\(w(u_1)\)</span> and the machine moves immediately to <span class="arithmatex">\(\bot\)</span>).</li>
+</ul>
+<p>Let <span class="arithmatex">\(\mathrm{run}_{L,w}(u, j) = (\mathrm{len}_j(u),\, \mathrm{exit}_j(u)) \in \mathbb{N} \times Q_L\)</span> be the emitted output length and exit state from entering case <span class="arithmatex">\(j\)</span>. The <strong>full state-and-length evaluation</strong> of <span class="arithmatex">\(u \in A^+\)</span> is the <span class="arithmatex">\((L+1)\)</span>-tuple</p>
+<div class="arithmatex">\[\varphi_{L,w}(u) \;=\; \bigl(\mathrm{run}_{L,w}(u, 0),\; \dots,\; \mathrm{run}_{L,w}(u, L)\bigr).\]</div>
+<p>Because <span class="arithmatex">\(\varphi_{L,w}(u)\)</span> records the complete input-state-to-output-state-and-length map of <span class="arithmatex">\(u\)</span> on every relevant entering class, <span class="arithmatex">\(\ker\varphi_{L,w}\)</span> is a congruence under word concatenation (and in particular left-compatible with prepending).</p>
+<p><em>Instantiation note (bzip2 RLE1).</em> Setting <span class="arithmatex">\(L = 4\)</span> (<span class="arithmatex">\(M = 5\)</span>), <span class="arithmatex">\(A = \{0, \dots, 255\}\)</span>, and <span class="arithmatex">\(w(a) = a\)</span> recovers the bzip2 RLE1 decoding transducer of <code>mibz2-rle1-pilot</code> and <code>mibz2-cut-cocycle</code>. All theorems in this record family hold for general <span class="arithmatex">\(L \ge 2\)</span> and require no bzip2-specific knowledge.</p>
+<h3 id="small-worked-example-l-2-m-3-a-a-b-wa-1-wb-2">Small worked example (<span class="arithmatex">\(L = 2\)</span>, <span class="arithmatex">\(M = 3\)</span>, <span class="arithmatex">\(A = \{a, b\}\)</span>, <span class="arithmatex">\(w(a) = 1\)</span>, <span class="arithmatex">\(w(b) = 2\)</span>)<a class="headerlink" href="#small-worked-example-l-2-m-3-a-a-b-wa-1-wb-2" title="Permanent link">&para;</a></h3>
+<p>For <span class="arithmatex">\(u = aab\)</span> (head <span class="arithmatex">\(a\)</span>, length <span class="arithmatex">\(3\)</span>), the <span class="arithmatex">\(M = 3\)</span> entering cases produce:</p>
+<ul>
+<li><span class="arithmatex">\(j = 0\)</span> (idle): <span class="arithmatex">\(a \to (a,1)\)</span> (+1), <span class="arithmatex">\(a \to (a,2)\)</span> (+1), <span class="arithmatex">\(b \to \bot\)</span> (+2); total <span class="arithmatex">\((4, \bot)\)</span>.</li>
+<li><span class="arithmatex">\(j = 1\)</span> (from <span class="arithmatex">\((a,1)\)</span>): <span class="arithmatex">\(a \to (a,2)\)</span> (+1), <span class="arithmatex">\(a \to \bot\)</span> (+1), <span class="arithmatex">\(b \to (b,1)\)</span> (+1); total <span class="arithmatex">\((3, (b,1))\)</span>.</li>
+<li><span class="arithmatex">\(j = 2\)</span> (pending count): <span class="arithmatex">\(a \to \bot\)</span> (+1), <span class="arithmatex">\(a \to (a,1)\)</span> (+1), <span class="arithmatex">\(b \to (b,1)\)</span> (+1); total <span class="arithmatex">\((3, (b,1))\)</span>.</li>
+</ul>
+<hr />
+<h2 id="5-verification">5. Verification<a class="headerlink" href="#5-verification" title="Permanent link">&para;</a></h2>
+<p>Verified by <code>library/constructions/order-vs-fragmentation-check/checker.py</code>:</p>
+<ul>
+<li>Proposition 2.1 checked on 500 random equal-length and non-prefix-free families under both standard lexicographic and random per-trie-node orders (0 discrepancies).</li>
+<li>Proposition 2.2 checked across 50 random multi-bucket instances over all bucket permutations (0 discrepancies).</li>
+</ul>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/automata-theory/ordered-family-fragmentation/">ordered-family-fragmentation</a></dd>
+<dt>Record type</dt><dd markdown="block">
+
+`structure`
+
+
+</dd>
+<dt>Notation</dt><dd markdown="block">
+
+Finite alphabet $A$ with total order $<$; free monoid $A^*$ with lexicographic order $<_{\mathrm{lex}}$; finite nonempty family $\mathcal{F} \subseteq A^*$ with linear order $\preceq$; evaluation $\varphi : A^* \to C$ (often a monoid homomorphism $\varphi : A^* \to S$ or complete coloured DFA $(Q, A, \delta, q_0, \lambda)$); distinct-value count $Q_\varphi(\mathcal{F}, \preceq)$; contiguous equal-value run count $G_\varphi(\mathcal{F}, \preceq)$; fragmentation ratio $\Gamma_\varphi(\mathcal{F}, \preceq) = G_\varphi / Q_\varphi$; prefix trie $T(\mathcal{F})$; coarsest convex factor $\chi_\varphi$; $L$-threshold run-length transducer $\mathcal{T}_{L,w}$ ($L \ge 2$, modulus $M = L + 1$, weight map $w : A \to \mathbb{N}$).
+
+
+</dd>
+<dt>Hypotheses</dt><dd markdown="block">
+
+$A$ is a finite nonempty alphabet; $\mathcal{F} \subseteq A^*$ is finite and nonempty; $L \ge 2$ is an integer and $w : A \to \mathbb{N}$ is any weight function.
+
+
+</dd>
+<dt>Source locators</dt><dd markdown="block">
+
+- `mibz2-routing-spelling` (`lmmx/mibz2` @ `a621a00bc5359c3001d306da8e421c226519dc4b`, `docs/journal/2026-12-08-routing-and-spelling/README.md`, 13:19Z and 13:30Z)
+- `mibz2-p1-p3` (`lmmx/mibz2` @ `6ddc0cf2b30e733ec49be759811eabb8de414371`, `docs/journal/2026-12-08-routing-and-spelling/README.md`, 13:45Z)
+- `mibz2-rle1-pilot` (`lmmx/mibz2` @ `a14a5a66ff0bf1009ee2f9df44e13ee4d1beb781`, `research/synthesis/rle1-boundary-state-pilot/`)
+- `mibz2-cut-cocycle` (`lmmx/mibz2` @ `0f095e397fbddd94cd295439a6784f917b0d9dd8`, `research/synthesis/cut-cocycle-decoder/`)
+
+
+</dd>
+<dt>Dependencies</dt><dd markdown="block">
+
+none (foundational record).
+
+
+</dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/automata-theory/blob/3db3af159eba169653ac0c216ec282725454514d/library/structures/ordered-family-fragmentation.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/automata-theory/pull/13">Integration #13</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="used-by">Used by<a class="headerlink" href="#used-by" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../rle1-exit-selectors-and-locality-counterexample/">Exit-selector monoid of T_L,w, parity obstruction, and the <code>#abac#abba#abbc</code> locality counterexample</a></li>
+<li><a href="../convex-evaluation-acyclicity-criterion/">Universal convexity of finite-state evaluations: acyclicity criterion and floor separation</a></li>
+<li><a href="../order-vs-fragmentation-two-tag-lower-bound/">Order versus fragmentation: two-tag exponential lower bound under every trie order</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Automata theory · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>

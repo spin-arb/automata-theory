@@ -1,0 +1,3045 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on finite-state computation on words: automata, transducers, monoid-valued evaluations and their congruences.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/automata-theory/wfst-skip-monoid-and-rank-obstruction/">
+      
+      
+      
+        <link rel="prev" href="../laws-wheeler-prefix-acq-and-mark-sync/">
+      
+      
+        <link rel="next" href="../wfst-affine-grammar-separation/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Stepwise-Agreement Partition Monoids, Same-Topology Two-Loop Obstructions, and Pre-Inversion Cut Acquisition for Weighted FSTs - Automata theory</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Automata theory" class="md-header__button md-logo" aria-label="Automata theory" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Automata theory">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Automata theory
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Stepwise-Agreement Partition Monoids, Same-Topology Two-Loop Obstructions, and Pre-Inversion Cut Acquisition for Weighted FSTs
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Automata theory" class="md-nav__button md-logo" aria-label="Automata theory" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Automata theory">
+
+    </a>
+    Automata theory
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Automata theory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structures
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Structures
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ordered-family-fragmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ordered-family fragmentation, coarsest convex factor, and the L-threshold run-length transducer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase-native-shared-prefix-slp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Phase-Native Shared-Prefix Straight-Line Program (Phase-SLP)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-length-escape-transducer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run-Length Escape Transducer T_q, k, v
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-length-summary-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structure: Threshold-r run-length transducer and its five-monoid summary diamond
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../threshold-rle-summary-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Threshold run-length escape transducer and its summary monoids
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructions
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Constructions
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unknown-entry-interval-summaries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Composable Interval Summaries under Unknown Entering State: Streaming State, State-Change Monoid, and Weighted Length Summary
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle-summary-monoid-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Exact checker for the threshold-r run-length summary monoid family
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-copy-certificate-transducer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Fixed-Length Copy Discovery via Wheeler Prefix Classes, Primary Seam, and Sparse Orbit-Position Aggregation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-tropical-rauzy-copy-acquisition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructive Wheeler Prefix-Class Copy Acquisition via Resettable-Tropical Weighted Rauzy Induction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fl-rauzy-first-visit-rle1-cert-fl-endpoint-refined-first-visit-cocycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FL Endpoint-Refined Accelerated Rauzy First-Visit Cocycle for Wheeler Prefix-Class Copy Discovery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../floor-fragmentation-trichotomy-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Floor Fragmentation Trichotomy and Coloured Convexity Reference Checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-class-copy-discovery-resetting-tropical-phi-inv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Resetting Tropical Rauzy Construction for Wheeler Prefix-Class Copy Discovery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fl-rauzy-first-visit-rle1-cert-rle1-output-certificate-and-product-cocycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RLE1 Output-Byte Certificate Partial Order and State-Annotated FL Orbit-Grammar Product Cocycle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-run-record-cocycle-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run-Record Cocycle Evaluation: Beatty Floor-Sum Collapse and Rauzy–Veech SLP Annotation for Weighted FSTs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-orbit-min-and-rle1-cert-seam-rotated-orbit-min-and-rle1-certificate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Seam-Rotated Orbit-Minimum Acquisition and Exact RLE1 Output-Byte Certificate
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-core-transducer-factorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-Core Transducer Factorization and Co-Synchronization Decision Construction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-transducer-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-prefix weighted transducer actions: minimal child payloads, prepend survival, nesting, and decoder-vs-construction separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-vs-fragmentation-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Standalone order-versus-fragmentation verification checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../state-partitioned-one-scan-transducer-emission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  State-partitioned one-scan transducer emission on nested phase-rule DAGs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phi-inv-tropical-prefix-class-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tropical prefix-class reset monoid over ^-1 weighted Rauzy induction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-acq-and-mark-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler Length-L Prefix-Class Acquisition, Primary-Seam Copy Discovery, and RLE1 Count-Shadow Certificates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-class-copy-discovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler Prefix-Class Copy Discovery (Record Set)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Laws
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weighted-transducer-affine-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Affine Sampling of Weighted Finite-State Transducers Along BWT Forward Chains
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-localisation-and-uniform-mean/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Bad-stretch localisation, uniform-cycle-mean affine collapse, and RLE1 pair-graph SCC classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coloured-finite-convex-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Coloured Finite Convex Refinement of Lexicographic Order
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../floor-fragmentation-trichotomy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Complete-Floor Fragmentation Growth Trichotomy and Order-Invariance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-green-l-and-multiplier-congruences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Green's L-preorder, multiplier-profile right congruences, and prepend closure for shared-prefix weighted transducers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-summary-monoid-greens-relations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Green's relations of the threshold run-length summary monoids
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle-summary-monoid-greens-structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Law: Complete Green's-relation picture, Rees matrix isomorphism, idempotent-generation parity dichotomy, and prepend-cascade law of the threshold-r run-length summary monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-vs-fragmentation-two-tag-lower-bound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Order versus fragmentation: two-tag exponential lower bound under every trie order
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unbounded-hypothetical-output-difference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pair-Cycle Criterion for Unbounded Hypothetical Output-Length Differences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-reduced-holonomy-birkhoff-normal-form/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reduced Holonomy, Spanning-Tree Birkhoff Normal Forms, and RLE1 Pair-SCC Collapse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../restricted-action-congruence-and-cross-phase-reuse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Restricted action right-congruence, separation closure, and cross-phase child-payload reuse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase-slp-reverse-scan-and-inlining-laws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reverse-Scan Ownership, Copy Balance, Threshold Inlining, and Dispatch Laws for Phase-SLPs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-left-multiplier-kernel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-prefix left-multiplier kernel, prepend survival, and nesting asymmetry
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-output-core-factorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-Prefix Output-Core Factorization and Co-Synchronization Dichotomy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-rank-ideals-and-kernel-floor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-Prefix Rank Ideals, Minimal-Kernel Floor, and the Image-vs-L-Preorder Gap
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-action-obstructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-prefix weighted transducer actions: minimal payloads, prepend survival, and nesting obstructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../laws-wheeler-prefix-acq-and-mark-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sparse Writer-Mark Sufficiency Laws, Minimal Obstructions, and RLE1 Output-vs-Exit Separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Stepwise-Agreement Partition Monoids, Same-Topology Two-Loop Obstructions, and Pre-Inversion Cut Acquisition for Weighted FSTs
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Stepwise-Agreement Partition Monoids, Same-Topology Two-Loop Obstructions, and Pre-Inversion Cut Acquisition for Weighted FSTs
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-composable-stepwise-agreement-partition-monoid" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. The Composable Stepwise-Agreement Partition Monoid
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. The Composable Stepwise-Agreement Partition Monoid">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-1-stepwise-agreement-partition-monoid-stabilisation-and-separations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 1 (Stepwise-Agreement Partition Monoid, Stabilisation, and Separations)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-exact-classification-of-rle1s-stepwise-agreement-partitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Exact Classification of RLE1's Stepwise-Agreement Partitions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Exact Classification of RLE1&#x27;s Stepwise-Agreement Partitions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-2-exact-rle1-local-5-case-and-global-3q2-state-partition-counts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 2 (Exact RLE1 Local 5-Case and Global <span class="arithmatex">\((3q+2)\)</span>-State Partition Counts)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-same-topology-two-loop-obstruction-in-rle1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Same-Topology Two-Loop Obstruction in RLE1
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Same-Topology Two-Loop Obstruction in RLE1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-3-topological-non-determinism-of-affine-collapsibility-and-prefix-rank-lower-bound" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 3 (Topological Non-Determinism of Affine Collapsibility and Prefix-Rank Lower Bound)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-charging-pre-inversion-cut-acquisition-in-rle1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Charging Pre-Inversion Cut Acquisition in RLE1
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Charging Pre-Inversion Cut Acquisition in RLE1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-4-rle1-count-byte-recurrence-and-pre-inversion-cut-acquisition" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 4 (RLE1 Count-Byte Recurrence and Pre-Inversion Cut Acquisition)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-summary-of-verified-witnesses-and-complexity-ledger" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Summary of Verified Witnesses and Complexity Ledger
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-affine-grammar-separation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Twinned Access Splits, RLE1 Affine-to-Grammar Separation, and Bad-Stretch Leakage in Weighted Finite-State Transducers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fragmentation-vs-colex-width/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Two-Way Separation Between Fragmentation and Co-Lexicographic Width
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../convex-evaluation-acyclicity-criterion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Universal convexity of finite-state evaluations: acyclicity criterion and floor separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-class-copy-and-rle1-certificate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler prefix-class copy discovery: primary-seam laws, run-end obstructions, and RLE1 output-byte certificates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../laws-wheeler-tropical-rauzy-copy-acquisition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler Prefix-Class Copy Discovery: Seam Invariance, Run-End Obstructions, and the 4 RLE1 Certificate Laws
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-orbit-min-and-rle1-cert-wheeler-prefix-class-orbit-minimum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler Prefix-Class Orbit Minimum and Run-End Obstructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Derivations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-output-certificate-hierarchy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivation: Exact Transducer Output-Byte Copy-Certificate Hierarchy and Minimal RLE1 Boundary Information
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle-syntactic-transition-transducer-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivation: Syntactic congruence, transition monoid, finite-tag monoids, and minimal sequential transducer on the threshold-r run-length pilot
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-rank-spectrum-and-shared-prefix-collapse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact 1, 2, 5 Rank Spectrum, 3-Interval Input-Kernel Collapse, and Shared-Prefix Compression for RLE1 Automata
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-exit-selectors-and-locality-counterexample/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exit-selector monoid of T_L,w, parity obstruction, and the `#abac#abba#abbc` locality counterexample
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle-convex-coarsening-and-head-spine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Finest Convex Coarsening Collapse and Linear Palindromic Head Spine of the 4-Run Escape Transducer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fl-rauzy-first-visit-rle1-cert-prefix-class-copy-obstructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minimal Obstructions and Separations for Wheeler Prefix-Class Copy Discovery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-rank-trichotomy-shared-prefix-collapse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Parameterized RLE1 rank trichotomy, shared-prefix payload collapse, and construction-move separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../right-end-induction-births-and-phase-widths/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Right-End Induction: Formal Birth Uniqueness, Twin-Birth Left-Adjacency, and Phase-Width Realisability Obstruction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-class-copy-discovery-run-end-obstruction-and-rle1-certificate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run-End Position Obstructions and the Exact RLE1 Output-Byte Certificate
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decoder-action-vs-construction-move-separation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Separation of decoder-action equivalence from future construction-move equivalence in right-end interval-exchange induction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transducer-action-output-spelling-move-hierarchy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Strict four-level hierarchy separating decoder actions, output functions, spellings, and construction moves
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-syntactic-congruence-vs-transition-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Syntactic congruence, transition monoid, and minimal transducer for threshold run-length coding
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Realisations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Realisations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-transducer-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Executable reference checker for shared-prefix weighted transducer laws and decoder-vs-construction separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase-slp-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Phase-SLP and Right-End Induction Reference Checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-summary-monoid-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference verifier for threshold run-length summary monoids and congruences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-shared-prefix-exit-poset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RLE1 shared-prefix reachable-exit poset, prepend rank-collapse law, and action-congruence separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-core-transducer-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-Core Transducer Factorization Reference Checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-green-l-and-emission-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-prefix Green's L-preorder and state-partitioned emission checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-composable-stepwise-agreement-partition-monoid" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. The Composable Stepwise-Agreement Partition Monoid
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. The Composable Stepwise-Agreement Partition Monoid">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-1-stepwise-agreement-partition-monoid-stabilisation-and-separations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 1 (Stepwise-Agreement Partition Monoid, Stabilisation, and Separations)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-exact-classification-of-rle1s-stepwise-agreement-partitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Exact Classification of RLE1's Stepwise-Agreement Partitions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Exact Classification of RLE1&#x27;s Stepwise-Agreement Partitions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-2-exact-rle1-local-5-case-and-global-3q2-state-partition-counts" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 2 (Exact RLE1 Local 5-Case and Global <span class="arithmatex">\((3q+2)\)</span>-State Partition Counts)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-same-topology-two-loop-obstruction-in-rle1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Same-Topology Two-Loop Obstruction in RLE1
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Same-Topology Two-Loop Obstruction in RLE1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-3-topological-non-determinism-of-affine-collapsibility-and-prefix-rank-lower-bound" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 3 (Topological Non-Determinism of Affine Collapsibility and Prefix-Rank Lower Bound)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-charging-pre-inversion-cut-acquisition-in-rle1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Charging Pre-Inversion Cut Acquisition in RLE1
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Charging Pre-Inversion Cut Acquisition in RLE1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-4-rle1-count-byte-recurrence-and-pre-inversion-cut-acquisition" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 4 (RLE1 Count-Byte Recurrence and Pre-Inversion Cut Acquisition)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-summary-of-verified-witnesses-and-complexity-ledger" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Summary of Verified Witnesses and Complexity Ledger
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="stepwise-agreement-partition-monoids-same-topology-two-loop-obstructions-and-pre-inversion-cut-acquisition-for-weighted-fsts">Stepwise-Agreement Partition Monoids, Same-Topology Two-Loop Obstructions, and Pre-Inversion Cut Acquisition for Weighted FSTs<a class="headerlink" href="#stepwise-agreement-partition-monoids-same-topology-two-loop-obstructions-and-pre-inversion-cut-acquisition-for-weighted-fsts" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<div markdown="block">
+
+Four stand-alone results governing how drifting affine/non-affine stretches are discovered, when BWT/LF topology fails to determine affine collapsibility, and how RLE1 cut offsets are acquired before block inversion:
+
+1. **Stepwise-Agreement Partition Monoid (Theorem 1):** $\Phi(u) = (f_u, \Pi_u)$ is a monoid homomorphism $A^* \to \mathrm{Trans}(Q) \ltimes \mathrm{Part}(Q)$ certifying exact interior-cut constant-offset agreement ($s \equiv_{\Pi_u} t \iff D(j) = D(0)$ for all $0 \le j \le |u|$). Along any periodic stretch $u^k$, $\Pi_{u^k}$ stabilises at its first fixed point in at most $|Q| - 1$ laps (tight, and separated from $\Theta(|Q|^2)$ pair-orbit periods). Net-weight equality $\Sigma_u$ is strictly coarser than $\Pi_u$ (missing cancelling interior disagreements even when exit states also match, e.g. canonical RLE1 `000001111001` on `001`) and $(f_u, \Sigma_u)$ is not a right congruence. Annotating an SLP $\mathcal{G}$ of height $H_{\mathcal{G}}$ with $(f_X, \Pi_X)$ finds all $k$ disagreement positions along a chain in $O(1 + k H_{\mathcal{G}})$ visited nodes ($O(1)$ skip when $k = 0$).
+2. **Exact RLE1 Stepwise-Agreement Partition Classification (Theorem 2):** On the 5 canonical first-letter entry phases $\{0=\mathrm{other/idle}, 1=(b,1), 2=(b,2), 3=(b,3), 4=\mathrm{pending}\}$, RLE1 reaches exactly $4$ nonempty partitions when $b \neq 1$ and $6$ when $b = 1$ (overlap $1$), giving exactly **$9$** reachable partitions (4 bits per piece, replacing $\binom{5}{2} = 10$ pair counters) whenever $1 \in A$ and $A \setminus \{1\} \neq \emptyset$. On the full $(3q + 2)$-state length transducer $\mathrm{RLE1}_A$, the exact global reachable partition count is $1$ if $A = \{1\}$, $3q + 2$ if $1 \notin A$, and $3q + 3$ if $1 \in A$ with $q \ge 2$ ($771$ for 256-byte alphabets, i.e., $10$ bits out of Bell number $B_{770}$).
+3. **Same-Topology Two-Loop Obstruction (Theorem 3):** For $U = a^4 b^4 e^4 f^4$, $V = c^4 d^4 e^4 f^4$, and any $B \in \{0, 1\}^k$, the text $T(B) = W(B)\# x^4 W(B)\$$ places both copies of $W(B)$ on one unbroken $16k$-edge forward LF-adjacency chain entered in $(\mathrm{pending}, \mathrm{idle})$. Two order-preserving byte assignments $(2,3,4,5,6,7)$ and $(2,3,4,6,7,8)$ share the **identical** suffix array, symbolic BWT, LF permutation, Rauzy-induction path, and comparable-pair state trajectory, yet the first collapses to a single universal affine-plus-potential law $8(D_1(j) - D_1(0)) = j + h(v_j) - h(v_0)$ (slope $\lambda = 1/8$, $O(1)$ block-cut space) while the second obeys $D_2(16j) - D_2(0) = 2j + \#_V(B[0..j))$ and forces $\ge k$ bits in the worst case across $B \in \{0, 1\}^k$.
+4. **Pre-Inversion RLE1 Cut Acquisition (Theorem 4):** Physical RLE1 count positions satisfy the exact recurrence $C_t \iff A_t \land \neg(C_{t-1} \lor C_{t-2} \lor C_{t-3} \lor C_{t-4})$, where $A_t = [T[t-4..t-1] \text{ constant}]$. Linking each candidate in $\mathcal{A} = \{t : A_t = 1\}$ (found via BWT backward search $I(x^4)$ plus four $\Psi$ steps) to the next candidate within distance $4$ yields disjoint paths whose greedy distance-$\ge 5$ acceptance recovers all count bytes (including count values $0$ and $1$). When $|\mathcal{A}|$ is large, marking only the $\le 2H$ run endpoints in $I(x^4)$ ($L \neq x$ and $I(x^4) \setminus I(x^5)$, reading each standalone follower count byte pre-inversion via $F[\Psi^4(r)]$) plus $m$ target cuts yields all $m$ exact decoded cut offsets in $O((r + H + m)\log^2 n)$ time and $O(r + H + m)$ words via marked-orbit coordinates, an $O(H)$ phase sweep, and a sorted merge.
+
+
+</div>
+<div class="record-standing" markdown="block">
+
+**Standing** `independently-proved`, `computational-evidence` (all five suites verified by `wfst_skip_monoid_and_rank_obstruction_check.py`), and `second-reader-checked` (independent second reading verified all proofs and witnesses, closed the pre-inversion $F[\Psi^4(r)]$ follower-byte step in Theorem 4(c)/Suite 5, and added canonical regressions).
+
+
+</div>
+</div>
+
+<h2 id="1-the-composable-stepwise-agreement-partition-monoid">1. The Composable Stepwise-Agreement Partition Monoid<a class="headerlink" href="#1-the-composable-stepwise-agreement-partition-monoid" title="Permanent link">&para;</a></h2>
+<p>In affine sampling across forward chains (cf. <code>weighted-transducer-affine-sampling.md</code>), two distinct operational costs must be separated: <strong>(i) representing and querying</strong> relative offsets once stretches are known, and <strong>(ii) discovering</strong> where along a chain two entering states <span class="arithmatex">\((s, t)\)</span> actually emit differing weights without scanning the entire chain byte by byte. The following theorem gives the exact finite monoid governing step-by-step disagreement discovery.</p>
+<h3 id="theorem-1-stepwise-agreement-partition-monoid-stabilisation-and-separations">Theorem 1 (Stepwise-Agreement Partition Monoid, Stabilisation, and Separations)<a class="headerlink" href="#theorem-1-stepwise-agreement-partition-monoid-stabilisation-and-separations" title="Permanent link">&para;</a></h3>
+<p><em>Standing: <code>independently-proved</code> and <code>second-reader-checked</code>; verified in Suites 1–2 of <code>wfst_skip_monoid_and_rank_obstruction_check.py</code>.</em></p>
+<p>Let <span class="arithmatex">\(\mathcal{T} = (Q, A, \delta, w)\)</span> be a deterministic additive-weight finite-state transducer. For <span class="arithmatex">\(u \in A^*\)</span>, let <span class="arithmatex">\(\Phi(u) = (f_u, \Pi_u) \in \mathrm{Trans}(Q) \times \mathrm{Part}(Q)\)</span>.</p>
+<ol>
+<li>
+<p><strong>(a) Exact monoid homomorphism.</strong> Equip <span class="arithmatex">\(\mathrm{Trans}(Q) \times \mathrm{Part}(Q)\)</span> with the operation</p>
+<div class="arithmatex">\[(f_1, \pi_1) \cdot (f_2, \pi_2) := \bigl(f_2 \circ f_1,\; \pi_1 \wedge f_1^{-1}(\pi_2)\bigr), \qquad \mathbf{1} := (\mathrm{id}_Q, \top_Q).\]</div>
+<p>This defines a finite monoid <span class="arithmatex">\(\mathrm{Trans}(Q) \ltimes \mathrm{Part}(Q)\)</span>, and <span class="arithmatex">\(\Phi : A^* \to \mathrm{Trans}(Q) \ltimes \mathrm{Part}(Q)\)</span> is a monoid homomorphism: <span class="arithmatex">\(\Phi(\varepsilon) = \mathbf{1}\)</span> and <span class="arithmatex">\(\Phi(uv) = \Phi(u) \cdot \Phi(v)\)</span> for all <span class="arithmatex">\(u, v \in A^*\)</span>.</p>
+</li>
+<li>
+<p><strong>(b) Exact interior-cut certification and rank-1 syntactic collapse.</strong> For every <span class="arithmatex">\(u \in A^*\)</span> and pair <span class="arithmatex">\((s, t) \in Q^2\)</span>:</p>
+<div class="arithmatex">\[s \equiv_{\Pi_u} t \iff \forall\, 0 \le j \le |u|,\quad w(t, u[0..j)) - w(s, u[0..j)) = 0.\]</div>
+<p>In particular, <span class="arithmatex">\(s \equiv_{\Pi_u} t\)</span> certifies zero relative drift at <strong>every interior cut</strong> of <span class="arithmatex">\(u\)</span>. Moreover, the kernel <span class="arithmatex">\(\ker(\Phi)\)</span> refines the skip-oracle syntactic congruence <span class="arithmatex">\(u \sim_{\mathrm{skip}} v \iff \forall\, x, y \in A^*,\; \Pi_{xuy} = \Pi_{xvy}\)</span>, and this refinement can be <strong>strict</strong> even for a weight-minimal transducer: any two rank-<span class="arithmatex">\(1\)</span> (synchronising) words <span class="arithmatex">\(u, v\)</span> with <span class="arithmatex">\(\Pi_u = \Pi_v\)</span> satisfy <span class="arithmatex">\(u \sim_{\mathrm{skip}} v\)</span> regardless of whether their constant exit states <span class="arithmatex">\(f_u(Q) = \{q_1\}\)</span> and <span class="arithmatex">\(f_v(Q) = \{q_2\}\)</span> coincide.</p>
+</li>
+<li>
+<p><strong>(c) Periodic stabilisation in at most <span class="arithmatex">\(|Q| - 1\)</span> laps (sharp, separating from <span class="arithmatex">\(\Theta(|Q|^2)\)</span> pair orbits).</strong> For any <span class="arithmatex">\(u \in A^+\)</span>, the sequence <span class="arithmatex">\(\top_Q = \Pi_{u^0} \ge \Pi_{u^1} \ge \Pi_{u^2} \ge \cdots\)</span> in <span class="arithmatex">\(\mathrm{Part}(Q)\)</span> satisfies:</p>
+<ul>
+<li>if <span class="arithmatex">\(\Pi_{u^{m+1}} = \Pi_{u^m}\)</span> for some <span class="arithmatex">\(m \ge 0\)</span>, then <span class="arithmatex">\(\Pi_{u^k} = \Pi_{u^m}\)</span> for all <span class="arithmatex">\(k \ge m\)</span>;</li>
+<li>the stabilisation index <span class="arithmatex">\(m^*(u) := \min\{m \ge 0 : \Pi_{u^{m+1}} = \Pi_{u^m}\}\)</span> obeys <span class="arithmatex">\(m^*(u) \le |Q| - 1\)</span>, computable in <span class="arithmatex">\(O(\log |Q|)\)</span> monoid squarings of <span class="arithmatex">\(\Phi(u)\)</span>.
+The bound <span class="arithmatex">\(m^*(u) \le |Q| - 1\)</span> is tight for every <span class="arithmatex">\(|Q| \ge 2\)</span>, yet <span class="arithmatex">\(m^*(u) \le |Q| - 1\)</span> strictly separates periodic disagreement-freedom from pair-orbit periodicity <span class="arithmatex">\(h = \mathrm{lcm}(h_s, h_t) = \lfloor |Q|/2 \rfloor \lceil |Q|/2 \rceil = \Theta(|Q|^2)\)</span>.</li>
+</ul>
+</li>
+<li>
+<p><strong>(d) Strict separation and non-composability of net-weight equality <span class="arithmatex">\(\Sigma_u\)</span>.</strong> For every <span class="arithmatex">\(u \in A^*\)</span>, <span class="arithmatex">\(\Pi_u \le \Sigma_u\)</span>, and:</p>
+<ul>
+<li><strong>Cancelling interior disagreements (even with matching exit states):</strong> <span class="arithmatex">\(\Pi_u &lt; \Sigma_u\)</span> can hold strictly: in RLE1 on <span class="arithmatex">\(u = 2^5\)</span>, <span class="arithmatex">\(\mathrm{idle} \equiv_{\Sigma_{2^5}} \mathrm{pending}\)</span> with common total weight <span class="arithmatex">\(6\)</span>, yet <span class="arithmatex">\(D(j) - D(0) = +1 \neq 0\)</span> at every interior cut <span class="arithmatex">\(j \in \{1, 2, 3, 4\}\)</span>. Even requiring <strong>equal net weight and equal exit state</strong> (<span class="arithmatex">\(w(s, u) = w(t, u)\)</span> and <span class="arithmatex">\(f_u(s) = f_u(t)\)</span>) fails to determine interior-cut offsets: in canonical bzip2 RLE1 on <code>000001111001</code> (encoding raw <code>0^4 1^4 0 1</code>), the factor <span class="arithmatex">\(u = 0\,0\,1\)</span> at zero-based offsets <span class="arithmatex">\(3\)</span> (entering <span class="arithmatex">\((0, 3)\)</span>) and <span class="arithmatex">\(9\)</span> (entering <span class="arithmatex">\(\mathrm{pending}\)</span>) emits step weights <span class="arithmatex">\((1, 0, 1)\)</span> versus <span class="arithmatex">\((0, 1, 1)\)</span> — equal net weight <span class="arithmatex">\(2\)</span> and identical exit state <span class="arithmatex">\((1, 1)\)</span> — yet <span class="arithmatex">\(D(1) - D(0) = -1 \neq 0\)</span> at interior cut <span class="arithmatex">\(j = 1\)</span>.</li>
+<li><strong>Failure of right composability:</strong> <span class="arithmatex">\((f_u, \Sigma_u)\)</span> is <strong>not</strong> a right congruence on <span class="arithmatex">\(A^*\)</span>; in RLE1 over <span class="arithmatex">\(\{2, 3, 4\}\)</span>, <span class="arithmatex">\(u_1 = 3\,2^4\,3\)</span> and <span class="arithmatex">\(u_2 = 3\,4^4\,3\)</span> share identical <span class="arithmatex">\(f_{u_1} = f_{u_2}\)</span> and identical <span class="arithmatex">\(\Sigma_{u_1} = \Sigma_{u_2}\)</span>, yet appending <span class="arithmatex">\(v = 3^3\,2\)</span> yields <span class="arithmatex">\(\Sigma_{u_1 v} \neq \Sigma_{u_2 v}\)</span>.</li>
+</ul>
+</li>
+<li>
+<p><strong>(e) Grammar-guided disagreement discovery cost.</strong> Let <span class="arithmatex">\(\mathcal{G}\)</span> be an SLP of size <span class="arithmatex">\(g\)</span> and height <span class="arithmatex">\(H_{\mathcal{G}}\)</span> generating a chain's shared word <span class="arithmatex">\(W\)</span>, with each node <span class="arithmatex">\(X\)</span> annotated by <span class="arithmatex">\((f_X, \Pi_X)\)</span> (costing <span class="arithmatex">\(O(|Q| \log |Q| + \log |\mathcal{P}(\mathcal{T})|)\)</span> bits per rule, where <span class="arithmatex">\(\mathcal{P}(\mathcal{T}) = \{\Pi_u : u \in A^*\}\)</span>). Top-down traversal descending into the children of <span class="arithmatex">\(X\)</span> iff <span class="arithmatex">\(s \not\equiv_{\Pi_X} t\)</span> (passing <span class="arithmatex">\((f_L(s), f_L(t))\)</span> to the right child) locates all <span class="arithmatex">\(k\)</span> marked (disagreement) positions of <span class="arithmatex">\(W\)</span> exactly in at most <span class="arithmatex">\(1\)</span> visited node when <span class="arithmatex">\(k = 0\)</span> and at most <span class="arithmatex">\(1 + 2 k H_{\mathcal{G}}\)</span> visited nodes when <span class="arithmatex">\(k \ge 1\)</span>.</p>
+</li>
+</ol>
+<p><em>Proof.</em>
+<strong>(a)</strong> For any <span class="arithmatex">\(f : Q \to Q\)</span>, pullback <span class="arithmatex">\(f^{-1}\)</span> preserves meets in <span class="arithmatex">\(\mathrm{Part}(Q)\)</span>: <span class="arithmatex">\(s \equiv_{f^{-1}(\pi_1 \wedge \pi_2)} t \iff f(s) \equiv_{\pi_1 \wedge \pi_2} f(t) \iff (f(s) \equiv_{\pi_1} f(t) \land f(s) \equiv_{\pi_2} f(t)) \iff s \equiv_{f^{-1}(\pi_1) \wedge f^{-1}(\pi_2)} t\)</span>, and <span class="arithmatex">\((f_2 \circ f_1)^{-1}(\pi) = f_1^{-1}(f_2^{-1}(\pi))\)</span>. Hence</p>
+<div class="arithmatex">\[((f_1, \pi_1) \cdot (f_2, \pi_2)) \cdot (f_3, \pi_3) = \bigl(f_3 \circ f_2 \circ f_1,\; (\pi_1 \wedge f_1^{-1}(\pi_2)) \wedge f_1^{-1}(f_2^{-1}(\pi_3))\bigr) = (f_1, \pi_1) \cdot ((f_2, \pi_2) \cdot (f_3, \pi_3)),\]</div>
+<p>so the product is associative with identity <span class="arithmatex">\((\mathrm{id}_Q, \top_Q)\)</span>. For any <span class="arithmatex">\(u, v \in A^*\)</span>, <span class="arithmatex">\(s \equiv_{\Pi_{uv}} t\)</span> iff <span class="arithmatex">\(s\)</span> and <span class="arithmatex">\(t\)</span> agree on every step of <span class="arithmatex">\(u\)</span> (i.e. <span class="arithmatex">\(s \equiv_{\Pi_u} t\)</span>) and their exit states <span class="arithmatex">\(f_u(s), f_u(t)\)</span> agree on every step of <span class="arithmatex">\(v\)</span> (i.e. <span class="arithmatex">\(f_u(s) \equiv_{\Pi_v} f_u(t)\)</span>, i.e. <span class="arithmatex">\(s \equiv_{f_u^{-1}(\Pi_v)} t\)</span>). Thus <span class="arithmatex">\(\Pi_{uv} = \Pi_u \wedge f_u^{-1}(\Pi_v)\)</span>, and <span class="arithmatex">\(f_{uv} = f_v \circ f_u\)</span>.</p>
+<p><strong>(b)</strong> Because <span class="arithmatex">\((G, +)\)</span> is a group, <span class="arithmatex">\(w(t, u[0..j)) - w(s, u[0..j)) = 0\)</span> holds for all <span class="arithmatex">\(0 \le j \le |u|\)</span> iff every consecutive difference <span class="arithmatex">\(w(\delta(t, u[0..j)), u[j]) - w(\delta(s, u[0..j)), u[j])\)</span> vanishes for <span class="arithmatex">\(0 \le j &lt; |u|\)</span>, which is the definition of <span class="arithmatex">\(s \equiv_{\Pi_u} t\)</span>. By (a), <span class="arithmatex">\(\Phi(u) = \Phi(v) \implies \Phi(xuy) = \Phi(xvy) \implies \Pi_{xuy} = \Pi_{xvy}\)</span>, so <span class="arithmatex">\(\ker(\Phi)\)</span> refines <span class="arithmatex">\(\sim_{\mathrm{skip}}\)</span>. For strictness: if <span class="arithmatex">\(f_u(Q) = \{q_1\}\)</span> and <span class="arithmatex">\(f_v(Q) = \{q_2\}\)</span> are both constant, then for every <span class="arithmatex">\(y \in A^*\)</span>, <span class="arithmatex">\(f_u^{-1}(\Pi_y) = \top_Q = f_v^{-1}(\Pi_y)\)</span>, so <span class="arithmatex">\(\Pi_{uy} = \Pi_u\)</span> and <span class="arithmatex">\(\Pi_{vy} = \Pi_v\)</span>; when <span class="arithmatex">\(\Pi_u = \Pi_v\)</span>, <span class="arithmatex">\(\Pi_{xuy} = \Pi_x \wedge f_x^{-1}(\Pi_{uy}) = \Pi_x \wedge f_x^{-1}(\Pi_{vy}) = \Pi_{xvy}\)</span> even if <span class="arithmatex">\(q_1 \neq q_2\)</span>. In weight-minimal <span class="arithmatex">\(\mathrm{RLE1}_{\{2,3\}}\)</span>, <span class="arithmatex">\(u = 2\,3\,2^4\)</span> (constant exit <span class="arithmatex">\(\mathrm{pending}\)</span>) and <span class="arithmatex">\(v = 2\,3\,2\,3\)</span> (constant exit <span class="arithmatex">\((3, 1)\)</span>) both satisfy <span class="arithmatex">\(\Pi_u = \Pi_v = \{\{\mathrm{pending}\}, Q_{\text{len}} \setminus \{\mathrm{pending}\}\}\)</span> and <span class="arithmatex">\(f_u \neq f_v\)</span>.</p>
+<p><strong>(c)</strong> By (a), <span class="arithmatex">\(\Pi_{u^{k+1}} = \Pi_{u \cdot u^k} = \Pi_u \wedge f_u^{-1}(\Pi_{u^k})\)</span> and also <span class="arithmatex">\(\Pi_{u^{k+1}} = \Pi_{u^k \cdot u} = \Pi_{u^k} \wedge f_u^{-k}(\Pi_u) \le \Pi_{u^k}\)</span>. Therefore <span class="arithmatex">\(\top_Q = \Pi_{u^0} \ge \Pi_{u^1} \ge \cdots\)</span> is descending. If <span class="arithmatex">\(\Pi_{u^{m+1}} = \Pi_{u^m}\)</span>, then</p>
+<div class="arithmatex">\[\Pi_{u^{m+2}} = \Pi_u \wedge f_u^{-1}(\Pi_{u^{m+1}}) = \Pi_u \wedge f_u^{-1}(\Pi_{u^m}) = \Pi_{u^{m+1}},\]</div>
+<p>and by induction <span class="arithmatex">\(\Pi_{u^k} = \Pi_{u^m}\)</span> for all <span class="arithmatex">\(k \ge m\)</span>. Each strict refinement <span class="arithmatex">\(\Pi_{u^{k+1}} &lt; \Pi_{u^k}\)</span> strictly increases the block count <span class="arithmatex">\(|\Pi_{u^k}|\)</span> by at least <span class="arithmatex">\(1\)</span>, from <span class="arithmatex">\(|\Pi_{u^0}| = 1\)</span> to at most <span class="arithmatex">\(|Q|\)</span>; hence at most <span class="arithmatex">\(|Q| - 1\)</span> strict refinements can occur, giving <span class="arithmatex">\(m^*(u) \le |Q| - 1\)</span>. Tightness for <span class="arithmatex">\(|Q| \ge 2\)</span> is achieved by the unary delay chain <span class="arithmatex">\(Q = \{0, \dots, |Q|-1\}\)</span> with <span class="arithmatex">\(\delta(i, a) = \min(i + 1, |Q|-1)\)</span> and <span class="arithmatex">\(w(i, a) = [i = |Q|-1]\)</span>, where <span class="arithmatex">\(\Pi_{a^k}\)</span> has <span class="arithmatex">\(k + 1\)</span> blocks for <span class="arithmatex">\(0 \le k \le |Q| - 1\)</span>. Separating <span class="arithmatex">\(m^*\)</span> from pair-orbit period <span class="arithmatex">\(h\)</span>: two disjoint cycles of coprime lengths <span class="arithmatex">\(a, b\)</span> (<span class="arithmatex">\(a + b = |Q|\)</span>) with <span class="arithmatex">\(w(i, x) = [i \in \{0, a\}]\)</span> have pair-orbit period <span class="arithmatex">\(h = ab = \Theta(|Q|^2)\)</span> for <span class="arithmatex">\((0, a)\)</span> while <span class="arithmatex">\(m^*(x) \le |Q| - 1 &lt; h\)</span>.</p>
+<p><strong>(d)</strong> Summing identical step weights yields identical totals, so <span class="arithmatex">\(\Pi_u \le \Sigma_u\)</span>. On <span class="arithmatex">\(u = 2^5\)</span> in RLE1: from <span class="arithmatex">\(\mathrm{idle}\)</span>, step weights are <span class="arithmatex">\((1, 1, 1, 1, 2)\)</span> (sum <span class="arithmatex">\(6\)</span>); from <span class="arithmatex">\(\mathrm{pending}\)</span>, step weights are <span class="arithmatex">\((2, 1, 1, 1, 1)\)</span> (sum <span class="arithmatex">\(6\)</span>). Thus <span class="arithmatex">\(D(j) - D(0) = +1\)</span> for <span class="arithmatex">\(j \in \{1, 2, 3, 4\}\)</span> and <span class="arithmatex">\(0\)</span> at <span class="arithmatex">\(j = 5\)</span>, proving <span class="arithmatex">\(\Pi_{2^5} &lt; \Sigma_{2^5}\)</span>. On <span class="arithmatex">\(u = 0\,0\,1\)</span> inside the canonical bzip2 RLE1 encoding <code>000001111001</code> of <code>0^4 1^4 0 1</code>, position <span class="arithmatex">\(3\)</span> enters in <span class="arithmatex">\((0, 3)\)</span> (step weights <span class="arithmatex">\((1, 0, 1)\)</span>, exit <span class="arithmatex">\((1, 1)\)</span>) while position <span class="arithmatex">\(9\)</span> enters in <span class="arithmatex">\(\mathrm{pending}\)</span> (step weights <span class="arithmatex">\((0, 1, 1)\)</span>, exit <span class="arithmatex">\((1, 1)\)</span>), so even equal total weight plus equal exit state leaves interior cut <span class="arithmatex">\(j = 1\)</span> shifted by <span class="arithmatex">\(-1\)</span>. For non-composability on <span class="arithmatex">\(A = \{2, 3, 4\}\)</span>: take <span class="arithmatex">\(u_1 = 3\,2^4\,3\)</span>, <span class="arithmatex">\(u_2 = 3\,4^4\,3\)</span>, and <span class="arithmatex">\(v = 3^3\,2\)</span>. On both <span class="arithmatex">\(u_1\)</span> and <span class="arithmatex">\(u_2\)</span>:</p>
+<ul>
+<li><span class="arithmatex">\(\mathrm{pending} \mapsto \mathrm{idle}\)</span> with total weight <span class="arithmatex">\(3 + 4 + 3 = 10\)</span>;</li>
+<li><span class="arithmatex">\((3, 3) \mapsto (3, 1)\)</span> with total weight <span class="arithmatex">\(1 + 2 + 3 + 1 = 7\)</span> on <span class="arithmatex">\(u_1\)</span> and <span class="arithmatex">\(1 + 4 + 3 + 1 = 9\)</span> on <span class="arithmatex">\(u_2\)</span>;</li>
+<li>
+<p>every other state in <span class="arithmatex">\(Q_{\text{len}}\)</span> maps to <span class="arithmatex">\(\mathrm{idle}\)</span> with total weight <span class="arithmatex">\(1 + 4 + 3 = 8\)</span>.
+Thus <span class="arithmatex">\(f_{u_1} = f_{u_2}\)</span> and <span class="arithmatex">\(\Sigma_{u_1} = \Sigma_{u_2} = \{\{(3, 3)\}, \{\mathrm{pending}\}, Q_{\text{len}} \setminus \{(3, 3), \mathrm{pending}\}\}\)</span>. On <span class="arithmatex">\(v = 3^3\,2\)</span>, <span class="arithmatex">\(\mathrm{idle}\)</span> emits weight <span class="arithmatex">\(4\)</span> while <span class="arithmatex">\((3, 1)\)</span> emits weight <span class="arithmatex">\(3 + 2 = 5\)</span>. Consequently:</p>
+</li>
+<li>
+<p>on <span class="arithmatex">\(u_1 v\)</span>: <span class="arithmatex">\((3, 3)\)</span> and <span class="arithmatex">\(\mathrm{idle}\)</span> both emit <span class="arithmatex">\(7 + 5 = 8 + 4 = 12\)</span>, while <span class="arithmatex">\(\mathrm{pending}\)</span> emits <span class="arithmatex">\(14\)</span> (merging <span class="arithmatex">\((3, 3)\)</span> with <span class="arithmatex">\(\mathrm{idle}\)</span>);</p>
+</li>
+<li>on <span class="arithmatex">\(u_2 v\)</span>: <span class="arithmatex">\((3, 3)\)</span> and <span class="arithmatex">\(\mathrm{pending}\)</span> both emit <span class="arithmatex">\(9 + 5 = 10 + 4 = 14\)</span>, while <span class="arithmatex">\(\mathrm{idle}\)</span> emits <span class="arithmatex">\(12\)</span> (merging <span class="arithmatex">\((3, 3)\)</span> with <span class="arithmatex">\(\mathrm{pending}\)</span>).
+Hence <span class="arithmatex">\(\Sigma_{u_1 v} \neq \Sigma_{u_2 v}\)</span>.</li>
+</ul>
+<p><strong>(e)</strong> By (b), <span class="arithmatex">\(s \equiv_{\Pi_X} t\)</span> iff the expansion of <span class="arithmatex">\(X\)</span> contains zero marked positions from entering pair <span class="arithmatex">\((s, t)\)</span>. Therefore the algorithm never skips a subtree containing a marked position (no false skips), and every visited internal node <span class="arithmatex">\(X\)</span> with <span class="arithmatex">\(s \not\equiv_{\Pi_X} t\)</span> contains at least one marked leaf in its subtree. When <span class="arithmatex">\(k = 0\)</span>, only the root is visited (<span class="arithmatex">\(1\)</span> node). When <span class="arithmatex">\(k \ge 1\)</span>, every marked leaf has at most <span class="arithmatex">\(H_{\mathcal{G}}\)</span> strict ancestors, so at most <span class="arithmatex">\(k H_{\mathcal{G}}\)</span> internal nodes are expanded; each expanded internal node adds at most <span class="arithmatex">\(2\)</span> child visits to the root visit, giving at most <span class="arithmatex">\(1 + 2 k H_{\mathcal{G}}\)</span> visited nodes in total. <span class="arithmatex">\(\square\)</span></p>
+<hr />
+<h2 id="2-exact-classification-of-rle1s-stepwise-agreement-partitions">2. Exact Classification of RLE1's Stepwise-Agreement Partitions<a class="headerlink" href="#2-exact-classification-of-rle1s-stepwise-agreement-partitions" title="Permanent link">&para;</a></h2>
+<p>Theorem 1(e) shows that annotating an SLP with <span class="arithmatex">\(\Pi_X\)</span> costs <span class="arithmatex">\(\lceil \log_2 |\mathcal{P}(\mathcal{T})| \rceil\)</span> bits per rule (given the exit map <span class="arithmatex">\(f_X\)</span>). For bzip2 RLE1, the reachable partition set collapses from the Bell number <span class="arithmatex">\(B_{|Q|}\)</span> to an exact small linear family — and reveals an unexpected structural role played by the <strong>invisible-count byte <code>1</code></strong> (whose count weight <span class="arithmatex">\(1\)</span> equals the literal weight <span class="arithmatex">\(1\)</span>, yet still resets the streak to <span class="arithmatex">\(\mathrm{idle}\)</span>).</p>
+<h3 id="theorem-2-exact-rle1-local-5-case-and-global-3q2-state-partition-counts">Theorem 2 (Exact RLE1 Local 5-Case and Global <span class="arithmatex">\((3q+2)\)</span>-State Partition Counts)<a class="headerlink" href="#theorem-2-exact-rle1-local-5-case-and-global-3q2-state-partition-counts" title="Permanent link">&para;</a></h3>
+<p><em>Standing: <code>independently-proved</code> and <code>second-reader-checked</code>; verified by exact BFS closure across 15 alphabets (including byte <code>0</code> and <span class="arithmatex">\(q = 5\)</span>) in Suite 3 of <code>wfst_skip_monoid_and_rank_obstruction_check.py</code>.</em></p>
+<p>Consider the <span class="arithmatex">\((3q + 2)\)</span>-state length transducer <span class="arithmatex">\(\mathrm{RLE1}_A\)</span> over a byte alphabet <span class="arithmatex">\(A \subseteq \{0, 1, \dots, 255\}\)</span> of size <span class="arithmatex">\(q = |A| \ge 1\)</span> (weight-minimal iff <span class="arithmatex">\(A \neq \{1\}\)</span>; for <span class="arithmatex">\(A = \{1\}\)</span> all transitions emit weight <span class="arithmatex">\(1\)</span> and the minimal quotient has <span class="arithmatex">\(1\)</span> state, yielding <span class="arithmatex">\(|\mathcal{P}_{\mathrm{glob}}| = 1\)</span> in either model).</p>
+<ol>
+<li>
+<p><strong>(a) Non-matching-byte collapse.</strong> For every nonempty word <span class="arithmatex">\(u = b u' \in A^+\)</span> with first letter <span class="arithmatex">\(b \in A\)</span>, all <span class="arithmatex">\(3(q - 1)\)</span> states <span class="arithmatex">\((c, k)\)</span> (<span class="arithmatex">\(c \in A \setminus \{b\}\)</span>, <span class="arithmatex">\(k \in \{1, 2, 3\}\)</span>) lie in the <strong>same block of <span class="arithmatex">\(\Pi_u\)</span> as <span class="arithmatex">\(\mathrm{idle}\)</span></strong>. Thus <span class="arithmatex">\(\Pi_u\)</span> is completely determined by <span class="arithmatex">\(b\)</span> and its restriction <span class="arithmatex">\(\Pi_u^{\mathrm{loc}}\)</span> to the <span class="arithmatex">\(5\)</span> canonical local entry phases <span class="arithmatex">\(\{0 = \mathrm{other/idle},\; 1 = (b, 1),\; 2 = (b, 2),\; 3 = (b, 3),\; 4 = \mathrm{pending}\}\)</span>.</p>
+</li>
+<li>
+<p><strong>(b) Local 5-case classification (exact count <span class="arithmatex">\(9\)</span>).</strong> Assume <span class="arithmatex">\(A \setminus \{1\} \neq \emptyset\)</span>.</p>
+<ul>
+<li>For every fixed first byte <span class="arithmatex">\(b \neq 1\)</span>, the set of reachable local partitions <span class="arithmatex">\(\Pi_u^{\mathrm{loc}}\)</span> over <span class="arithmatex">\(u \in b A^*\)</span> has size <strong>exactly <span class="arithmatex">\(4\)</span></strong>:</li>
+</ul>
+<p>$<span class="arithmatex">\(\{0123 \mid 4\},\quad \{012 \mid 3 \mid 4\},\quad \{01 \mid 2 \mid 3 \mid 4\},\quad \{0 \mid 1 \mid 2 \mid 3 \mid 4\},\)</span>$</p>
+<p>witnessed by <span class="arithmatex">\(b, b^2, b^3, b^4\)</span> (or <span class="arithmatex">\(b, bc, b^2c, b^3c\)</span> for any <span class="arithmatex">\(c \neq 1\)</span>).</p>
+<ul>
+<li>For first byte <span class="arithmatex">\(b = 1\)</span> (when <span class="arithmatex">\(1 \in A\)</span>), the set of reachable local partitions over <span class="arithmatex">\(u \in 1 A^*\)</span> has size <strong>exactly <span class="arithmatex">\(6\)</span></strong>: the trivial partition <span class="arithmatex">\(\{01234\}\)</span> (witness <span class="arithmatex">\(1^m\)</span>) together with the five <span class="arithmatex">\(2\)</span>-block singleton splits <span class="arithmatex">\(\{r \mid \{0,1,2,3,4\} \setminus \{r\}\}\)</span> for <span class="arithmatex">\(r \in \{0, 1, 2, 3, 4\}\)</span> (witnessed by <span class="arithmatex">\(1^m c\)</span> with <span class="arithmatex">\(c \neq 1\)</span> and <span class="arithmatex">\(r = (4 - m) \bmod 5\)</span>, i.e. <span class="arithmatex">\(1^4 c, 1^3 c, 1^2 c, 1 c, 1^5 c\)</span>).</li>
+<li>These two families share exactly one partition (<span class="arithmatex">\(\{0123 \mid 4\}\)</span>). Hence the union over all nonempty words <span class="arithmatex">\(u \in A^+\)</span> has cardinality</li>
+</ul>
+<p>$<span class="arithmatex">\(|\mathcal{P}_{\mathrm{loc}}(\mathrm{RLE1}_A)| = \begin{cases} 1, &amp; A = \{1\}, \\ 4, &amp; 1 \notin A\text{ (5 including }\varepsilon\text{)}, \\ 4 + 6 - 1 = \mathbf{9}, &amp; 1 \in A\text{ and } A \setminus \{1\} \neq \emptyset. \end{cases}\)</span>$</p>
+</li>
+</ol>
+<p>Thus storing <span class="arithmatex">\(\Pi_u^{\mathrm{loc}}\)</span> needs <strong>4 bits</strong> per piece (out of <span class="arithmatex">\(B_5 = 52\)</span> set partitions of <span class="arithmatex">\(5\)</span> elements), replacing <span class="arithmatex">\(\binom{5}{2} = 10\)</span> pair-disagreement counters with zero loss of skip-discovery exactness.</p>
+<ol start="3">
+<li>
+<p><strong>(c) Global <span class="arithmatex">\((3q + 2)\)</span>-state closed form.</strong> Over all <span class="arithmatex">\(u \in A^*\)</span> (including <span class="arithmatex">\(\varepsilon\)</span>), the global reachable partition set <span class="arithmatex">\(\mathcal{P}_{\mathrm{glob}}(\mathrm{RLE1}_A) = \{\Pi_u : u \in A^*\} \subseteq \mathrm{Part}(Q_{\text{len}})\)</span> has exact cardinality</p>
+<div class="arithmatex">\[|\mathcal{P}_{\mathrm{glob}}(\mathrm{RLE1}_A)| = \begin{cases} 1, &amp; A = \{1\}, \\ 3q + 2, &amp; 1 \notin A,\ q \ge 1, \\ 3q + 3, &amp; 1 \in A,\ q \ge 2. \end{cases}\]</div>
+<p>For the full 256-byte alphabet (<span class="arithmatex">\(q = 256\)</span>, <span class="arithmatex">\(1 \in A\)</span>), <span class="arithmatex">\(|\mathcal{P}_{\mathrm{glob}}(\mathrm{RLE1}_{256})| = 771\)</span> (<span class="arithmatex">\(10\)</span> bits globally).</p>
+</li>
+</ol>
+<p><em>Proof.</em>
+<strong>(a)</strong> On the first byte <span class="arithmatex">\(b\)</span>, both <span class="arithmatex">\(\mathrm{idle}\)</span> and every state <span class="arithmatex">\((c, k)\)</span> with <span class="arithmatex">\(c \neq b\)</span> emit weight <span class="arithmatex">\(1\)</span> and transition to the identical state <span class="arithmatex">\((b, 1)\)</span>. By Theorem 1(a), they remain in the same block of <span class="arithmatex">\(\Pi_u\)</span> for every continuation <span class="arithmatex">\(u'\)</span>.</p>
+<p><strong>(b)</strong> First suppose <span class="arithmatex">\(b \neq 1\)</span>. On byte <span class="arithmatex">\(0\)</span> (value <span class="arithmatex">\(b \neq 1\)</span>), phase <span class="arithmatex">\(4\)</span> (<span class="arithmatex">\(\mathrm{pending}\)</span>) emits <span class="arithmatex">\(b \neq 1\)</span> while phases <span class="arithmatex">\(\{0, 1, 2, 3\}\)</span> emit <span class="arithmatex">\(1\)</span>, so <span class="arithmatex">\(\{4\}\)</span> splits immediately from <span class="arithmatex">\(\{0, 1, 2, 3\}\)</span> and moves to <span class="arithmatex">\(\mathrm{idle}\)</span>, while <span class="arithmatex">\(0, 1, 2, 3\)</span> move to <span class="arithmatex">\((b, 1), (b, 2), (b, 3), \mathrm{pending}\)</span> respectively. Write <span class="arithmatex">\(u = b^m v\)</span> where <span class="arithmatex">\(m \ge 1\)</span> is maximal (<span class="arithmatex">\(v = \varepsilon\)</span> or <span class="arithmatex">\(v\)</span> begins with <span class="arithmatex">\(c \neq b\)</span>).</p>
+<ul>
+<li>On each subsequent <span class="arithmatex">\(b\)</span> at step <span class="arithmatex">\(j \in \{1, \dots, \min(m - 1, 3)\}\)</span>, phase <span class="arithmatex">\(4 - j\)</span> is uniquely in <span class="arithmatex">\(\mathrm{pending}\)</span>, emits <span class="arithmatex">\(b \neq 1\)</span> (splitting as a singleton!), and resets to <span class="arithmatex">\(\mathrm{idle}\)</span>, while all smaller phases <span class="arithmatex">\(\{0, \dots, 3 - j\}\)</span> emit <span class="arithmatex">\(1\)</span> and advance their <span class="arithmatex">\(b\)</span>-streak by <span class="arithmatex">\(1\)</span>.</li>
+<li>If <span class="arithmatex">\(m \ge 4\)</span>: after <span class="arithmatex">\(b^4\)</span>, phases <span class="arithmatex">\(4, 3, 2, 1\)</span> have each split at distinct steps <span class="arithmatex">\(0, 1, 2, 3\)</span>, leaving the discrete partition <span class="arithmatex">\(\{0 \mid 1 \mid 2 \mid 3 \mid 4\}\)</span>.</li>
+<li>
+<p>If <span class="arithmatex">\(1 \le m \le 3\)</span>: after <span class="arithmatex">\(b^m\)</span>, phases <span class="arithmatex">\(\{4, \dots, 5 - m\}\)</span> are already singletons, while the unsplit block <span class="arithmatex">\(B_m = \{0, \dots, 4 - m\}\)</span> sits at states <span class="arithmatex">\(\{(b, m), \dots, (b, 3), \mathrm{pending}\}\)</span> with phase <span class="arithmatex">\(4 - m\)</span> uniquely in <span class="arithmatex">\(\mathrm{pending}\)</span>.</p>
+<ul>
+<li>If <span class="arithmatex">\(v = \varepsilon\)</span>, no further step occurs, giving the <span class="arithmatex">\((m + 1)\)</span>-block partition <span class="arithmatex">\(\{0 \dots 4 - m \mid 5 - m \mid \dots \mid 4\}\)</span> (note for <span class="arithmatex">\(m = 1\)</span>, <span class="arithmatex">\(\{0123 \mid 4\}\)</span>; for <span class="arithmatex">\(m = 2\)</span>, <span class="arithmatex">\(\{012 \mid 3 \mid 4\}\)</span>; for <span class="arithmatex">\(m = 3\)</span>, <span class="arithmatex">\(\{01 \mid 2 \mid 3 \mid 4\}\)</span>).</li>
+<li>If <span class="arithmatex">\(v\)</span> begins with <span class="arithmatex">\(c \neq b\)</span>: on byte <span class="arithmatex">\(c\)</span>, every state in <span class="arithmatex">\(B_m \setminus \{4 - m\}\)</span> emits <span class="arithmatex">\(1\)</span> and <strong>merges into the single state <span class="arithmatex">\((c, 1)\)</span></strong>! Meanwhile, phase <span class="arithmatex">\(4 - m\)</span> (in <span class="arithmatex">\(\mathrm{pending}\)</span>) emits <span class="arithmatex">\(c\)</span> and moves to <span class="arithmatex">\(\mathrm{idle}\)</span>.</li>
+<li>If <span class="arithmatex">\(c \neq 1\)</span>, phase <span class="arithmatex">\(4 - m\)</span> splits immediately at byte <span class="arithmatex">\(c\)</span>, yielding <span class="arithmatex">\(\{0 \dots 3 - m \mid 4 - m \mid \dots \mid 4\}\)</span>; since the remaining block <span class="arithmatex">\(B_m \setminus \{4 - m\}\)</span> has merged into <span class="arithmatex">\((c, 1)\)</span>, no suffix of <span class="arithmatex">\(v\)</span> can split it further.</li>
+<li>If <span class="arithmatex">\(c = 1\)</span>, phase <span class="arithmatex">\(4 - m\)</span> emits <span class="arithmatex">\(1\)</span> (no split at byte <span class="arithmatex">\(c\)</span>) and sits at <span class="arithmatex">\(\mathrm{idle}\)</span> while <span class="arithmatex">\(B_m \setminus \{4 - m\}\)</span> sits merged at <span class="arithmatex">\((1, 1)\)</span>. Hence no future suffix can ever split inside <span class="arithmatex">\(B_m \setminus \{4 - m\}\)</span>; it can at most split the singleton <span class="arithmatex">\(\{4 - m\}\)</span> from <span class="arithmatex">\(B_m \setminus \{4 - m\}\)</span>, giving either the same partition <span class="arithmatex">\(\{0 \dots 4 - m \mid \dots \mid 4\}\)</span> (if <span class="arithmatex">\(v \in 1^+\)</span>) or <span class="arithmatex">\(\{0 \dots 3 - m \mid 4 - m \mid \dots \mid 4\}\)</span> (e.g. if <span class="arithmatex">\(v = 1^3 d\)</span> with <span class="arithmatex">\(d \neq 1\)</span>).
+In every subcase, <span class="arithmatex">\(\Pi_u^{\mathrm{loc}}\)</span> is one of the <span class="arithmatex">\(4\)</span> listed partitions, and all <span class="arithmatex">\(4\)</span> are realised by <span class="arithmatex">\(b, b^2, b^3, b^4\)</span>.</li>
+</ul>
+</li>
+</ul>
+<p>Next suppose <span class="arithmatex">\(b = 1\)</span>. On any prefix <span class="arithmatex">\(1^m\)</span> (<span class="arithmatex">\(m \ge 1\)</span>), every state in <span class="arithmatex">\(\{0, 1, 2, 3, 4\}\)</span> emits weight <span class="arithmatex">\(1\)</span> (since count byte <span class="arithmatex">\(1\)</span> emits weight <span class="arithmatex">\(1\)</span>!), so <span class="arithmatex">\(\Pi_{1^m}^{\mathrm{loc}} = \{01234\}\)</span>, while phase <span class="arithmatex">\(k \in \{0, 1, 2, 3, 4\}\)</span> moves cyclically to phase <span class="arithmatex">\((k + m) \bmod 5\)</span> (identifying <span class="arithmatex">\(0 \leftrightarrow \mathrm{idle}, 1..3 \leftrightarrow (1, 1..3), 4 \leftrightarrow \mathrm{pending}\)</span>). When the first byte <span class="arithmatex">\(c \neq 1\)</span> appears at index <span class="arithmatex">\(m\)</span> (<span class="arithmatex">\(u = 1^m c v\)</span>), <strong>exactly one</strong> phase <span class="arithmatex">\(r = (4 - m) \bmod 5\)</span> is in <span class="arithmatex">\(\mathrm{pending}\)</span>; on byte <span class="arithmatex">\(c \neq 1\)</span>, phase <span class="arithmatex">\(r\)</span> emits <span class="arithmatex">\(c \neq 1\)</span> and moves to <span class="arithmatex">\(\mathrm{idle}\)</span>, while all four remaining phases emit <span class="arithmatex">\(1\)</span> and <strong>merge into the single state <span class="arithmatex">\((c, 1)\)</span></strong>! Hence no further suffix <span class="arithmatex">\(v\)</span> can split those four phases, so <span class="arithmatex">\(\Pi_u^{\mathrm{loc}} = \{r \mid \{0,1,2,3,4\} \setminus \{r\}\}\)</span>. Letting <span class="arithmatex">\(m = 1, 2, 3, 4, 5\)</span> achieves all <span class="arithmatex">\(5\)</span> values of <span class="arithmatex">\(r \in \{0, 1, 2, 3, 4\}\)</span>, plus <span class="arithmatex">\(\{01234\}\)</span> for <span class="arithmatex">\(u = 1^m\)</span>, giving <span class="arithmatex">\(6\)</span> partitions. Only <span class="arithmatex">\(\{0123 \mid 4\}\)</span> (<span class="arithmatex">\(r = 4\)</span>) appears in both families, yielding <span class="arithmatex">\(4 + 6 - 1 = 9\)</span> when <span class="arithmatex">\(1 \in A\)</span> and <span class="arithmatex">\(A \setminus \{1\} \neq \emptyset\)</span>.</p>
+<p><strong>(c)</strong> Lifting from local to global partitions via (a):</p>
+<ul>
+<li><span class="arithmatex">\(\top_{Q_{\text{len}}}\)</span> is <span class="arithmatex">\(1\)</span> global partition (realised by <span class="arithmatex">\(\varepsilon\)</span>, and by <span class="arithmatex">\(1^m\)</span> if <span class="arithmatex">\(1 \in A\)</span>).</li>
+<li><span class="arithmatex">\(\{0123 \mid 4\}\)</span> lifts to <span class="arithmatex">\(\{\{\mathrm{pending}\}, Q_{\text{len}} \setminus \{\mathrm{pending}\}\}\)</span>, which is independent of <span class="arithmatex">\(b\)</span> (<span class="arithmatex">\(1\)</span> shared global partition whenever <span class="arithmatex">\(A \setminus \{1\} \neq \emptyset\)</span>).</li>
+<li>Each <span class="arithmatex">\(b \in A \setminus \{1\}\)</span> contributes <span class="arithmatex">\(3\)</span> distinct <span class="arithmatex">\(b\)</span>-specific global partitions, namely splitting <span class="arithmatex">\(\{\mathrm{pending}\}\)</span> together with <span class="arithmatex">\(\{(b, 3)\}\)</span>, <span class="arithmatex">\(\{(b, 2)\}, \{(b, 3)\}\)</span>, or <span class="arithmatex">\(\{(b, 1)\}, \{(b, 2)\}, \{(b, 3)\}\)</span>: <span class="arithmatex">\(3 |A \setminus \{1\}|\)</span> global partitions.</li>
+<li>When <span class="arithmatex">\(1 \in A\)</span> and <span class="arithmatex">\(A \setminus \{1\} \neq \emptyset\)</span>, <span class="arithmatex">\(b = 1\)</span> contributes <span class="arithmatex">\(4\)</span> distinct <span class="arithmatex">\(1\)</span>-specific global partitions (<span class="arithmatex">\(r = 3, 2, 1, 0\)</span>, i.e. splitting <span class="arithmatex">\(\{(1,3)\}\)</span>, <span class="arithmatex">\(\{(1,2)\}\)</span>, <span class="arithmatex">\(\{(1,1)\}\)</span>, or <span class="arithmatex">\(\{\mathrm{pending}, (1,1), (1,2), (1,3)\}\)</span> from the rest; note <span class="arithmatex">\(r = 0\)</span> puts <span class="arithmatex">\(\mathrm{idle}\)</span> and all <span class="arithmatex">\((c, k)\)</span> with <span class="arithmatex">\(c \neq 1\)</span> in the complement block because all of them reach <span class="arithmatex">\(\mathrm{pending}\)</span> after <span class="arithmatex">\(1^4\)</span>!).
+Summing: <span class="arithmatex">\(1\)</span> if <span class="arithmatex">\(A = \{1\}\)</span>; <span class="arithmatex">\(1 + 1 + 3q = 3q + 2\)</span> if <span class="arithmatex">\(1 \notin A\)</span>; and <span class="arithmatex">\(1 + 1 + 3(q - 1) + 4 = 3q + 3\)</span> if <span class="arithmatex">\(1 \in A\)</span> with <span class="arithmatex">\(q \ge 2\)</span>. <span class="arithmatex">\(\square\)</span></li>
+</ul>
+<hr />
+<h2 id="3-same-topology-two-loop-obstruction-in-rle1">3. Same-Topology Two-Loop Obstruction in RLE1<a class="headerlink" href="#3-same-topology-two-loop-obstruction-in-rle1" title="Permanent link">&para;</a></h2>
+<p>Does the BWT / LF / Rauzy-induction topology — or even the strongly connected component structure of the comparable-pair graph — determine whether a multi-stretch chain admits an affine representation? The following theorem answers <strong>no</strong> in the strongest possible sense, inside RLE1 itself.</p>
+<h3 id="theorem-3-topological-non-determinism-of-affine-collapsibility-and-prefix-rank-lower-bound">Theorem 3 (Topological Non-Determinism of Affine Collapsibility and Prefix-Rank Lower Bound)<a class="headerlink" href="#theorem-3-topological-non-determinism-of-affine-collapsibility-and-prefix-rank-lower-bound" title="Permanent link">&para;</a></h3>
+<p><em>Standing: <code>independently-proved</code> and <code>second-reader-checked</code>; verified exhaustively over all <span class="arithmatex">\(2^k\)</span> binary strings for <span class="arithmatex">\(k = 1 \dots 6\)</span> plus seeded strings up to <span class="arithmatex">\(k = 32\)</span> (<span class="arithmatex">\(146\)</span> instances, <span class="arithmatex">\(16{,}306\)</span> interior cuts) and canonical <span class="arithmatex">\(T(B)0\$\)</span> completion (<span class="arithmatex">\(k = 1 \dots 4\)</span>) in Suite 4 of <code>wfst_skip_monoid_and_rank_obstruction_check.py</code>.</em></p>
+<p>Let <span class="arithmatex">\(a &lt; b &lt; c &lt; d &lt; e &lt; f\)</span> be six distinct letters, and define two 16-byte RLE1 loop words:</p>
+<div class="arithmatex">\[U = a^4 b^4 e^4 f^4, \qquad V = c^4 d^4 e^4 f^4.\]</div>
+<p>For any binary string <span class="arithmatex">\(B = (B_0, \dots, B_{k-1}) \in \{0, 1\}^k\)</span> (<span class="arithmatex">\(k \ge 1\)</span>), set <span class="arithmatex">\(W(B) = \prod_{i=0}^{k-1} (V \text{ if } B_i = 1 \text{ else } U)\)</span> (length <span class="arithmatex">\(m = 16k\)</span>), and embed <span class="arithmatex">\(W(B)\)</span> in the single text</p>
+<div class="arithmatex">\[T(B) = W(B)\; \#\; x^4\; W(B)\; \$, \qquad \$ &lt; \# &lt; a &lt; b &lt; c &lt; d &lt; e &lt; f &lt; x.\]</div>
+<p>Compare two strictly order-preserving byte realisations (both with <span class="arithmatex">\(\# = 1\)</span>, <span class="arithmatex">\(x = 9\)</span>, and unique least endmarker <span class="arithmatex">\(\$\)</span>):</p>
+<ul>
+<li><strong>Realisation 1 (uniform-mean):</strong> <span class="arithmatex">\((a, b, c, d, e, f) = (2, 3, 4, 5, 6, 7)\)</span>;</li>
+<li><strong>Realisation 2 (split-mean):</strong> <span class="arithmatex">\((a, b, c, d, e, f) = (2, 3, 4, 6, 7, 8)\)</span>.</li>
+</ul>
+<p>Then for every <span class="arithmatex">\(k \ge 1\)</span> and every <span class="arithmatex">\(B \in \{0, 1\}^k\)</span>:</p>
+<ol>
+<li>
+<p><strong>(a) Identical BWT, LF, and pair-state topology.</strong> Both realisations <span class="arithmatex">\(T_1(B)\)</span> and <span class="arithmatex">\(T_2(B)\)</span> have the <strong>identical</strong> suffix array <span class="arithmatex">\(\mathrm{SA}\)</span>, symbolic BWT, LF permutation, Rauzy-induction path, and symbolic comparable-pair state trajectory. Moreover, the two copies of <span class="arithmatex">\(W(B)\)</span> (at text offsets <span class="arithmatex">\(p_0 = 16k + 5\)</span> and <span class="arithmatex">\(q_0 = 0\)</span>) satisfy <span class="arithmatex">\(\mathrm{rank}[q_0 + j] = \mathrm{rank}[p_0 + j] + 1\)</span> for every <span class="arithmatex">\(0 \le j \le 16k\)</span>, forming a <strong>single unbroken <span class="arithmatex">\(16k\)</span>-edge forward LF-adjacency chain</strong> entered in comparable pair <span class="arithmatex">\((\mathrm{pending}, \mathrm{idle})\)</span>.</p>
+</li>
+<li>
+<p><strong>(b) Uniform affine-plus-potential collapse in Realisation 1.</strong> There exists a single universal bounded integer potential <span class="arithmatex">\(h\)</span> on the <span class="arithmatex">\(25\)</span> realised symbolic pair states (independent of <span class="arithmatex">\(k\)</span> and <span class="arithmatex">\(B\)</span>, with range <span class="arithmatex">\(-44 \dots 3\)</span>) such that <strong>every interior cut</strong> <span class="arithmatex">\(0 \le j \le 16k\)</span> satisfies</p>
+<div class="arithmatex">\[D_1(j) - D_1(0) = \frac{1}{8}\, j + \frac{h(v_j) - h(v_0)}{8},\]</div>
+<p>and every block boundary <span class="arithmatex">\(j = 16i\)</span> (<span class="arithmatex">\(0 \le i \le k\)</span>) satisfies <span class="arithmatex">\(D_1(16i) - D_1(0) = 2i\)</span> (requiring <strong><span class="arithmatex">\(O(1)\)</span> space and <span class="arithmatex">\(O(1)\)</span> arithmetic</strong> for all <span class="arithmatex">\(2^k\)</span> choices of <span class="arithmatex">\(B\)</span> simultaneously!).</p>
+</li>
+<li>
+<p><strong>(c) Prefix-rank identity and <span class="arithmatex">\(\ge k\)</span>-bit lower bound in Realisation 2.</strong> At every block boundary <span class="arithmatex">\(j = 16i\)</span> (<span class="arithmatex">\(0 \le i \le k\)</span>),</p>
+<div class="arithmatex">\[D_2(16i) - D_2(0) = 2i + \#_V(B[0..i)),\]</div>
+<p>where <span class="arithmatex">\(\#_V(B[0..i)) = \sum_{t=0}^{i-1} B_t\)</span> is the prefix rank of <span class="arithmatex">\(V\)</span>-blocks in <span class="arithmatex">\(B\)</span>. Consequently:</p>
+<ul>
+<li>the map <span class="arithmatex">\(B \mapsto \bigl(D_2(16i) - D_2(0)\bigr)_{i=0}^k\)</span> is <strong>injective</strong> on <span class="arithmatex">\(\{0, 1\}^k\)</span>, so any data structure answering block-cut relative offsets on <span class="arithmatex">\(T_2(B)\)</span> must use at least <strong><span class="arithmatex">\(k\)</span> bits</strong> in the worst case across <span class="arithmatex">\(B \in \{0, 1\}^k\)</span>;</li>
+<li>no single affine record with bounded period table can cover an aperiodic/incompressible <span class="arithmatex">\(B \in \{0, 1\}^k\)</span>, even though <span class="arithmatex">\(U\)</span> and <span class="arithmatex">\(V\)</span> have identical length <span class="arithmatex">\(16\)</span>, return to the same comparable-pair class, and share the exact topology of Realisation 1.</li>
+</ul>
+</li>
+</ol>
+<p><em>Proof.</em>
+<strong>(a)</strong> Both byte mappings are strictly increasing on <span class="arithmatex">\(\{\#, a, b, c, d, e, f, x\}\)</span> (and all bytes are positive, strictly above the empty endmarker <span class="arithmatex">\(\$\)</span>), so lexicographic suffix comparisons are identical; hence <span class="arithmatex">\(\mathrm{SA}\)</span>, symbolic BWT, LF, and Rauzy paths coincide identically. Because RLE1 state transitions depend only on byte equality (not byte magnitudes), the symbolic state sequences also coincide. To verify unbroken adjacency at every <span class="arithmatex">\(0 \le j \le m\)</span>: suffix <span class="arithmatex">\(S_p = T[p_0 + j..] = W(B)[j..]\$\)</span> and suffix <span class="arithmatex">\(S_q = T[q_0 + j..] = W(B)[j..] \# x^4 W(B)\$\)</span> agree on <span class="arithmatex">\(W(B)[j..]\)</span> (length <span class="arithmatex">\(m - j\)</span>) and differ at offset <span class="arithmatex">\(m - j\)</span> where <span class="arithmatex">\(\$ &lt; \#\)</span>. Any third suffix <span class="arithmatex">\(S_r\)</span> with <span class="arithmatex">\(S_p &lt; S_r &lt; S_q\)</span> would have to start with <span class="arithmatex">\(W(B)[j..]\)</span> and carry a character <span class="arithmatex">\(c\)</span> at offset <span class="arithmatex">\(m - j\)</span> with <span class="arithmatex">\(\$ \le c \le \#\)</span>, forcing <span class="arithmatex">\(c \in \{\$, \#\}\)</span>. Because <span class="arithmatex">\(\$\)</span> occurs only at the end of <span class="arithmatex">\(S_p\)</span> and <span class="arithmatex">\(\#\)</span> occurs only at offset <span class="arithmatex">\(m - j\)</span> of <span class="arithmatex">\(S_q\)</span>, no such <span class="arithmatex">\(S_r\)</span> exists. Thus <span class="arithmatex">\(\mathrm{rank}[q_0 + j] = \mathrm{rank}[p_0 + j] + 1\)</span> for all <span class="arithmatex">\(0 \le j \le m\)</span>. At <span class="arithmatex">\(j = 0\)</span>, copy <span class="arithmatex">\(q_0 = 0\)</span> enters in <span class="arithmatex">\(\mathrm{idle}\)</span> and copy <span class="arithmatex">\(p_0 = m + 5\)</span> (immediately after <span class="arithmatex">\(\# x^4\)</span>) enters in <span class="arithmatex">\(\mathrm{pending}\)</span>.</p>
+<p><strong>(b)–(c)</strong> Trace any block <span class="arithmatex">\(U = a^4 b^4 e^4 f^4\)</span> from <span class="arithmatex">\((\mathrm{pending}, \mathrm{not\text{-}pending})\)</span> where <span class="arithmatex">\(\mathrm{not\text{-}pending} \in \{\mathrm{idle}, (f, 3)\}\)</span> (note <span class="arithmatex">\(f \notin \{a, c\}\)</span>, so <span class="arithmatex">\((f, 3)\)</span> behaves identically to <span class="arithmatex">\(\mathrm{idle}\)</span> on <span class="arithmatex">\(U\)</span> and <span class="arithmatex">\(V\)</span>):</p>
+<ul>
+<li>Track <span class="arithmatex">\(q\)</span> (<span class="arithmatex">\(\mathrm{not\text{-}pending}\)</span>): reads <span class="arithmatex">\(a^4\)</span> (4 literals <span class="arithmatex">\(\to \mathrm{pending}\)</span>), <span class="arithmatex">\(b\)</span> (count <span class="arithmatex">\(b \to \mathrm{idle}\)</span>), <span class="arithmatex">\(b^3\)</span> (3 literals), <span class="arithmatex">\(e^4\)</span> (4 literals <span class="arithmatex">\(\to \mathrm{pending}\)</span>), <span class="arithmatex">\(f\)</span> (count <span class="arithmatex">\(f \to \mathrm{idle}\)</span>), <span class="arithmatex">\(f^3\)</span> (3 literals <span class="arithmatex">\(\to (f, 3)\)</span>). Total weight: <span class="arithmatex">\(14 + b + f\)</span>, exiting <span class="arithmatex">\((f, 3)\)</span>.</li>
+<li>
+<p>Track <span class="arithmatex">\(p\)</span> (<span class="arithmatex">\(\mathrm{pending}\)</span>): reads <span class="arithmatex">\(a\)</span> (count <span class="arithmatex">\(a \to \mathrm{idle}\)</span>), <span class="arithmatex">\(a^3\)</span> (3 literals), <span class="arithmatex">\(b^4\)</span> (4 literals <span class="arithmatex">\(\to \mathrm{pending}\)</span>), <span class="arithmatex">\(e\)</span> (count <span class="arithmatex">\(e \to \mathrm{idle}\)</span>), <span class="arithmatex">\(e^3\)</span> (3 literals), <span class="arithmatex">\(f^4\)</span> (4 literals <span class="arithmatex">\(\to \mathrm{pending}\)</span>). Total weight: <span class="arithmatex">\(14 + a + e\)</span>, exiting <span class="arithmatex">\(\mathrm{pending}\)</span>.
+Thus each <span class="arithmatex">\(U\)</span> block adds relative gain <span class="arithmatex">\(\Delta(U) = (b - a) + (f - e)\)</span> and returns the pair to <span class="arithmatex">\((\mathrm{pending}, (f, 3))\)</span>, and symmetrically each <span class="arithmatex">\(V\)</span> block adds <span class="arithmatex">\(\Delta(V) = (d - c) + (f - e)\)</span> and returns to <span class="arithmatex">\((\mathrm{pending}, (f, 3))\)</span>.</p>
+</li>
+<li>
+<p>Under Realisation 1 <span class="arithmatex">\((2,3,4,5,6,7)\)</span>: <span class="arithmatex">\(\Delta(U) = (3 - 2) + (7 - 6) = 2\)</span> and <span class="arithmatex">\(\Delta(V) = (5 - 4) + (7 - 6) = 2\)</span>. Along the first <span class="arithmatex">\(8\)</span> bytes, <span class="arithmatex">\(U\)</span> moves <span class="arithmatex">\((\mathrm{pending}, \mathrm{not\text{-}pending}) \to (\mathrm{pending}, (b, 3))\)</span> with relative gain <span class="arithmatex">\(b - a = 1\)</span>, while <span class="arithmatex">\(V\)</span> moves <span class="arithmatex">\((\mathrm{pending}, \mathrm{not\text{-}pending}) \to (\mathrm{pending}, (d, 3))\)</span> with the same relative gain <span class="arithmatex">\(d - c = 1\)</span>. On the <span class="arithmatex">\(9\)</span>th byte <span class="arithmatex">\(e\)</span>, both branches merge into the identical pair state <span class="arithmatex">\((\mathrm{idle}, (e, 1))\)</span> with identical cumulative relative gain <span class="arithmatex">\(1 + (1 - e) = -4\)</span>, and then traverse the shared suffix <span class="arithmatex">\(e^3 f^4\)</span> identically back to <span class="arithmatex">\((\mathrm{pending}, (f, 3))\)</span> with net block gain <span class="arithmatex">\(2\)</span>. Because both branches from <span class="arithmatex">\((\mathrm{pending}, \mathrm{not\text{-}pending})\)</span> to <span class="arithmatex">\((\mathrm{idle}, (e, 1))\)</span> have identical length <span class="arithmatex">\(9\)</span> and identical gain <span class="arithmatex">\(-4\)</span>, every simple cycle in the realised pair graph has mean relative weight <span class="arithmatex">\(\lambda = 2/16 = 1/8\)</span>. Subtracting <span class="arithmatex">\(1/8\)</span> from every edge weight yields zero sum on every cycle, defining a unique integer potential <span class="arithmatex">\(h(v)\)</span> (normalised by <span class="arithmatex">\(h(\mathrm{pending}, \mathrm{idle}) = h(\mathrm{pending}, (f, 3)) = 0\)</span>) such that <span class="arithmatex">\(8(D_1(j) - D_1(0)) = j + h(v_j) - h(v_0)\)</span> at every cut <span class="arithmatex">\(0 \le j \le 16k\)</span>, and <span class="arithmatex">\(D_1(16i) - D_1(0) = 2i\)</span>.</p>
+</li>
+<li>Under Realisation 2 <span class="arithmatex">\((2,3,4,6,7,8)\)</span>: <span class="arithmatex">\(\Delta(U) = (3 - 2) + (8 - 7) = 2\)</span> and <span class="arithmatex">\(\Delta(V) = (6 - 4) + (8 - 7) = 3\)</span>. Summing over the first <span class="arithmatex">\(i\)</span> blocks gives <span class="arithmatex">\(D_2(16i) - D_2(0) = 2i + \#_V(B[0..i))\)</span>. Since <span class="arithmatex">\(B_i = (D_2(16(i+1)) - D_2(16i)) - 2 \in \{0, 1\}\)</span>, distinct strings <span class="arithmatex">\(B \in \{0, 1\}^k\)</span> yield <span class="arithmatex">\(2^k\)</span> distinct cut-offset functions, forcing <span class="arithmatex">\(\ge \log_2(2^k) = k\)</span> bits in the worst case. <span class="arithmatex">\(\square\)</span></li>
+</ul>
+<p><em>Remark (canonical bzip2 RLE1 completion).</em> Because the second copy of <span class="arithmatex">\(W(B)\)</span> ends in <span class="arithmatex">\(f^4\)</span> entering <span class="arithmatex">\(\mathrm{pending}\)</span>, <span class="arithmatex">\(T_1(B)\)</span> and <span class="arithmatex">\(T_2(B)\)</span> are valid RLE1 prefixes awaiting a final count byte before <span class="arithmatex">\(\$\)</span>. Appending a single trailing count byte <span class="arithmatex">\(0\)</span> (<code>$ &lt; 0 &lt; # = 1 &lt; a &lt; \dots &lt; x</code>) yields <strong>strictly canonical</strong> bzip2 RLE1 blocks <span class="arithmatex">\(T_1(B)0\$\)</span> and <span class="arithmatex">\(T_2(B)0\$\)</span> (encoding runs of lengths <span class="arithmatex">\(\le 12 \le 259\)</span> with distinct adjacent symbols) while preserving every claim in (a)–(c): because <span class="arithmatex">\(0\)</span> occurs only at the final position and <span class="arithmatex">\(0 &lt; \# = 1\)</span>, no suffix can fall between <span class="arithmatex">\(W(B)[j..]0\$\)</span> and <span class="arithmatex">\(W(B)[j..]\# x^4 W(B)0\$\)</span>, so <span class="arithmatex">\(\mathrm{rank}[q_0 + j] = \mathrm{rank}[p_0 + j] + 1\)</span> holds identically for all <span class="arithmatex">\(0 \le j \le 16k\)</span> (verified in Suite 4).</p>
+<hr />
+<h2 id="4-charging-pre-inversion-cut-acquisition-in-rle1">4. Charging Pre-Inversion Cut Acquisition in RLE1<a class="headerlink" href="#4-charging-pre-inversion-cut-acquisition-in-rle1" title="Permanent link">&para;</a></h2>
+<p>Representation bounds such as <span class="arithmatex">\(S \le (r - 1) + 2H\)</span> (or <span class="arithmatex">\(r - 1 + 6H\)</span>) do not by themselves charge the cost of <strong>finding</strong> the long runs and their entry phases before inverting the BWT. The next theorem proves an exact pre-inversion characterisation of RLE1 count bytes and charges both the sparse candidate-chain algorithm and the worst-case endpoint-marking algorithm.</p>
+<h3 id="theorem-4-rle1-count-byte-recurrence-and-pre-inversion-cut-acquisition">Theorem 4 (RLE1 Count-Byte Recurrence and Pre-Inversion Cut Acquisition)<a class="headerlink" href="#theorem-4-rle1-count-byte-recurrence-and-pre-inversion-cut-acquisition" title="Permanent link">&para;</a></h3>
+<p><em>Standing: <code>independently-proved</code> and <code>second-reader-checked</code> (with standard marked-orbit BWT coordinate complexity cited for the worst-case bound); recurrence, BWT candidate-chain resolution, and strict BWT-only <span class="arithmatex">\(O(H)\)</span> endpoint-marking sweep (reading standalone follower bytes via <span class="arithmatex">\(F[\Psi^4(r)]\)</span>) verified on <span class="arithmatex">\(11{,}470\)</span> exhaustive + <span class="arithmatex">\(1{,}000\)</span> seeded + explicit abutting-run texts in Suite 5 of <code>wfst_skip_monoid_and_rank_obstruction_check.py</code>.</em></p>
+<p>Let <span class="arithmatex">\(T \in \{0, \dots, 255\}^n\)</span> be an encoded RLE1 stream with unique least endmarker <span class="arithmatex">\(\$\)</span>, BWT run count <span class="arithmatex">\(r\)</span>, and <span class="arithmatex">\(H\)</span> maximal unary runs <span class="arithmatex">\(x^m\)</span> (<span class="arithmatex">\(m \ge 4\)</span>). For <span class="arithmatex">\(0 \le t &lt; n\)</span>, let <span class="arithmatex">\(A_t := [t \ge 4 \land T[t-4] = T[t-3] = T[t-2] = T[t-1]]\)</span> and <span class="arithmatex">\(C_t := [\text{position } t \text{ is consumed as a count byte in } T]\)</span> (with <span class="arithmatex">\(C_j = \mathrm{false}\)</span> for <span class="arithmatex">\(j &lt; 0\)</span>).</p>
+<ol>
+<li>
+<p><strong>(a) Exact count-byte recurrence.</strong> For every <span class="arithmatex">\(0 \le t &lt; n\)</span>,</p>
+<div class="arithmatex">\[C_t \iff A_t \;\land\; \neg(C_{t-1} \lor C_{t-2} \lor C_{t-3} \lor C_{t-4}).\]</div>
+</li>
+<li>
+<p><strong>(b) Sparse pre-inversion resolution via disjoint candidate chains.</strong> Let <span class="arithmatex">\(\mathcal{A} = \{t \in [0, n) : A_t = 1\}\)</span>. In the BWT of <span class="arithmatex">\(T\$\)</span>, <span class="arithmatex">\(\mathcal{A}\)</span> is obtained pre-inversion by backward searching <span class="arithmatex">\(I(x^4)\)</span> for each occurring byte <span class="arithmatex">\(x\)</span> and taking four <span class="arithmatex">\(\Psi\)</span> steps from each row in <span class="arithmatex">\(I(x^4)\)</span> (discarding rows crossing the endmarker seam). Linking each <span class="arithmatex">\(t \in \mathcal{A}\)</span> to <span class="arithmatex">\(\min\{t' \in \mathcal{A} : t &lt; t' \le t + 4\}\)</span> (when present) partitions <span class="arithmatex">\(\mathcal{A}\)</span> into vertex-disjoint directed paths in text order. On each path independently, greedily accepting the first vertex and thereafter the first vertex at text distance <span class="arithmatex">\(\ge 5\)</span> from the last accepted vertex outputs the <strong>exact</strong> count-byte set <span class="arithmatex">\(\{t : C_t = 1\}\)</span> — including count bytes of value <span class="arithmatex">\(0\)</span> and <span class="arithmatex">\(1\)</span> — in <span class="arithmatex">\(O(|\mathcal{A}| \cdot T_\Psi)\)</span> time once text coordinates of <span class="arithmatex">\(\mathcal{A}\)</span> are ordered.</p>
+</li>
+<li>
+<p><strong>(c) Worst-case endpoint-marking bound (<span class="arithmatex">\(O((r + H + m)\log^2 n)\)</span>).</strong> Even when long unary runs make <span class="arithmatex">\(|\mathcal{A}| = \sum_x |I(x^4)| = \Theta(n)\)</span>, marking only:</p>
+<ul>
+<li>the <span class="arithmatex">\(\le H\)</span> rows in <span class="arithmatex">\(I(x^4)\)</span> with <span class="arithmatex">\(\mathrm{BWT}[i] \neq x\)</span> (exact starts <span class="arithmatex">\(\mathrm{lo}\)</span> of maximal unary runs <span class="arithmatex">\(x^m\)</span>, <span class="arithmatex">\(m \ge 4\)</span>),</li>
+<li>the <span class="arithmatex">\(\le H\)</span> rows in <span class="arithmatex">\(I(x^4) \setminus I(x^5)\)</span> (exact positions <span class="arithmatex">\(\mathrm{hi} - 4\)</span>, locating run ends <span class="arithmatex">\(\mathrm{hi}\)</span> and supplying each run's follower byte <span class="arithmatex">\(T[\mathrm{hi}] = F[\Psi^4(i)]\)</span> directly from the BWT in <span class="arithmatex">\(4\)</span> <span class="arithmatex">\(\Psi\)</span>-steps, or hitting the endmarker row iff <span class="arithmatex">\(\mathrm{hi} = n\)</span>),</li>
+<li>the primary/seam row and <span class="arithmatex">\(m\)</span> target BWT cut rows,
+gives at most <span class="arithmatex">\(2H + m + 1\)</span> marked rows. Acquiring their text coordinates on a single-cycle BWT via marked-orbit / straight-line-grammar compression takes <span class="arithmatex">\(O((r + H + m)\log^2 n)\)</span> time and <span class="arithmatex">\(O(r + H + m)\)</span> words (cf. I–Köppl marked-orbit bounds cited in <code>lmmx/mibz2@5a0146ee</code>, <code>1652-chatgpt.md</code> §3), and reading the <span class="arithmatex">\(\le H\)</span> follower bytes <span class="arithmatex">\(F[\Psi^4(i)]\)</span> takes <span class="arithmatex">\(4H\)</span> <span class="arithmatex">\(\Psi\)</span>-steps (<span class="arithmatex">\(O(H \log n)\)</span>). Sorting the <span class="arithmatex">\(H\)</span> maximal run intervals <span class="arithmatex">\([lo_i, hi_i)\)</span> and <span class="arithmatex">\(m\)</span> target cut coordinates in <span class="arithmatex">\(O((H + m)\log(H + m))\)</span> time, a single <strong><span class="arithmatex">\(O(H)\)</span> left-to-right sweep</strong> resolves every long run's <span class="arithmatex">\(1\)</span>-bit entry phase <span class="arithmatex">\(e_i \in \{0, 1\}\)</span> (whether <span class="arithmatex">\(lo_i\)</span> is consumed as a count byte of the immediately adjacent preceding run) and every standalone follower count byte, and a linear merge computes exact decoded offsets <span class="arithmatex">\(Z_p\)</span> at all <span class="arithmatex">\(m\)</span> target cuts in <span class="arithmatex">\(O(H + m)\)</span> arithmetic via the period-5 unary formula</li>
+</ul>
+<div class="arithmatex">\[w_{\mathrm{unary}}(e, x, j) = j + (x - 1)\left\lfloor \frac{4e + j}{5} \right\rfloor.\]</div>
+</li>
+</ol>
+<p><em>Proof.</em>
+<strong>(a)</strong> By induction on <span class="arithmatex">\(t\)</span>. Position <span class="arithmatex">\(t\)</span> is consumed as a count byte iff the entering RLE1 state at <span class="arithmatex">\(t\)</span> has <span class="arithmatex">\(\mathrm{streak} = 4\)</span>.</p>
+<ul>
+<li>(<span class="arithmatex">\(\Rightarrow\)</span>) If <span class="arithmatex">\(C_t\)</span> holds, then at position <span class="arithmatex">\(t\)</span> the decoder has just read four consecutive equal literals <span class="arithmatex">\(T[t-4] = T[t-3] = T[t-2] = T[t-1] = x\)</span> without any intermediate count reset. Thus <span class="arithmatex">\(A_t\)</span> holds and none of <span class="arithmatex">\(t - 4, t - 3, t - 2, t - 1\)</span> was a count byte, so <span class="arithmatex">\(\neg(C_{t-1} \lor C_{t-2} \lor C_{t-3} \lor C_{t-4})\)</span>.</li>
+<li>(<span class="arithmatex">\(\Leftarrow\)</span>) Suppose <span class="arithmatex">\(A_t\)</span> holds (so <span class="arithmatex">\(T[t-4..t-1] = x^4\)</span>) and <span class="arithmatex">\(C_{t-4} = C_{t-3} = C_{t-2} = C_{t-1} = \mathrm{false}\)</span>. Let <span class="arithmatex">\(s \in \{0, 1, 2, 3\}\)</span> be the entering streak on byte <span class="arithmatex">\(x\)</span> immediately before position <span class="arithmatex">\(t - 4\)</span> (setting <span class="arithmatex">\(s = 0\)</span> if entering <span class="arithmatex">\(\mathrm{idle}\)</span> or on a byte <span class="arithmatex">\(y \neq x\)</span>; note <span class="arithmatex">\(s \neq 4\)</span> because <span class="arithmatex">\(C_{t-4} = \mathrm{false}\)</span>). If <span class="arithmatex">\(s \in \{1, 2, 3\}\)</span>, then reading <span class="arithmatex">\(x\)</span>'s at <span class="arithmatex">\(t - 4, \dots, t - 1\)</span> would reach <span class="arithmatex">\(\mathrm{streak} = 4\)</span> at position <span class="arithmatex">\(t - s \in \{t - 3, t - 2, t - 1\}\)</span>, forcing <span class="arithmatex">\(C_{t-s} = \mathrm{true}\)</span>, a contradiction. Therefore <span class="arithmatex">\(s = 0\)</span>, so reading the four literals <span class="arithmatex">\(T[t-4..t-1] = x^4\)</span> advances the streak <span class="arithmatex">\(0 \to 1 \to 2 \to 3 \to 4\)</span>, forcing <span class="arithmatex">\(C_t = \mathrm{true}\)</span>.</li>
+</ul>
+<p><strong>(b)</strong> Every occurrence of <span class="arithmatex">\(x^4\)</span> at text position <span class="arithmatex">\(p\)</span> corresponds to a unique row <span class="arithmatex">\(i \in I(x^4)\)</span> with <span class="arithmatex">\(\mathrm{SA}[i] = p\)</span>; four <span class="arithmatex">\(\Psi\)</span> steps reach <span class="arithmatex">\(\mathrm{rank}[p + 4]\)</span> (unless <span class="arithmatex">\(p + 4 = n\)</span>, which hits the endmarker row), yielding <span class="arithmatex">\(\mathcal{A}\)</span> exactly. In the linking graph, each <span class="arithmatex">\(t \in \mathcal{A}\)</span> has out-degree <span class="arithmatex">\(\le 1\)</span> (pointing to the unique smallest <span class="arithmatex">\(t' \in \mathcal{A} \cap (t, t+4]\)</span>) and in-degree <span class="arithmatex">\(\le 1\)</span> (if <span class="arithmatex">\(t_1 &lt; t_2 &lt; t'\)</span> both linked to <span class="arithmatex">\(t' \le t_1 + 4\)</span>, then <span class="arithmatex">\(t_2 \in (t_1, t_1 + 4]\)</span>, so <span class="arithmatex">\(t_1\)</span> would have linked to <span class="arithmatex">\(t_2\)</span> or earlier, not <span class="arithmatex">\(t'\)</span>!). Since edges strictly increase <span class="arithmatex">\(t\)</span>, the graph is a disjoint union of directed paths. Moreover, for any two consecutive paths, the last vertex of the earlier path and first vertex of the later path are separated by text distance <span class="arithmatex">\(\ge 5\)</span>, so by (a) their <span class="arithmatex">\(C_t\)</span> values are completely independent. Along a single path <span class="arithmatex">\(t_0 &lt; t_1 &lt; \dots &lt; t_s\)</span>, induction using (a) shows that <span class="arithmatex">\(t_0\)</span> has no earlier candidate within distance <span class="arithmatex">\(4\)</span> (so <span class="arithmatex">\(C_{t_0} = \mathrm{true}\)</span>), and thereafter <span class="arithmatex">\(C_{t_j} = \mathrm{true}\)</span> iff no accepted <span class="arithmatex">\(t_i &lt; t_j\)</span> lies within distance <span class="arithmatex">\(4\)</span>, which is precisely greedy acceptance at distance <span class="arithmatex">\(\ge 5\)</span>.</p>
+<p><strong>(c)</strong> A maximal unary run <span class="arithmatex">\(x^m\)</span> (<span class="arithmatex">\(m \ge 4\)</span>) starting at <span class="arithmatex">\(lo\)</span> and ending at <span class="arithmatex">\(hi = lo + m\)</span> has <span class="arithmatex">\(T[lo..lo+3] = x^4\)</span> with <span class="arithmatex">\(lo = 0\)</span> or <span class="arithmatex">\(T[lo - 1] \neq x\)</span> (so <span class="arithmatex">\(\mathrm{rank}[lo] \in I(x^4)\)</span> with <span class="arithmatex">\(\mathrm{BWT}[\mathrm{rank}[lo]] \neq x\)</span>), and has <span class="arithmatex">\(T[hi-4..hi-1] = x^4\)</span> with <span class="arithmatex">\(hi = n\)</span> or <span class="arithmatex">\(T[hi] \neq x\)</span> (so <span class="arithmatex">\(\mathrm{rank}[hi-4] \in I(x^4) \setminus I(x^5)\)</span>). Conversely, every row in those two sets uniquely marks one start or one end<span class="arithmatex">\(-4\)</span> of a maximal unary run of length <span class="arithmatex">\(\ge 4\)</span>, so sorting the two coordinate lists pairs <span class="arithmatex">\((lo_i, hi_i)\)</span> in <span class="arithmatex">\(O(H \log H)\)</span> time. Moreover, from each marked end row <span class="arithmatex">\(i = \mathrm{rank}[hi - 4] \in I(x^4) \setminus I(x^5)\)</span>, taking four <span class="arithmatex">\(\Psi\)</span> steps lands on <span class="arithmatex">\(r' = \Psi^4(i) = \mathrm{rank}[hi]\)</span>: <span class="arithmatex">\(r'\)</span> is the unique least endmarker row <span class="arithmatex">\(0\)</span> iff <span class="arithmatex">\(hi = n\)</span>, and otherwise its first-column byte <span class="arithmatex">\(F[r'] = T[\mathrm{SA}[r']]\)</span> gives the exact follower byte <span class="arithmatex">\(T[hi]\)</span> pre-inversion in <span class="arithmatex">\(O(H \cdot T_\Psi) \subseteq O(H \log n)\)</span> time without reading <span class="arithmatex">\(T\)</span>. By (a), a count byte can occur only inside a maximal run <span class="arithmatex">\(x^m\)</span> (<span class="arithmatex">\(m \ge 4\)</span>) or at its immediate follower <span class="arithmatex">\(hi_i\)</span>. In particular, run <span class="arithmatex">\(i\)</span> begins with a count byte (<span class="arithmatex">\(e_i = 1\)</span>) iff run <span class="arithmatex">\(i - 1\)</span> immediately abuts it (<span class="arithmatex">\(hi_{i-1} = lo_i\)</span>) and ends in <span class="arithmatex">\(\mathrm{pending}\)</span> (i.e. <span class="arithmatex">\((4 e_{i-1} + (hi_{i-1} - lo_{i-1})) \equiv 4 \pmod 5\)</span>). Inside run <span class="arithmatex">\(i\)</span>, the first <span class="arithmatex">\(j\)</span> bytes emit <span class="arithmatex">\(j + (x - 1)\lfloor (4 e_i + j) / 5 \rfloor\)</span> decoded bytes; outside all long runs and their pending follower bytes, every byte emits <span class="arithmatex">\(1\)</span>. Summing prefix weights across the <span class="arithmatex">\(\le 3H + 1\)</span> resulting text intervals and merging with the sorted <span class="arithmatex">\(m\)</span> target coordinates (<span class="arithmatex">\(O(m \log m)\)</span> to sort, <span class="arithmatex">\(O(H + m)\)</span> to merge) resolves all <span class="arithmatex">\(m\)</span> target cut offsets within the <span class="arithmatex">\(O((r + H + m)\log^2 n)\)</span> total bound. <span class="arithmatex">\(\square\)</span></p>
+<hr />
+<h2 id="5-summary-of-verified-witnesses-and-complexity-ledger">5. Summary of Verified Witnesses and Complexity Ledger<a class="headerlink" href="#5-summary-of-verified-witnesses-and-complexity-ledger" title="Permanent link">&para;</a></h2>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Algebraic / Complexity Law</th>
+<th>Executable Witness / Check (<code>wfst_skip_monoid_and_rank_obstruction_check.py</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stepwise skip monoid (Thm 1a–c)</td>
+<td><span class="arithmatex">\(\Phi(uv) = (f_v \circ f_u,\, \Pi_u \wedge f_u^{-1}(\Pi_v))\)</span>; periodic <span class="arithmatex">\(\Pi_{u^k}\)</span> stabilises in <span class="arithmatex">\(m^* \le \|Q\| - 1\)</span> laps (vs <span class="arithmatex">\(\Theta(\|Q\|^2)\)</span> pair-orbit period)</td>
+<td>Suite 1: 500 random WFSTs (41,882 cuts); <span class="arithmatex">\(m^* = \|Q\| - 1\)</span> tight for <span class="arithmatex">\(\|Q\| = 2 \dots 12\)</span>; coprime cycles <span class="arithmatex">\((2,3),(3,4),(3,7),(6,7)\)</span> with <span class="arithmatex">\(h = 6,12,21,42 &gt; \|Q\|\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\Sigma_u\)</span> obstructions (Thm 1d)</td>
+<td><span class="arithmatex">\(\Pi_u &lt; \Sigma_u\)</span> (even with equal exit state); <span class="arithmatex">\((f_u, \Sigma_u)\)</span> not composable</td>
+<td>Suite 1: RLE1 <span class="arithmatex">\(u = 2^5\)</span> (<span class="arithmatex">\(\Sigma\)</span> merges <code>idle</code>/<code>pending</code> at weight <span class="arithmatex">\(6\)</span>, <span class="arithmatex">\(D(1..4) = +1\)</span>); canonical <code>000001111001</code> on <code>001</code> (equal net weight <span class="arithmatex">\(2\)</span> and exit <span class="arithmatex">\((1,1)\)</span>, <span class="arithmatex">\(D(1) - D(0) = -1\)</span>); <span class="arithmatex">\(u_1 = 3\,2^4\,3, u_2 = 3\,4^4\,3, v = 3^3\,2\)</span> (<span class="arithmatex">\(f, \Sigma\)</span> equal yet <span class="arithmatex">\(\Sigma_{u_1 v} \neq \Sigma_{u_2 v}\)</span>)</td>
+</tr>
+<tr>
+<td>SLP discovery cost (Thm 1e)</td>
+<td><span class="arithmatex">\(O(1 + k H_{\mathcal{G}})\)</span> visited nodes (<span class="arithmatex">\(\le 1 + 2 k H_{\mathcal{G}}\)</span>); <span class="arithmatex">\(O(1)\)</span> skip when <span class="arithmatex">\(k = 0\)</span></td>
+<td>Suite 2: 500 SLP traces (300 random WFST + 200 RLE1, 20,454 positions, 183 root skips), 0 false skips</td>
+</tr>
+<tr>
+<td>RLE1 partition counts (Thm 2)</td>
+<td>Local 5-case: <span class="arithmatex">\(4\)</span> (<span class="arithmatex">\(b \neq 1\)</span>) + <span class="arithmatex">\(6\)</span> (<span class="arithmatex">\(b = 1\)</span>) <span class="arithmatex">\(- 1 = 9\)</span> (4 bits); global <span class="arithmatex">\((3q+2)\)</span>-state: <span class="arithmatex">\(1\)</span> (<span class="arithmatex">\(\{1\}\)</span>), <span class="arithmatex">\(3q+2\)</span> (<span class="arithmatex">\(1 \notin A\)</span>), <span class="arithmatex">\(3q+3\)</span> (<span class="arithmatex">\(1 \in A, q \ge 2\)</span>)</td>
+<td>Suite 3: exact BFS closure over 15 alphabets (<span class="arithmatex">\(\{1\}\)</span>, <span class="arithmatex">\(q = 1 \dots 5\)</span> with/without bytes <code>0</code> and <code>1</code>), exact match</td>
+</tr>
+<tr>
+<td>Same-topology two-loop (Thm 3)</td>
+<td>Identical SA/BWT/LF/pair states: <span class="arithmatex">\((2,3,4,5,6,7) \implies\)</span> universal <span class="arithmatex">\(\lambda = 1/8\)</span> + potential (<span class="arithmatex">\(O(1)\)</span>); <span class="arithmatex">\((2,3,4,6,7,8) \implies 2j + \#_V\)</span> (<span class="arithmatex">\(\ge k\)</span> bits); canonical with trailing <code>0</code></td>
+<td>Suite 4: 146 <span class="arithmatex">\(T(B)\)</span> instances (all <span class="arithmatex">\(2^k\)</span> for <span class="arithmatex">\(k = 1 \dots 6\)</span>, seeded <span class="arithmatex">\(k \le 32\)</span>; 16,306 interior cuts) + canonical <span class="arithmatex">\(T(B)0\$\)</span> completion verified (<span class="arithmatex">\(k = 1 \dots 4\)</span>), 25-state potential (<span class="arithmatex">\(-44 \dots 3\)</span>) and <span class="arithmatex">\(2^k\)</span>-bijection</td>
+</tr>
+<tr>
+<td>RLE1 pre-inversion acquisition (Thm 4)</td>
+<td><span class="arithmatex">\(C_t \iff A_t \land \neg(C_{t-1} \lor \dots \lor C_{t-4})\)</span>; sparse disjoint-chain greedy; worst-case <span class="arithmatex">\(O((r + H + m)\log^2 n)\)</span> endpoint sweep with <span class="arithmatex">\(F[\Psi^4(r)]\)</span> follower reads</td>
+<td>Suite 5: 11,470 exhaustive + 1,000 seeded + abutting-run texts (zero <code>text[hi]</code> access in sweep; follower bytes read strictly via <span class="arithmatex">\(F[\Psi^4(i)]\)</span>), 0 errors at every cut</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/automata-theory/wfst-skip-monoid-and-rank-obstruction/">wfst-skip-monoid-and-rank-obstruction</a></dd>
+<dt>Record type</dt><dd markdown="block">
+
+`law` (with exact algebraic classification, constructive obstruction, and acquisition algorithm)
+
+
+</dd>
+<dt>Notation</dt><dd markdown="block">
+
+- $\mathcal{T} = (Q, A, \delta, w)$: deterministic additive-weight finite-state transducer with finite state set $Q$, finite alphabet $A$ ($q = |A|$), total transition function $\delta : Q \times A \to Q$, and step-weight function $w : Q \times A \to G$ into an abelian group $(G, +)$ (for lengths, $G = \mathbb{Z}$). Extend $\delta$ and $w$ inductively to $A^*$ by $\delta(s, \varepsilon) = s$, $\delta(s, ua) = \delta(\delta(s, u), a)$, $w(s, \varepsilon) = 0$, $w(s, ua) = w(s, u) + w(\delta(s, u), a)$.
+- $f_u : Q \to Q$: state-transition map $f_u(s) = \delta(s, u)$; $\mathrm{Trans}(Q)$: transformation monoid on $Q$ composed left-to-right ($(f_u \cdot f_v)(s) = f_v(f_u(s))$).
+- $\mathrm{Part}(Q)$: lattice of set partitions of $Q$ ordered by refinement ($\pi_1 \le \pi_2$ iff every block of $\pi_1$ is contained in a block of $\pi_2$), with top element $\top_Q = \{Q\}$, meet (common refinement) $\wedge$, and pullback $f^{-1}(\pi)$ defined by $s \equiv_{f^{-1}(\pi)} t \iff f(s) \equiv_{\pi} f(t)$.
+- $\Pi_u \in \mathrm{Part}(Q)$: **stepwise-agreement partition** of $u \in A^*$, defined by $s \equiv_{\Pi_u} t \iff \forall\, 0 \le j < |u|,\; w(\delta(s, u[0..j)), u[j]) = w(\delta(t, u[0..j)), u[j])$.
+- $\Sigma_u \in \mathrm{Part}(Q)$: **net-weight equivalence** of $u \in A^*$, defined by $s \equiv_{\Sigma_u} t \iff w(s, u) = w(t, u)$.
+- $D(j) = Z_{q_0 + j} - Z_{p_0 + j}$: relative cumulative weight offset at cut $j$ along a text-forward LF-adjacency chain spelling a shared word $W = T[p_0..p_0+m) = T[q_0..q_0+m)$ entered in comparable state pair $(s_0, t_0)$.
+- bzip2 RLE1 minimal length transducer $\mathrm{RLE1}_A$: state set $Q_{\text{len}} = \{\mathrm{idle}, \mathrm{pending}\} \cup \{(a, k) : a \in A,\; k \in \{1, 2, 3\}\}$ ($|Q_{\text{len}}| = 3q + 2$, weight-minimal iff $A \neq \{1\}$; for $A = \{1\}$ every transition emits $1$ and the minimal quotient has $1$ state); on input $x \in A$, $\mathrm{pending}$ emits weight $x$ and moves to $\mathrm{idle}$; $\mathrm{idle}$ emits $1$ and moves to $(x, 1)$; $(a, k)$ emits $1$ and moves to $(a, k+1)$ if $a = x, k < 3$, to $\mathrm{pending}$ if $a = x, k = 3$, and to $(x, 1)$ if $a \neq x$.
+- $H$: number of maximal homogeneous blocks $x^m$ ($m \ge 4$) in $T$; $r$: number of BWT runs of $T\$$ (with unique least endmarker $\$$).
+
+
+</dd>
+<dt>Hypotheses</dt><dd markdown="block">
+
+Deterministic total additive-weight finite-state transducer $\mathcal{T} = (Q, A, \delta, w)$; unique least endmarker $\$$ for BWT/LF chain statements (Theorems 3–4); word-RAM arithmetic for lookup and acquisition bounds.
+
+
+</dd>
+<dt>Source locators</dt><dd markdown="block">
+
+- `mibz2-rle1-pilot` (`lmmx/mibz2@a14a5a66ff0bf1009ee2f9df44e13ee4d1beb781`, `research/synthesis/rle1-boundary-state-pilot/`)
+- `mibz2-cut-cocycle` (`lmmx/mibz2@0f095e397fbddd94cd295439a6784f917b0d9dd8`, `research/synthesis/cut-cocycle-decoder/`)
+- `mibz2-routing-spelling` (`lmmx/mibz2@a621a00bc5359c3001d306da8e421c226519dc4b`, `docs/journal/2026-12-08-routing-and-spelling/README.md`)
+- Upstream mibz2 exchange notes consulted for problem provenance (not copied): `lmmx/mibz2@5a0146ee89a5aa7a59e857f7fbfb3a1baee21568` (`docs/journal/2026-12-08-exchange/1636-dot.md`, `1652-chatgpt.md`).
+
+
+</dd>
+<dt>Dependencies</dt><dd markdown="block">
+
+- Complements [`weighted-transducer-affine-sampling.md`](weighted-transducer-affine-sampling.md) (drawn on for context on single-stretch affine laws, one-sided transfer bounds, and access models; all proofs below are self-contained).
+- Executable verifier: `wfst_skip_monoid_and_rank_obstruction_check.py`.
+
+
+</dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/automata-theory/blob/d15ce6696026e10204ff687d7d760ebc671edde5/library/laws/wfst-skip-monoid-and-rank-obstruction.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/automata-theory/pull/30">Integration #30</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../weighted-transducer-affine-sampling/">Affine Sampling of Weighted Finite-State Transducers Along BWT Forward Chains</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Automata theory · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,3020 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Research on finite-state computation on words: automata, transducers, monoid-valued evaluations and their congruences.">
+      
+      
+      
+        <link rel="canonical" href="https://spin-arb.github.io/automata-theory/rle-summary-monoid-greens-structure/">
+      
+      
+      
+        <link rel="prev" href="../rle1-summary-monoid-greens-relations/">
+      
+      
+        <link rel="next" href="../order-vs-fragmentation-two-tag-lower-bound/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/mark.svg">
+      <meta name="generator" content="zensical-0.0.71">
+    
+    
+      
+        <title>Law: Complete Green's-relation picture, Rees matrix isomorphism, idempotent-generation parity dichotomy, and prepend-cascade law of the threshold-r run-length summary monoid - Automata theory</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/classic/main.68ef4dbf.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/vendor/katex.min.css">
+    
+      <link rel="stylesheet" href="../assets/site.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="Automata theory" class="md-header__button md-logo" aria-label="Automata theory" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Automata theory">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Automata theory
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Law: Complete Green's-relation picture, Rees matrix isomorphism, idempotent-generation parity dichotomy, and prepend-cascade law of the threshold-r run-length summary monoid
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="none" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="Automata theory" class="md-nav__button md-logo" aria-label="Automata theory" data-md-component="logo">
+      
+  <img src="../assets/mark.svg" alt="Automata theory">
+
+    </a>
+    Automata theory
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Automata theory
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structures
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Structures
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ordered-family-fragmentation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ordered-family fragmentation, coarsest convex factor, and the L-threshold run-length transducer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase-native-shared-prefix-slp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Phase-Native Shared-Prefix Straight-Line Program (Phase-SLP)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-length-escape-transducer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run-Length Escape Transducer T_q, k, v
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run-length-summary-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Structure: Threshold-r run-length transducer and its five-monoid summary diamond
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../threshold-rle-summary-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Threshold run-length escape transducer and its summary monoids
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructions
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Constructions
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unknown-entry-interval-summaries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Composable Interval Summaries under Unknown Entering State: Streaming State, State-Change Monoid, and Weighted Length Summary
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle-summary-monoid-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Exact checker for the threshold-r run-length summary monoid family
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-copy-certificate-transducer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Construction: Fixed-Length Copy Discovery via Wheeler Prefix Classes, Primary Seam, and Sparse Orbit-Position Aggregation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-tropical-rauzy-copy-acquisition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Constructive Wheeler Prefix-Class Copy Acquisition via Resettable-Tropical Weighted Rauzy Induction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fl-rauzy-first-visit-rle1-cert-fl-endpoint-refined-first-visit-cocycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FL Endpoint-Refined Accelerated Rauzy First-Visit Cocycle for Wheeler Prefix-Class Copy Discovery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../floor-fragmentation-trichotomy-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Floor Fragmentation Trichotomy and Coloured Convexity Reference Checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-class-copy-discovery-resetting-tropical-phi-inv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Resetting Tropical Rauzy Construction for Wheeler Prefix-Class Copy Discovery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fl-rauzy-first-visit-rle1-cert-rle1-output-certificate-and-product-cocycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RLE1 Output-Byte Certificate Partial Order and State-Annotated FL Orbit-Grammar Product Cocycle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-run-record-cocycle-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run-Record Cocycle Evaluation: Beatty Floor-Sum Collapse and Rauzy–Veech SLP Annotation for Weighted FSTs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-orbit-min-and-rle1-cert-seam-rotated-orbit-min-and-rle1-certificate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Seam-Rotated Orbit-Minimum Acquisition and Exact RLE1 Output-Byte Certificate
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-core-transducer-factorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-Core Transducer Factorization and Co-Synchronization Decision Construction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-transducer-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-prefix weighted transducer actions: minimal child payloads, prepend survival, nesting, and decoder-vs-construction separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-vs-fragmentation-check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Standalone order-versus-fragmentation verification checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../state-partitioned-one-scan-transducer-emission/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  State-partitioned one-scan transducer emission on nested phase-rule DAGs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phi-inv-tropical-prefix-class-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tropical prefix-class reset monoid over ^-1 weighted Rauzy induction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-acq-and-mark-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler Length-L Prefix-Class Acquisition, Primary-Seam Copy Discovery, and RLE1 Count-Shadow Certificates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-class-copy-discovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler Prefix-Class Copy Discovery (Record Set)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Laws
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Laws
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weighted-transducer-affine-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Affine Sampling of Weighted Finite-State Transducers Along BWT Forward Chains
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-localisation-and-uniform-mean/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Bad-stretch localisation, uniform-cycle-mean affine collapse, and RLE1 pair-graph SCC classification
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coloured-finite-convex-refinement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Coloured Finite Convex Refinement of Lexicographic Order
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../floor-fragmentation-trichotomy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Complete-Floor Fragmentation Growth Trichotomy and Order-Invariance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-green-l-and-multiplier-congruences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Green's L-preorder, multiplier-profile right congruences, and prepend closure for shared-prefix weighted transducers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-summary-monoid-greens-relations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Green's relations of the threshold run-length summary monoids
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Law: Complete Green's-relation picture, Rees matrix isomorphism, idempotent-generation parity dichotomy, and prepend-cascade law of the threshold-r run-length summary monoid
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Law: Complete Green's-relation picture, Rees matrix isomorphism, idempotent-generation parity dichotomy, and prepend-cascade law of the threshold-r run-length summary monoid
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-realisability-of-all-tags-and-complete-greens-relation-table-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Realisability of all tags and complete Green's-relation table (<code>independently-proved</code>)
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Realisability of all tags and complete Green&#x27;s-relation table (independently-proved)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lemma-1-full-realisability-of-d_2-and-k-for-all-r-ge-2-q-ge-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lemma 1 (Full realisability of <span class="arithmatex">\(D_2\)</span> and <span class="arithmatex">\(K\)</span> for all <span class="arithmatex">\(r \ge 2, q \ge 2\)</span>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theorem-1-complete-greens-relation-decomposition-of-the-five-monoids" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 1 (Complete Green's-relation decomposition of the five monoids)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-exact-rees-matrix-isomorphism-for-d_20-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Exact Rees matrix isomorphism for <span class="arithmatex">\(D_2^0\)</span> (<code>independently-proved</code>)
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Exact Rees matrix isomorphism for \(D_2^0\) (independently-proved)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-2-coboundary-sandwich-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 2 (Coboundary sandwich matrix)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-idempotent-generation-parity-dichotomy-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Idempotent-generation parity dichotomy (<code>independently-proved</code>)
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Idempotent-generation parity dichotomy (independently-proved)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-3-membership-in-mathbfea-iff-r-is-odd" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 3 (Membership in <span class="arithmatex">\(\mathbf{EA}\)</span> iff <span class="arithmatex">\(r\)</span> is odd)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-closed-form-prepend-cascade-and-rees-coordinate-law-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Closed-form prepend-cascade and Rees-coordinate law (<code>independently-proved</code>)
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Closed-form prepend-cascade and Rees-coordinate law (independently-proved)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-4-exact-three-action-affine-prepend-cascade" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 4 (Exact three-action affine prepend-cascade)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reconciliation-with-lmmxmibz2-1443z-rle1_prepend_cascade_checkpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reconciliation with <code>lmmx/mibz2</code> 14:43Z (<code>rle1_prepend_cascade_check.py</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#used-by" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Used by
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../order-vs-fragmentation-two-tag-lower-bound/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Order versus fragmentation: two-tag exponential lower bound under every trie order
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unbounded-hypothetical-output-difference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pair-Cycle Criterion for Unbounded Hypothetical Output-Length Differences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-reduced-holonomy-birkhoff-normal-form/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reduced Holonomy, Spanning-Tree Birkhoff Normal Forms, and RLE1 Pair-SCC Collapse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../restricted-action-congruence-and-cross-phase-reuse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Restricted action right-congruence, separation closure, and cross-phase child-payload reuse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase-slp-reverse-scan-and-inlining-laws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reverse-Scan Ownership, Copy Balance, Threshold Inlining, and Dispatch Laws for Phase-SLPs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-left-multiplier-kernel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-prefix left-multiplier kernel, prepend survival, and nesting asymmetry
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-output-core-factorization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-Prefix Output-Core Factorization and Co-Synchronization Dichotomy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-rank-ideals-and-kernel-floor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-Prefix Rank Ideals, Minimal-Kernel Floor, and the Image-vs-L-Preorder Gap
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-action-obstructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-prefix weighted transducer actions: minimal payloads, prepend survival, and nesting obstructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../laws-wheeler-prefix-acq-and-mark-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sparse Writer-Mark Sufficiency Laws, Minimal Obstructions, and RLE1 Output-vs-Exit Separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-skip-monoid-and-rank-obstruction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Stepwise-Agreement Partition Monoids, Same-Topology Two-Loop Obstructions, and Pre-Inversion Cut Acquisition for Weighted FSTs
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wfst-affine-grammar-separation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Twinned Access Splits, RLE1 Affine-to-Grammar Separation, and Bad-Stretch Leakage in Weighted Finite-State Transducers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fragmentation-vs-colex-width/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Two-Way Separation Between Fragmentation and Co-Lexicographic Width
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../convex-evaluation-acyclicity-criterion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Universal convexity of finite-state evaluations: acyclicity criterion and floor separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-class-copy-and-rle1-certificate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler prefix-class copy discovery: primary-seam laws, run-end obstructions, and RLE1 output-byte certificates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../laws-wheeler-tropical-rauzy-copy-acquisition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler Prefix-Class Copy Discovery: Seam Invariance, Run-End Obstructions, and the 4 RLE1 Certificate Laws
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-orbit-min-and-rle1-cert-wheeler-prefix-class-orbit-minimum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Wheeler Prefix-Class Orbit Minimum and Run-End Obstructions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Derivations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-output-certificate-hierarchy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivation: Exact Transducer Output-Byte Copy-Certificate Hierarchy and Minimal RLE1 Boundary Information
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle-syntactic-transition-transducer-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Derivation: Syntactic congruence, transition monoid, finite-tag monoids, and minimal sequential transducer on the threshold-r run-length pilot
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-rank-spectrum-and-shared-prefix-collapse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exact 1, 2, 5 Rank Spectrum, 3-Interval Input-Kernel Collapse, and Shared-Prefix Compression for RLE1 Automata
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-exit-selectors-and-locality-counterexample/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Exit-selector monoid of T_L,w, parity obstruction, and the `#abac#abba#abbc` locality counterexample
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle-convex-coarsening-and-head-spine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Finest Convex Coarsening Collapse and Linear Palindromic Head Spine of the 4-Run Escape Transducer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fl-rauzy-first-visit-rle1-cert-prefix-class-copy-obstructions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Minimal Obstructions and Separations for Wheeler Prefix-Class Copy Discovery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-rank-trichotomy-shared-prefix-collapse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Parameterized RLE1 rank trichotomy, shared-prefix payload collapse, and construction-move separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../right-end-induction-births-and-phase-widths/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Right-End Induction: Formal Birth Uniqueness, Twin-Birth Left-Adjacency, and Phase-Width Realisability Obstruction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wheeler-prefix-class-copy-discovery-run-end-obstruction-and-rle1-certificate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Run-End Position Obstructions and the Exact RLE1 Output-Byte Certificate
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../decoder-action-vs-construction-move-separation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Separation of decoder-action equivalence from future construction-move equivalence in right-end interval-exchange induction
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transducer-action-output-spelling-move-hierarchy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Strict four-level hierarchy separating decoder actions, output functions, spellings, and construction moves
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-syntactic-congruence-vs-transition-monoid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Syntactic congruence, transition monoid, and minimal transducer for threshold run-length coding
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Realisations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Realisations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-transducer-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Executable reference checker for shared-prefix weighted transducer laws and decoder-vs-construction separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phase-slp-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Phase-SLP and Right-End Induction Reference Checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-summary-monoid-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference verifier for threshold run-length summary monoids and congruences
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rle1-shared-prefix-exit-poset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RLE1 shared-prefix reachable-exit poset, prepend rank-collapse law, and action-congruence separation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-core-transducer-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-Core Transducer Factorization Reference Checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../shared-prefix-green-l-and-emission-checker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shared-prefix Green's L-preorder and state-partitioned emission checker
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sources and standing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-realisability-of-all-tags-and-complete-greens-relation-table-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Realisability of all tags and complete Green's-relation table (<code>independently-proved</code>)
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Realisability of all tags and complete Green&#x27;s-relation table (independently-proved)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lemma-1-full-realisability-of-d_2-and-k-for-all-r-ge-2-q-ge-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Lemma 1 (Full realisability of <span class="arithmatex">\(D_2\)</span> and <span class="arithmatex">\(K\)</span> for all <span class="arithmatex">\(r \ge 2, q \ge 2\)</span>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#theorem-1-complete-greens-relation-decomposition-of-the-five-monoids" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 1 (Complete Green's-relation decomposition of the five monoids)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-exact-rees-matrix-isomorphism-for-d_20-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Exact Rees matrix isomorphism for <span class="arithmatex">\(D_2^0\)</span> (<code>independently-proved</code>)
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Exact Rees matrix isomorphism for \(D_2^0\) (independently-proved)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-2-coboundary-sandwich-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 2 (Coboundary sandwich matrix)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-idempotent-generation-parity-dichotomy-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Idempotent-generation parity dichotomy (<code>independently-proved</code>)
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Idempotent-generation parity dichotomy (independently-proved)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-3-membership-in-mathbfea-iff-r-is-odd" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 3 (Membership in <span class="arithmatex">\(\mathbf{EA}\)</span> iff <span class="arithmatex">\(r\)</span> is odd)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-closed-form-prepend-cascade-and-rees-coordinate-law-independently-proved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Closed-form prepend-cascade and Rees-coordinate law (<code>independently-proved</code>)
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Closed-form prepend-cascade and Rees-coordinate law (independently-proved)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#theorem-4-exact-three-action-affine-prepend-cascade" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Theorem 4 (Exact three-action affine prepend-cascade)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reconciliation-with-lmmxmibz2-1443z-rle1_prepend_cascade_checkpy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Reconciliation with <code>lmmx/mibz2</code> 14:43Z (<code>rle1_prepend_cascade_check.py</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Record details
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#read-alongside" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read alongside
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#used-by" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Used by
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="law-complete-greens-relation-picture-rees-matrix-isomorphism-idempotent-generation-parity-dichotomy-and-prepend-cascade-law-of-the-threshold-r-run-length-summary-monoid">Law: Complete Green's-relation picture, Rees matrix isomorphism, idempotent-generation parity dichotomy, and prepend-cascade law of the threshold-<span class="arithmatex">\(r\)</span> run-length summary monoid<a class="headerlink" href="#law-complete-greens-relation-picture-rees-matrix-isomorphism-idempotent-generation-parity-dichotomy-and-prepend-cascade-law-of-the-threshold-r-run-length-summary-monoid" title="Permanent link">&para;</a></h1>
+<div class="record-statement">
+<div markdown="block">
+
+1. **Complete Green's decomposition:** Every monoid $M$ in the five-monoid diamond is a finite **regular** monoid with $\mathcal{J} = \mathcal{D}$ and exactly $q + 3$ $\mathcal{D}$-classes forming a four-level $\mathcal{J}$-order $D_\varepsilon > \{D_{\text{run}}(a)\}_{a \in A} > D_2 > K$: the identity $D_\varepsilon \cong C_1$, $q$ pairwise $\mathcal{J}$-incomparable homogeneous cyclic groups $D_{\text{run}}(a) \cong C_L$, a single rank-2 $\mathcal{D}$-class $D_2$ with $\mathcal{H}$-groups $C_2$, and a rectangular-band (or right-zero) minimal ideal $K$ with $|\mathcal{H}| = 1$.
+2. **Rees matrix isomorphism:** In every monoid of the diamond, the principal factor $D_2^0$ is isomorphic to the Rees matrix semigroup $\mathcal{M}^0(C_2; I, \Lambda; P)$, with signed coboundary sandwich matrix
+
+    $$P_{\lambda, i} = \mathbf{1}[v_\lambda \in E(i)] - \mathbf{1}[u_\lambda \in E(i)] \in \{-1, 0, +1\} = C_2 \cup \{0\},$$
+
+    where $\lambda^+ = (u_\lambda, v_\lambda)$ is the $+1$-oriented cyclic edge on $G_r(A)$ and $E(i)$ is the exceptional entering-state preimage of head $i \in I$.
+
+3. **Idempotent-generation parity dichotomy ($\mathbf{EA}$ membership):** For every monoid $M$ in the five-monoid diamond, the following are equivalent:
+
+    - $r$ is odd (equivalently $L = r + 1$ is even);
+    - the state bouquet $G_r(A)$ is bipartite;
+    - the sandwich matrix $P$ is balanced and diagonally normalisable to $\{0, +1\}$;
+    - $|\langle E(D_2) \rangle \cap D_2| = \frac{1}{2}|D_2|$ (rather than $|D_2|$);
+    - the idempotent-generated submonoid $\langle E(M) \rangle$ is aperiodic ($M \in \mathbf{EA}$).
+    In particular, for even $r$ ($L$ odd, including the founding RLE1 case $r = 4, L = 5$), $D_2$ is idempotent-generated and $M \notin \mathbf{EA}$.
+
+4. **Closed-form prepend-cascade law:** Under left multiplication (prepending $c \in A$) on broken words written in minimal Rees coordinates $(i, A, B; N, D)$ with $i \in I_{\min} = \{(*, 0)\} \cup (A \times \{1, \dots, r\})$, the head $i$ is right-stable ($\mathcal{R}$-index), the unordered exit edge $\lambda = \{A, B\}$ (sharpening to the frozen exit $s$ in $K$) is persistent ($\mathcal{L}$-index), and the active payload $(A, B; N, D)$ updates through exactly three affine actions depending only on $(c, i)$: `keep` with linear part $(0, 1)$, `swap` with linear part $(+1, -1)$, and `copyA` (synchronise) with linear part $(0, 0)$.
+
+
+</div>
+<div class="record-standing" markdown="block">
+
+**Standing** All four main theorems (Complete Green's-relation structure, Rees matrix isomorphism with coboundary sandwich matrix $P_{\lambda, i}$, Idempotent-generation parity dichotomy, Closed-form three-action prepend-cascade law) are `independently-proved` for all $r \ge 2, q \ge 2$ and arbitrary $w : A \to \mathbb{Z}_{\ge 0}$; verified exhaustively (`computational-evidence`, Checks 1–4 and 6 of `rle-summary-monoid-check`) over $(r, q) \in \{2, 3, 4\} \times \{2, 3\}$ (plus $D_2$ for $r = 5$).
+
+
+</div>
+</div>
+
+<h2 id="1-realisability-of-all-tags-and-complete-greens-relation-table-independently-proved">1. Realisability of all tags and complete Green's-relation table (<code>independently-proved</code>)<a class="headerlink" href="#1-realisability-of-all-tags-and-complete-greens-relation-table-independently-proved" title="Permanent link">&para;</a></h2>
+<h3 id="lemma-1-full-realisability-of-d_2-and-k-for-all-r-ge-2-q-ge-2">Lemma 1 (Full realisability of <span class="arithmatex">\(D_2\)</span> and <span class="arithmatex">\(K\)</span> for all <span class="arithmatex">\(r \ge 2, q \ge 2\)</span>)<a class="headerlink" href="#lemma-1-full-realisability-of-d_2-and-k-for-all-r-ge-2-q-ge-2" title="Permanent link">&para;</a></h3>
+<p>Every element of <span class="arithmatex">\(M_r^{\text{tag}}(A)\)</span> (and hence of every quotient in the five-monoid diamond) is realised by a word over <span class="arithmatex">\(A\)</span>.</p>
+<p><em>Proof.</em> The empty word realises <span class="arithmatex">\(\varepsilon\)</span>, and <span class="arithmatex">\(a^m\)</span> (<span class="arithmatex">\(1 \le m \le L\)</span>) realises <span class="arithmatex">\((\text{run}, a, m \bmod L)\)</span>. Fix any head <span class="arithmatex">\((b, m \bmod L)\)</span> with <span class="arithmatex">\(m \in \{1, \dots, L\}\)</span> and choose any <span class="arithmatex">\(d \in A \setminus \{b\}\)</span> (possible since <span class="arithmatex">\(q \ge 2\)</span>). After <span class="arithmatex">\(b^m d\)</span>, the two tracks stand at <span class="arithmatex">\(((d, 1), I)\)</span>, which is the <span class="arithmatex">\(+1\)</span>-oriented edge <span class="arithmatex">\(\lambda_{(d, 0)}^+\)</span> on <span class="arithmatex">\(d\)</span>'s <span class="arithmatex">\(L\)</span>-cycle.</p>
+<ul>
+<li><strong>All <span class="arithmatex">\(2Lq\)</span> oriented cyclic edges (rank 2):</strong> Appending <span class="arithmatex">\(d^k\)</span> (<span class="arithmatex">\(0 \le k &lt; L\)</span>) visits all <span class="arithmatex">\(L\)</span> <span class="arithmatex">\(+1\)</span>-oriented edges on <span class="arithmatex">\(d\)</span>'s cycle. From <span class="arithmatex">\(((d, r), (d, r-1))\)</span> (at <span class="arithmatex">\(k = r - 1\)</span>), appending any <span class="arithmatex">\(e \neq d\)</span> sends <span class="arithmatex">\((d, r) \mapsto I\)</span> and <span class="arithmatex">\((d, r-1) \mapsto (e, 1)\)</span>, giving the <span class="arithmatex">\(-1\)</span>-oriented edge <span class="arithmatex">\((I, (e, 1))\)</span> on <span class="arithmatex">\(e\)</span>'s cycle. From <span class="arithmatex">\((I, (d, r))\)</span> (at <span class="arithmatex">\(k = r\)</span>), appending <span class="arithmatex">\(e \neq d\)</span> sends <span class="arithmatex">\(I \mapsto (e, 1)\)</span> and <span class="arithmatex">\((d, r) \mapsto I\)</span>, giving the <span class="arithmatex">\(+1\)</span>-oriented edge <span class="arithmatex">\(((e, 1), I)\)</span> on <span class="arithmatex">\(e\)</span>'s cycle. Symmetrically, from <span class="arithmatex">\((I, (e, 1))\)</span>, appending <span class="arithmatex">\(e^{r-1} f\)</span> (<span class="arithmatex">\(f \neq e\)</span>) flips to <span class="arithmatex">\(((f, 1), I)\)</span> and <span class="arithmatex">\(e^r f\)</span> keeps <span class="arithmatex">\((I, (f, 1))\)</span>. Since <span class="arithmatex">\(q \ge 2\)</span>, every symbol <span class="arithmatex">\(e \in A\)</span> is reachable in both orientations <span class="arithmatex">\(+1\)</span> and <span class="arithmatex">\(-1\)</span>, hence all <span class="arithmatex">\(2Lq\)</span> ordered adjacent pairs are realised.</li>
+<li><strong>All <span class="arithmatex">\(rq + 1\)</span> synchronised exits (rank 1):</strong> Appending <span class="arithmatex">\(d b\)</span> after <span class="arithmatex">\(b^m d\)</span> moves <span class="arithmatex">\(((d, 1), I) \xrightarrow{d} ((d, 2), (d, 1))\)</span> (or <span class="arithmatex">\((I, (d, 1))\)</span> if <span class="arithmatex">\(r = 2\)</span>: in general, wait until neither track is at phase <span class="arithmatex">\(r\)</span>, namely <span class="arithmatex">\(b^m d b\)</span> when <span class="arithmatex">\(r \ge 2\)</span>! Check: at <span class="arithmatex">\(((d, 1), I)\)</span>, since <span class="arithmatex">\(1 &lt; r\)</span>, neither <span class="arithmatex">\((d, 1)\)</span> nor <span class="arithmatex">\(I\)</span> is pending, so reading <span class="arithmatex">\(b \neq d\)</span> immediately sends BOTH <span class="arithmatex">\((d, 1)\)</span> and <span class="arithmatex">\(I\)</span> to <span class="arithmatex">\((b, 1)\)</span>!). From the synchronised state <span class="arithmatex">\((b, 1)\)</span>, appending <span class="arithmatex">\(b^{k-1}\)</span> reaches <span class="arithmatex">\((b, k)\)</span> (<span class="arithmatex">\(1 \le k \le r\)</span>), <span class="arithmatex">\(b^r\)</span> reaches <span class="arithmatex">\(I\)</span>, and <span class="arithmatex">\(e^k\)</span> reaches <span class="arithmatex">\((e, k)\)</span> for every <span class="arithmatex">\(e \in A\)</span>. <span class="arithmatex">\(\square\)</span></li>
+</ul>
+<p><em>(Note: In <code>mibz2-cut-cocycle</code>, bounded enumeration up to <span class="arithmatex">\(|w| \le 12\)</span> at <span class="arithmatex">\(r = 4, q = 2\)</span> observed only 228 of the 290 break tags because reaching <span class="arithmatex">\(m = 5\)</span> plus an orientation-preserving transition back to the same symbol requires words of length up to 16; Lemma 1 closes the realisability question for all <span class="arithmatex">\(r, q \ge 2\)</span>.)</em></p>
+<h3 id="theorem-1-complete-greens-relation-decomposition-of-the-five-monoids">Theorem 1 (Complete Green's-relation decomposition of the five monoids)<a class="headerlink" href="#theorem-1-complete-greens-relation-decomposition-of-the-five-monoids" title="Permanent link">&para;</a></h3>
+<p>For every <span class="arithmatex">\(r \ge 2\)</span> (<span class="arithmatex">\(L = r + 1\)</span>) and <span class="arithmatex">\(q \ge 2\)</span>, each monoid <span class="arithmatex">\(M\)</span> in the five-monoid diamond is finite (hence <span class="arithmatex">\(\mathcal{J} = \mathcal{D}\)</span>) and <strong>regular</strong>, with exactly <span class="arithmatex">\(q + 3\)</span> <span class="arithmatex">\(\mathcal{D}\)</span>-classes ordered by</p>
+<div class="arithmatex">\[D_\varepsilon \;&gt;\; D_{\text{run}}(a) \; (a \in A,\text{ pairwise incomparable}) \;&gt;\; D_2 \;&gt;\; K,\]</div>
+<p>and exact parameters given below:</p>
+<div class="table-scroll">
+<p>| Monoid <span class="arithmatex">\(M\)</span> | <span class="arithmatex">\(\|M\|\)</span> (general <span class="arithmatex">\(r, q\)</span>) | <span class="arithmatex">\(\|M\|\)</span> (<span class="arithmatex">\(r = 4\)</span>) | <span class="arithmatex">\(D_2\)</span>: <span class="arithmatex">\((|\mathcal{R}| \times |\mathcal{L}|,\; |\mathcal{H}|)\)</span> | Group <span class="arithmatex">\(\mathcal{H}\)</span>-cells in <span class="arithmatex">\(D_2\)</span> | <span class="arithmatex">\(K\)</span>: <span class="arithmatex">\((|\mathcal{R}| \times |\mathcal{L}|,\; |\mathcal{H}|)\)</span> | Total idempotents <span class="arithmatex">\(|E(M)|\)</span> |
+|---|---|---|---|---|---|---|
+| <span class="arithmatex">\(M_r^{\text{tag}}\)</span> | <span class="arithmatex">\(L(2L+r)q^2 + 2Lq + 1\)</span> | <span class="arithmatex">\(70q^2 + 10q + 1\)</span> | <span class="arithmatex">\(Lq \times Lq,\; C_2\)</span> | <span class="arithmatex">\(4q^2 + 2(r-1)q\)</span> | <span class="arithmatex">\(Lq \times (rq+1),\; 1\)</span> | <span class="arithmatex">\(1 + q + |E(D_2)| + \|K\|\)</span> |
+| <span class="arithmatex">\(M_r^{\text{wtag}}\)</span> | <span class="arithmatex">\((2rL+r^2)q^2 + (3L+2r)q + 2\)</span> | <span class="arithmatex">\(56q^2 + 23q + 2\)</span> | <span class="arithmatex">\((rq+1) \times Lq,\; C_2\)</span> | <span class="arithmatex">\(2q^2 + 2rq\)</span> | <span class="arithmatex">\((rq+1) \times (rq+1),\; 1\)</span> | <span class="arithmatex">\(1 + q + |E(D_2)| + \|K\|\)</span> |
+| <span class="arithmatex">\(T(\mathcal{A}_{\text{byte}}^{(r)})\)</span> | <span class="arithmatex">\(2rLq^2 + (3L+r)q + 2\)</span> | <span class="arithmatex">\(40q^2 + 19q + 2\)</span> | <span class="arithmatex">\((rq+1) \times Lq,\; C_2\)</span> | <span class="arithmatex">\(2q^2 + 2rq\)</span> | <span class="arithmatex">\(1 \times (rq+1),\; 1\)</span> | <span class="arithmatex">\(1 + q + |E(D_2)| + \|K\|\)</span> |
+| <span class="arithmatex">\(M_r^{\text{wtag-len}}\)</span> | <span class="arithmatex">\((3r^2-r)q^2 + 8rq + 5\)</span> | <span class="arithmatex">\(44q^2 + 32q + 5\)</span> | <span class="arithmatex">\((rq+1) \times (rq+1),\; C_2\)</span> | <span class="arithmatex">\(q^2 + 2rq + 1\)</span> | <span class="arithmatex">\((rq+1) \times ((r-1)q+2),\; 1\)</span> | <span class="arithmatex">\(1 + q + |E(D_2)| + \|K\|\)</span> |
+| <span class="arithmatex">\(T(\mathcal{A}_{\text{len}}^{(r)})\)</span> | <span class="arithmatex">\(2r^2q^2 + 6rq + 5\)</span> | <span class="arithmatex">\(32q^2 + 24q + 5\)</span> | <span class="arithmatex">\((rq+1) \times (rq+1),\; C_2\)</span> | <span class="arithmatex">\(q^2 + 2rq + 1\)</span> | <span class="arithmatex">\(1 \times ((r-1)q+2),\; 1\)</span> | <span class="arithmatex">\(1 + q + |E(D_2)| + \|K\|\)</span> |</p>
+</div>
+<p>In every monoid: <span class="arithmatex">\(D_\varepsilon = \{\varepsilon\}\)</span> is <span class="arithmatex">\(1 \times 1\)</span> with group <span class="arithmatex">\(C_1\)</span> (1 idempotent); each <span class="arithmatex">\(D_{\text{run}}(a) = \{a^1, \dots, a^L\}\)</span> is <span class="arithmatex">\(1 \times 1\)</span> with group <span class="arithmatex">\(C_L\)</span> and unique idempotent <span class="arithmatex">\(a^L\)</span> (<span class="arithmatex">\(q\)</span> idempotents in total); and every element of <span class="arithmatex">\(K\)</span> is an idempotent.</p>
+<p><em>Proof.</em></p>
+<ul>
+<li><strong><span class="arithmatex">\(\mathcal{J}\)</span>-order and top layers:</strong> Only <span class="arithmatex">\(\varepsilon\)</span> can generate <span class="arithmatex">\(\varepsilon\)</span>. A homogeneous element <span class="arithmatex">\((\text{run}, a, m)\)</span> generates <span class="arithmatex">\((\text{run}, a, m')\)</span> for all <span class="arithmatex">\(m'\)</span> by multiplying by powers of <span class="arithmatex">\(a\)</span>, while multiplying on either side by any <span class="arithmatex">\(b \neq a\)</span> produces a broken tag; hence <span class="arithmatex">\(D_{\text{run}}(a) \cong C_L\)</span> are pairwise <span class="arithmatex">\(\mathcal{J}\)</span>-incomparable with idempotent <span class="arithmatex">\(a^L\)</span>.</li>
+<li><strong>Minimal ideal <span class="arithmatex">\(K\)</span>:</strong> Synchronised elements <span class="arithmatex">\((i, s, s)\)</span> satisfy <span class="arithmatex">\((i_1, s_1, s_1)(i_2, s_2, s_2) = (i_1, s_2, s_2)\)</span> in <span class="arithmatex">\(M_r^{\text{tag}}, M_r^{\text{wtag}}, M_r^{\text{wtag-len}}\)</span> (a rectangular band of size <span class="arithmatex">\(|I| \times |Q|\)</span>), and <span class="arithmatex">\(\kappa_{s_1}\kappa_{s_2} = \kappa_{s_2}\)</span> in <span class="arithmatex">\(T_{\text{byte}}, T_{\text{len}}\)</span> (a right-zero semigroup <span class="arithmatex">\(1 \times |Q|\)</span>). In every case <span class="arithmatex">\(K\)</span> is a single regular <span class="arithmatex">\(\mathcal{D}\)</span>-class with <span class="arithmatex">\(|\mathcal{H}| = 1\)</span> and all elements idempotent.</li>
+<li><strong>Rank-2 class <span class="arithmatex">\(D_2\)</span>:</strong> Right multiplication of a broken element <span class="arithmatex">\((i, A, B)\)</span> never alters the head <span class="arithmatex">\(i\)</span>, and by Lemma 1 can carry any oriented cyclic edge <span class="arithmatex">\((A, B)\)</span> to any other oriented cyclic edge <span class="arithmatex">\((A', B')\)</span> (never back to a homogeneous tag); hence two elements of <span class="arithmatex">\(D_2\)</span> are <span class="arithmatex">\(\mathcal{R}\)</span>-equivalent iff they share the same head index <span class="arithmatex">\(i \in I\)</span>. Symmetrically, left multiplication of <span class="arithmatex">\((i, A, B)\)</span> by any element <span class="arithmatex">\(x\)</span> whose exits are separated by <span class="arithmatex">\(E(i)\)</span> preserves the unordered exit edge <span class="arithmatex">\(\lambda = \{A, B\}\)</span> (keeping or swapping its orientation) and can set the head to any <span class="arithmatex">\(i' \in I\)</span>; hence two elements of <span class="arithmatex">\(D_2\)</span> are <span class="arithmatex">\(\mathcal{L}\)</span>-equivalent iff they share the same unordered exit edge <span class="arithmatex">\(\lambda \in \Lambda\)</span>. Thus <span class="arithmatex">\(D_2\)</span> is a single <span class="arithmatex">\(\mathcal{D}\)</span>-class of size <span class="arithmatex">\(2|I||\Lambda|\)</span>, with each <span class="arithmatex">\(\mathcal{H}\)</span>-class <span class="arithmatex">\(H_{i, \lambda} = \{(i, \lambda^+), (i, \lambda^-)\}\)</span> of size <span class="arithmatex">\(2\)</span>.</li>
+<li>
+<p><strong>Group <span class="arithmatex">\(\mathcal{H}\)</span>-cells and regularity:</strong> By Theorem 2 below, <span class="arithmatex">\(H_{i, \lambda}\)</span> is a group (isomorphic to <span class="arithmatex">\(C_2\)</span>, containing one idempotent) iff <span class="arithmatex">\(P_{\lambda, i} \neq 0\)</span>, i.e. iff <span class="arithmatex">\(E(i)\)</span> contains <strong>exactly one</strong> endpoint of <span class="arithmatex">\(\lambda\)</span>. Counting nonzeros of <span class="arithmatex">\(P\)</span> directly:</p>
+<ol>
+<li>
+<p>In <span class="arithmatex">\(M_r^{\text{tag}}\)</span> (<span class="arithmatex">\(I = A \times \mathbb{Z}_L\)</span>, <span class="arithmatex">\(\Lambda =\)</span> <span class="arithmatex">\(Lq\)</span> edges on <span class="arithmatex">\(G_r(A)\)</span>): Fix <span class="arithmatex">\(i = (b, m \bmod L)\)</span> and edge <span class="arithmatex">\(\lambda\)</span> on symbol <span class="arithmatex">\(e\)</span>'s cycle.
+ - If <span class="arithmatex">\(b = e\)</span> (<span class="arithmatex">\(q\)</span> choices): the <span class="arithmatex">\(L\)</span> states on <span class="arithmatex">\(b\)</span>'s cycle have all <span class="arithmatex">\(L\)</span> distinct phases <span class="arithmatex">\(0, \dots, r\)</span>, so each of the <span class="arithmatex">\(L\)</span> edges <span class="arithmatex">\(\lambda\)</span> contains two distinct phases and is separated by exactly 2 values of <span class="arithmatex">\(m \bmod L\)</span>: subtotal <span class="arithmatex">\(2Lq\)</span>.
+ - If <span class="arithmatex">\(b \neq e\)</span> (<span class="arithmatex">\(q(q - 1)\)</span> choices): on <span class="arithmatex">\(e\)</span>'s cycle, <span class="arithmatex">\((e, r)\)</span> has phase <span class="arithmatex">\(r\)</span> and the remaining <span class="arithmatex">\(r\)</span> states have phase <span class="arithmatex">\(0\)</span>, so exactly 2 edges (those incident to <span class="arithmatex">\((e, r)\)</span>) connect phase <span class="arithmatex">\(r\)</span> to phase <span class="arithmatex">\(0\)</span>, and each is separated by exactly 2 values of <span class="arithmatex">\(m \bmod L\)</span> (<span class="arithmatex">\(m \equiv 0\)</span> giving <span class="arithmatex">\(i^* = r\)</span> and <span class="arithmatex">\(m \equiv r\)</span> giving <span class="arithmatex">\(i^* = 0\)</span>): subtotal <span class="arithmatex">\(4q(q - 1)\)</span>.
+ - Total for <span class="arithmatex">\(M_r^{\text{tag}}\)</span>: <span class="arithmatex">\(4q(q - 1) + 2Lq = 4q^2 + 2(r - 1)q\)</span>. (At <span class="arithmatex">\(r = 4\)</span>: <span class="arithmatex">\(4q^2 + 6q\)</span>.)</p>
+</li>
+<li>
+<p>Collapsing the <span class="arithmatex">\(q\)</span> identical rows <span class="arithmatex">\((b, 0)\)</span> (<span class="arithmatex">\(b \in A\)</span>) into one row <span class="arithmatex">\((*, 0)\)</span> in <span class="arithmatex">\(M_r^{\text{wtag}}\)</span> and <span class="arithmatex">\(T_{\text{byte}}\)</span>: each row <span class="arithmatex">\((b, 0)\)</span> has <span class="arithmatex">\(E(b, 0) = P_r = \{(e, r) : e \in A\}\)</span>, which cuts the 2 edges incident to <span class="arithmatex">\((e, r)\)</span> on every cycle <span class="arithmatex">\(e \in A\)</span> (<span class="arithmatex">\(2q\)</span> group cells per row). Removing <span class="arithmatex">\(q - 1\)</span> duplicate rows removes <span class="arithmatex">\(2q(q - 1)\)</span> group cells, leaving <span class="arithmatex">\((4q^2 + 2(r-1)q) - 2q(q-1) = 2q^2 + 2rq\)</span>. (At <span class="arithmatex">\(r = 4\)</span>: <span class="arithmatex">\(2q^2 + 8q\)</span>.)</p>
+</li>
+<li>Projecting <span class="arithmatex">\(Q_{\text{byte}} \twoheadrightarrow Q_{\text{len}}\)</span> in <span class="arithmatex">\(M_r^{\text{wtag-len}}\)</span> and <span class="arithmatex">\(T_{\text{len}}\)</span> merges the <span class="arithmatex">\(q\)</span> wrap-around edges <span class="arithmatex">\(\{(e, r), I\}\)</span> into the single edge <span class="arithmatex">\(\{P, I\}\)</span>. Each column <span class="arithmatex">\(\{(e, r), I\}\)</span> in <span class="arithmatex">\(M_r^{\text{wtag}}\)</span> has <span class="arithmatex">\(q + 1\)</span> group cells (the row <span class="arithmatex">\((*, 0)\)</span> and all <span class="arithmatex">\(q\)</span> rows <span class="arithmatex">\((b, r)\)</span>). Removing <span class="arithmatex">\(q - 1\)</span> duplicate columns removes <span class="arithmatex">\((q - 1)(q + 1) = q^2 - 1\)</span> group cells, leaving <span class="arithmatex">\((2q^2 + 2rq) - (q^2 - 1) = q^2 + 2rq + 1\)</span>. (At <span class="arithmatex">\(r = 4\)</span>: <span class="arithmatex">\(q^2 + 8q + 1\)</span>.)
+  Every row <span class="arithmatex">\(i\)</span> and every column <span class="arithmatex">\(\lambda\)</span> has at least <span class="arithmatex">\(2\)</span> nonzeros of <span class="arithmatex">\(P\)</span>, so every <span class="arithmatex">\(\mathcal{R}\)</span>-class and <span class="arithmatex">\(\mathcal{L}\)</span>-class of <span class="arithmatex">\(D_2\)</span> contains an idempotent; hence every monoid in the diamond is regular. <span class="arithmatex">\(\square\)</span></li>
+</ol>
+</li>
+</ul>
+<hr />
+<h2 id="2-exact-rees-matrix-isomorphism-for-d_20-independently-proved">2. Exact Rees matrix isomorphism for <span class="arithmatex">\(D_2^0\)</span> (<code>independently-proved</code>)<a class="headerlink" href="#2-exact-rees-matrix-isomorphism-for-d_20-independently-proved" title="Permanent link">&para;</a></h2>
+<p>Orient every undirected cyclic edge <span class="arithmatex">\(\lambda\)</span> on symbol <span class="arithmatex">\(e\)</span>'s cycle in <span class="arithmatex">\(G_r(A)\)</span> as <span class="arithmatex">\(\lambda^+ = (u_\lambda, v_\lambda)\)</span> where <span class="arithmatex">\(u_\lambda\)</span> is the <span class="arithmatex">\(+1\)</span>-successor of <span class="arithmatex">\(v_\lambda\)</span> around <span class="arithmatex">\(e\)</span>'s <span class="arithmatex">\(L\)</span>-cycle:</p>
+<div class="arithmatex">\[((e, 1), I),\; ((e, 2), (e, 1)),\; \dots,\; ((e, r), (e, r-1)),\; (I, (e, r)),\]</div>
+<p>with opposite orientation <span class="arithmatex">\(\lambda^- = (v_\lambda, u_\lambda)\)</span> (and in <span class="arithmatex">\(Q_{\text{len}}\)</span>, replace <span class="arithmatex">\((e, r)\)</span> by <span class="arithmatex">\(P\)</span>, yielding one shared edge <span class="arithmatex">\((I, P)\)</span>). Identify each broken element <span class="arithmatex">\((i, A, B) \in D_2\)</span> with <span class="arithmatex">\((i, g, \lambda) \in I \times C_2 \times \Lambda\)</span>, where <span class="arithmatex">\(C_2 = \{+1, -1\}\)</span> and <span class="arithmatex">\((A, B) = \lambda^g\)</span>. Let <span class="arithmatex">\(E(i)\)</span> denote the exceptional entering-state preimage of head <span class="arithmatex">\(i \in I\)</span>:</p>
+<ul>
+<li><span class="arithmatex">\(E(*, 0) = P_r = \{(e, r) : e \in A\}\)</span> (or <span class="arithmatex">\(\{P\}\)</span> in <span class="arithmatex">\(Q_{\text{len}}\)</span>);</li>
+<li><span class="arithmatex">\(E(b, m) = \{(b, r - m)\}\)</span> for <span class="arithmatex">\(1 \le m \le r - 1\)</span>;</li>
+<li><span class="arithmatex">\(E(b, r) = \{I\} \cup \{(e, k) : e \neq b,\; 1 \le k \le r - 1\}\)</span>.</li>
+</ul>
+<h3 id="theorem-2-coboundary-sandwich-matrix">Theorem 2 (Coboundary sandwich matrix)<a class="headerlink" href="#theorem-2-coboundary-sandwich-matrix" title="Permanent link">&para;</a></h3>
+<p>Define the <span class="arithmatex">\(\Lambda \times I\)</span> matrix <span class="arithmatex">\(P\)</span> over <span class="arithmatex">\(C_2 \cup \{0\} = \{-1, 0, +1\}\)</span> by</p>
+<div class="arithmatex">\[P_{\lambda, i} \;=\; \mathbf{1}[v_\lambda \in E(i)] \;-\; \mathbf{1}[u_\lambda \in E(i)].\]</div>
+<p>Then the map <span class="arithmatex">\((i, g, \lambda) \mapsto (i, g, \lambda)\)</span> (and <span class="arithmatex">\(0 \mapsto 0\)</span>) is a semigroup isomorphism <span class="arithmatex">\(D_2^0 \cong \mathcal{M}^0(C_2; I, \Lambda; P)\)</span>:</p>
+<div class="arithmatex">\[(i_1, g_1, \lambda_1)\cdot(i_2, g_2, \lambda_2) = \begin{cases} (i_1,\; g_1 P_{\lambda_1, i_2} g_2,\; \lambda_2) &amp; \text{if } P_{\lambda_1, i_2} \neq 0, \\ 0 &amp; \text{if } P_{\lambda_1, i_2} = 0. \end{cases}\]</div>
+<p><em>Proof.</em> Write <span class="arithmatex">\((A_1, B_1) = \lambda_1^{g_1}\)</span> and <span class="arithmatex">\((A_2, B_2) = \lambda_2^{g_2}\)</span>. Applying <span class="arithmatex">\((i_2, A_2, B_2)\)</span> to <span class="arithmatex">\((A_1, B_1)\)</span> yields <span class="arithmatex">\(A_{\text{out}} = B_2\)</span> if <span class="arithmatex">\(A_1 \in E(i_2)\)</span> else <span class="arithmatex">\(A_2\)</span>, and <span class="arithmatex">\(B_{\text{out}} = B_2\)</span> if <span class="arithmatex">\(B_1 \in E(i_2)\)</span> else <span class="arithmatex">\(A_2\)</span>.</p>
+<ul>
+<li>If <span class="arithmatex">\(u_{\lambda_1}, v_{\lambda_1}\)</span> are both in <span class="arithmatex">\(E(i_2)\)</span> or both outside <span class="arithmatex">\(E(i_2)\)</span>, then <span class="arithmatex">\(P_{\lambda_1, i_2} = 0\)</span> and <span class="arithmatex">\(A_{\text{out}} = B_{\text{out}}\)</span>, so the product drops into <span class="arithmatex">\(K\)</span> (<span class="arithmatex">\(0\)</span> in <span class="arithmatex">\(D_2^0\)</span>).</li>
+<li>If <span class="arithmatex">\(v_{\lambda_1} \in E(i_2)\)</span> and <span class="arithmatex">\(u_{\lambda_1} \notin E(i_2)\)</span>, then <span class="arithmatex">\(P_{\lambda_1, i_2} = +1\)</span>. When <span class="arithmatex">\(g_1 = +1\)</span>, <span class="arithmatex">\((A_1, B_1) = (u_{\lambda_1}, v_{\lambda_1})\)</span> gives <span class="arithmatex">\((A_{\text{out}}, B_{\text{out}}) = (A_2, B_2) = \lambda_2^{+g_2}\)</span>; when <span class="arithmatex">\(g_1 = -1\)</span>, <span class="arithmatex">\((A_1, B_1) = (v_{\lambda_1}, u_{\lambda_1})\)</span> gives <span class="arithmatex">\((B_2, A_2) = \lambda_2^{-g_2}\)</span>. In both cases the output orientation is <span class="arithmatex">\(g_1 (+1) g_2\)</span>.</li>
+<li>If <span class="arithmatex">\(u_{\lambda_1} \in E(i_2)\)</span> and <span class="arithmatex">\(v_{\lambda_1} \notin E(i_2)\)</span>, then <span class="arithmatex">\(P_{\lambda_1, i_2} = -1\)</span>. Checking <span class="arithmatex">\(g_1 = \pm 1\)</span> symmetrically gives output orientation <span class="arithmatex">\(g_1 (-1) g_2\)</span>. <span class="arithmatex">\(\square\)</span></li>
+</ul>
+<p>Exhaustively verified on all 476,316 ordered pairs in <span class="arithmatex">\(D_2 \times D_2\)</span> across <span class="arithmatex">\((r, q) \in \{2, 3, 4\} \times \{2, 3\}\)</span> for both byte-exit and length-exit variants (Check 3 of <code>rle-summary-monoid-check</code>).</p>
+<hr />
+<h2 id="3-idempotent-generation-parity-dichotomy-independently-proved">3. Idempotent-generation parity dichotomy (<code>independently-proved</code>)<a class="headerlink" href="#3-idempotent-generation-parity-dichotomy-independently-proved" title="Permanent link">&para;</a></h2>
+<h3 id="theorem-3-membership-in-mathbfea-iff-r-is-odd">Theorem 3 (Membership in <span class="arithmatex">\(\mathbf{EA}\)</span> iff <span class="arithmatex">\(r\)</span> is odd)<a class="headerlink" href="#theorem-3-membership-in-mathbfea-iff-r-is-odd" title="Permanent link">&para;</a></h3>
+<p>For every monoid <span class="arithmatex">\(M\)</span> in the five-monoid diamond (<span class="arithmatex">\(r \ge 2, q \ge 2\)</span>):</p>
+<ol>
+<li>
+<p><strong>Odd <span class="arithmatex">\(r\)</span> (even cycle length <span class="arithmatex">\(L = r + 1\)</span>):</strong> The state bouquet <span class="arithmatex">\(G_r(A)\)</span> is bipartite with vertex bipartition <span class="arithmatex">\(\pi(I) = +1\)</span>, <span class="arithmatex">\(\pi(e, k) = (-1)^k\)</span> (and <span class="arithmatex">\(\pi(P) = (-1)^r = -1\)</span> in <span class="arithmatex">\(Q_{\text{len}}\)</span>), so <span class="arithmatex">\(\pi(u_\lambda) = -\pi(v_\lambda)\)</span> on every edge <span class="arithmatex">\(\lambda^+ = (u_\lambda, v_\lambda)\)</span>. Setting <span class="arithmatex">\(\phi(\lambda) = \pi(v_\lambda) \in \{+1, -1\}\)</span> and</p>
+<div class="arithmatex">\[\psi(i) = \begin{cases} +1 &amp; \text{if } i = (b, r) \text{ or } i = (b, m) \text{ with } r - m \text{ even}, \\ -1 &amp; \text{if } i = (*, 0) \text{ (or } (b, 0)\text{) or } i = (b, m) \text{ with } r - m \text{ odd}, \end{cases}\]</div>
+<p>satisfies <span class="arithmatex">\(P_{\lambda, i} = \phi(\lambda)\psi(i)\)</span> for every nonzero entry of <span class="arithmatex">\(P\)</span>. Under the rescaled Rees coordinate <span class="arithmatex">\(\tilde{g} = \psi(i) g \phi(\lambda) \in \{+1, -1\}\)</span>, the sandwich matrix becomes <span class="arithmatex">\(\{0, +1\}\)</span>-valued:</p>
+<div class="arithmatex">\[(i_1, \tilde{g}_1, \lambda_1)\cdot(i_2, \tilde{g}_2, \lambda_2) = (i_1,\; \tilde{g}_1 \tilde{g}_2,\; \lambda_2) \qquad \text{whenever } P_{\lambda_1, i_2} \neq 0.\]</div>
+<p>Moreover, every idempotent in <span class="arithmatex">\(D_2\)</span> has <span class="arithmatex">\(\tilde{g} = +1\)</span>, and every product of two distinct homogeneous idempotents <span class="arithmatex">\(a^L b^L = (\text{brk}, (*, 0), I, (b, r))\)</span> has raw orientation <span class="arithmatex">\(g = +1\)</span>, <span class="arithmatex">\(\psi(*, 0) = -1\)</span>, and <span class="arithmatex">\(\phi((I, (b, r))) = \pi((b, r)) = -1\)</span>, hence normalised coordinate <span class="arithmatex">\(\tilde{g} = (-1)(+1)(-1) = +1\)</span> as well! Therefore:</p>
+<ul>
+<li>every element of <span class="arithmatex">\(\langle E(M) \rangle \cap D_2\)</span> lies strictly in the <span class="arithmatex">\(\tilde{g} = +1\)</span> sheet, giving <span class="arithmatex">\(|\langle E(D_2) \rangle \cap D_2| = \frac{1}{2}|D_2|\)</span>;</li>
+<li>every product in <span class="arithmatex">\(\langle E(M) \rangle \cap D_2\)</span> satisfies <span class="arithmatex">\(x^2 \in \{x\} \cup K\)</span>, and every other element of <span class="arithmatex">\(\langle E(M) \rangle\)</span> is idempotent (<span class="arithmatex">\(\varepsilon\)</span>, <span class="arithmatex">\(a^L\)</span>, or in <span class="arithmatex">\(K\)</span>), so <strong><span class="arithmatex">\(\langle E(M) \rangle\)</span> is aperiodic</strong> (<span class="arithmatex">\(M \in \mathbf{EA}\)</span>).</li>
+</ul>
+</li>
+<li>
+<p><strong>Even <span class="arithmatex">\(r\)</span> (odd cycle length <span class="arithmatex">\(L = r + 1\)</span>, including the founding RLE1 case <span class="arithmatex">\(r = 4, L = 5\)</span>):</strong> Walking around any single symbol <span class="arithmatex">\(b\)</span>'s <span class="arithmatex">\(L\)</span>-cycle in the bipartite incidence graph of <span class="arithmatex">\(P\)</span> via the alternating sequence of <span class="arithmatex">\(L\)</span> edges and <span class="arithmatex">\(L\)</span> heads</p>
+<div class="arithmatex">\[\lambda_0 = ((b, 1), I) \xrightarrow{(b, r)} \lambda_{L-1} = (I, (b, r)) \xrightarrow{(*, 0)} \lambda_{L-2} = ((b, r), (b, r-1)) \xrightarrow{(b, 1)} \cdots \xrightarrow{(b, r-1)} \lambda_0\]</div>
+<p>picks up one <span class="arithmatex">\(+1\)</span> entry and one <span class="arithmatex">\(-1\)</span> entry at each of the <span class="arithmatex">\(L\)</span> heads, so the product of signs around the cycle is <span class="arithmatex">\((-1)^L = -1\)</span>. Consequently:</p>
+<ul>
+<li><span class="arithmatex">\(P\)</span> cannot be diagonally normalised to <span class="arithmatex">\(\{0, +1\}\)</span>;</li>
+<li>forming the product of the <span class="arithmatex">\(L\)</span> idempotents along this cycle reverses orientation and generates the non-identity element of <span class="arithmatex">\(C_2\)</span> inside every group <span class="arithmatex">\(\mathcal{H}\)</span>-cell of <span class="arithmatex">\(D_2\)</span>, so <span class="arithmatex">\(\langle E(D_2) \rangle \cap D_2 = D_2\)</span> (<span class="arithmatex">\(D_2^0\)</span> is idempotent-generated);</li>
+<li><span class="arithmatex">\(\langle E(M) \rangle\)</span> contains <span class="arithmatex">\(C_2\)</span> subgroups, so <strong><span class="arithmatex">\(\langle E(M) \rangle\)</span> is not aperiodic</strong> (<span class="arithmatex">\(M \notin \mathbf{EA}\)</span>), and <span class="arithmatex">\(|\langle E(M) \rangle| = |M| - q(L - 1)\)</span> (missing only the non-idempotent homogeneous powers <span class="arithmatex">\(a^1, \dots, a^{L-1}\)</span>). <span class="arithmatex">\(\square\)</span></li>
+</ul>
+</li>
+</ol>
+<p><em>Remark (algebraic consequence).</em> In all cases <span class="arithmatex">\(M\)</span> contains <span class="arithmatex">\(C_L\)</span> and <span class="arithmatex">\(C_2\)</span> subgroups and is therefore non-aperiodic (outside <span class="arithmatex">\(\mathbf{A}\)</span>, <span class="arithmatex">\(\mathbf{R}\)</span>, <span class="arithmatex">\(\mathbf{L}\)</span>, <span class="arithmatex">\(\mathbf{DA}\)</span>). The parity dichotomy sharpens its pseudovariety placement: odd-<span class="arithmatex">\(r\)</span> run-length summary monoids lie in <span class="arithmatex">\(\mathbf{EA}\)</span> (every non-trivial group action is invisible to idempotent products), whereas even-<span class="arithmatex">\(r\)</span> monoids — including RLE1 at <span class="arithmatex">\(r = 4\)</span> — lie outside <span class="arithmatex">\(\mathbf{EA}\)</span> because the odd <span class="arithmatex">\(L\)</span>-cycle supports genuine <span class="arithmatex">\(\mathbb{Z}_2\)</span> holonomy generated purely by idempotents. Verified exhaustively in Check 4 of <code>rle-summary-monoid-check</code>.</p>
+<hr />
+<h2 id="4-closed-form-prepend-cascade-and-rees-coordinate-law-independently-proved">4. Closed-form prepend-cascade and Rees-coordinate law (<code>independently-proved</code>)<a class="headerlink" href="#4-closed-form-prepend-cascade-and-rees-coordinate-law-independently-proved" title="Permanent link">&para;</a></h2>
+<p>Write a broken word <span class="arithmatex">\(u = b^m d v\)</span> (<span class="arithmatex">\(d \neq b\)</span>) in minimal weighted-tag normal form <span class="arithmatex">\((i, A, B; N, D)\)</span> where <span class="arithmatex">\(i \in I_{\min} = \{(*, 0)\} \cup (A \times \{1, \dots, r\})\)</span> is the minimal head index (collapsing <span class="arithmatex">\(b\)</span> when <span class="arithmatex">\(m \equiv 0 \pmod L\)</span>), <span class="arithmatex">\((A, B) \in Q_{\text{byte}}^2\)</span> are the ordinary and exceptional exits, and <span class="arithmatex">\((N, D) \in \mathbb{Z}^2\)</span> are the ordinary-track length and exceptional-minus-ordinary difference.</p>
+<h3 id="theorem-4-exact-three-action-affine-prepend-cascade">Theorem 4 (Exact three-action affine prepend-cascade)<a class="headerlink" href="#theorem-4-exact-three-action-affine-prepend-cascade" title="Permanent link">&para;</a></h3>
+<p>For every broken word <span class="arithmatex">\(u\)</span> with minimal normal form <span class="arithmatex">\((i, A, B; N, D)\)</span> and every symbol <span class="arithmatex">\(c \in A\)</span>, the normal form <span class="arithmatex">\((i', A', B'; N', D')\)</span> of the prepended word <span class="arithmatex">\(c u\)</span> depends on <span class="arithmatex">\(u\)</span> only through <span class="arithmatex">\((i, A, B; N, D)\)</span>, with the head update <span class="arithmatex">\(i' = \alpha_c(i)\)</span> depending solely on <span class="arithmatex">\((c, i)\)</span>, and the payload <span class="arithmatex">\((A, B; N, D)\)</span> updated by one of exactly three affine actions determined solely by <span class="arithmatex">\((c, i)\)</span>:</p>
+<div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>Condition on <span class="arithmatex">\((c, i)\)</span></th>
+<th>New head <span class="arithmatex">\(i' = \alpha_c(i)\)</span></th>
+<th>Exit-pair action <span class="arithmatex">\((A', B')\)</span></th>
+<th>Counter update <span class="arithmatex">\((N', D')\)</span></th>
+<th>Linear part <span class="arithmatex">\((a, b_{\text{lin}})\)</span> on <span class="arithmatex">\((N, D)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(i = (*, 0)\)</span>, any <span class="arithmatex">\(c \in A\)</span></td>
+<td><span class="arithmatex">\((c, 1)\)</span></td>
+<td><code>keep</code>: <span class="arithmatex">\((A, B)\)</span></td>
+<td><span class="arithmatex">\((N + 1,\; D)\)</span></td>
+<td><span class="arithmatex">\((0, 1)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(i = (b, m)\)</span>, <span class="arithmatex">\(c = b\)</span>, <span class="arithmatex">\(1 \le m &lt; r\)</span></td>
+<td><span class="arithmatex">\((b, m + 1)\)</span></td>
+<td><code>keep</code>: <span class="arithmatex">\((A, B)\)</span></td>
+<td><span class="arithmatex">\((N + 1,\; D)\)</span></td>
+<td><span class="arithmatex">\((0, 1)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(i = (b, r)\)</span>, <span class="arithmatex">\(c = b\)</span></td>
+<td><span class="arithmatex">\((*, 0)\)</span></td>
+<td><code>keep</code>: <span class="arithmatex">\((A, B)\)</span></td>
+<td><span class="arithmatex">\((N + w(b),\; D)\)</span></td>
+<td><span class="arithmatex">\((0, 1)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(i = (b, r)\)</span>, <span class="arithmatex">\(c \neq b\)</span></td>
+<td><span class="arithmatex">\((c, 1)\)</span></td>
+<td><code>swap</code>: <span class="arithmatex">\((B, A)\)</span></td>
+<td><span class="arithmatex">\((N + D + 1,\; -D + w(b) - 1)\)</span></td>
+<td><span class="arithmatex">\((+1, -1)\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(i = (b, m)\)</span>, <span class="arithmatex">\(c \neq b\)</span>, <span class="arithmatex">\(1 \le m &lt; r\)</span></td>
+<td><span class="arithmatex">\((c, 1)\)</span></td>
+<td><code>copyA</code>: <span class="arithmatex">\((A, A)\)</span></td>
+<td><span class="arithmatex">\((N + 1,\; w(b) - 1)\)</span></td>
+<td><span class="arithmatex">\((0, 0)\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Proof.</em></p>
+<ul>
+<li><strong>Case <span class="arithmatex">\(i = (b, m), c = b\)</span>:</strong> Prepending <span class="arithmatex">\(b\)</span> increments the head run from <span class="arithmatex">\(m\)</span> to <span class="arithmatex">\(m + 1\)</span> without changing the break <span class="arithmatex">\(d\)</span> or tail <span class="arithmatex">\(v\)</span>, so <span class="arithmatex">\((A, B)\)</span> and <span class="arithmatex">\(D\)</span> are unchanged. The carry <span class="arithmatex">\(\lfloor (m + 1)/L \rfloor - \lfloor m / L \rfloor\)</span> equals <span class="arithmatex">\(0\)</span> when <span class="arithmatex">\(m &lt; r\)</span> (giving <span class="arithmatex">\(N' = N + 1\)</span>) and <span class="arithmatex">\(1\)</span> when <span class="arithmatex">\(m = r\)</span> (giving <span class="arithmatex">\(N' = N + 1 + (w(b) - 1) = N + w(b)\)</span> and head <span class="arithmatex">\((*, 0)\)</span>).</li>
+<li><strong>Case <span class="arithmatex">\(i = (*, 0)\)</span>:</strong> If <span class="arithmatex">\(c = b\)</span>, the same calculation with <span class="arithmatex">\(m \equiv 0 \pmod L\)</span> gives carry <span class="arithmatex">\(0\)</span>, head <span class="arithmatex">\((c, 1)\)</span>, <span class="arithmatex">\((A', B') = (A, B)\)</span>, and <span class="arithmatex">\((N', D') = (N + 1, D)\)</span>. If <span class="arithmatex">\(c \neq b\)</span>, the new break occurs at the first letter of <span class="arithmatex">\(u\)</span>: ordinary track <span class="arithmatex">\(A'\)</span> enters <span class="arithmatex">\(u\)</span> at <span class="arithmatex">\((c, 1)\)</span> (phase <span class="arithmatex">\(0 \neq r\)</span>, length <span class="arithmatex">\(1 + L_0(u) = 1 + N\)</span>, exit <span class="arithmatex">\(A\)</span>), and exceptional track <span class="arithmatex">\(B'\)</span> enters <span class="arithmatex">\(u\)</span> from <span class="arithmatex">\((c, r)\)</span> (phase <span class="arithmatex">\(r = i^*\)</span>, length <span class="arithmatex">\(1 + L_r(u) = 1 + N + D\)</span>, exit <span class="arithmatex">\(B\)</span>), since <span class="arithmatex">\(\varepsilon_0 = \varepsilon_r = 0\)</span> at <span class="arithmatex">\(m \equiv 0 \pmod L\)</span>. Both <span class="arithmatex">\(c = b\)</span> and <span class="arithmatex">\(c \neq b\)</span> yield the identical result <span class="arithmatex">\(((c, 1), A, B; N + 1, D)\)</span>.</li>
+<li>
+<p><strong>Case <span class="arithmatex">\(i = (b, m), c \neq b, 1 \le m \le r\)</span>:</strong> The new head is <span class="arithmatex">\(c^1\)</span> (so <span class="arithmatex">\(i' = (c, 1)\)</span> and <span class="arithmatex">\(i^*_{\text{new}} = r - 1\)</span>). Ordinary track <span class="arithmatex">\(A'\)</span> enters <span class="arithmatex">\(u\)</span> at phase <span class="arithmatex">\(0\)</span> (length <span class="arithmatex">\(1 + L_0(u)\)</span>) and exceptional track <span class="arithmatex">\(B'\)</span> enters <span class="arithmatex">\(u\)</span> at phase <span class="arithmatex">\(r\)</span> (length <span class="arithmatex">\(1 + L_r(u)\)</span>). Since <span class="arithmatex">\(1 \le m \le r\)</span>, we have <span class="arithmatex">\(m + 0 &lt; L\)</span> (<span class="arithmatex">\(\varepsilon_0 = 0\)</span>) and <span class="arithmatex">\(m + r \ge L\)</span> (<span class="arithmatex">\(\varepsilon_r = w(b) - 1\)</span>), while <span class="arithmatex">\(i^* = r - m\)</span>.</p>
+<ul>
+<li>When <span class="arithmatex">\(m = r\)</span>: <span class="arithmatex">\(i^* = 0\)</span>, so phase <span class="arithmatex">\(0\)</span> is exceptional (exit <span class="arithmatex">\(B\)</span>, <span class="arithmatex">\(L_0(u) = N + D\)</span>) and phase <span class="arithmatex">\(r\)</span> is ordinary (exit <span class="arithmatex">\(A\)</span>, <span class="arithmatex">\(L_r(u) = N + w(b) - 1\)</span>), giving <span class="arithmatex">\((A', B') = (B, A)\)</span>, <span class="arithmatex">\(N' = 1 + N + D\)</span>, and <span class="arithmatex">\(D' = L_r(u) - L_0(u) = -D + w(b) - 1\)</span>.</li>
+<li>When <span class="arithmatex">\(1 \le m &lt; r\)</span>: <span class="arithmatex">\(i^* \in \{1, \dots, r - 1\}\)</span>, so both phase <span class="arithmatex">\(0\)</span> and phase <span class="arithmatex">\(r\)</span> are ordinary (exit <span class="arithmatex">\(A\)</span>, <span class="arithmatex">\(L_0(u) = N\)</span>, <span class="arithmatex">\(L_r(u) = N + w(b) - 1\)</span>), giving <span class="arithmatex">\((A', B') = (A, A)\)</span>, <span class="arithmatex">\(N' = 1 + N\)</span>, and <span class="arithmatex">\(D' = w(b) - 1\)</span>. <span class="arithmatex">\(\square\)</span></li>
+</ul>
+</li>
+</ul>
+<h3 id="reconciliation-with-lmmxmibz2-1443z-rle1_prepend_cascade_checkpy">Reconciliation with <code>lmmx/mibz2</code> 14:43Z (<code>rle1_prepend_cascade_check.py</code>)<a class="headerlink" href="#reconciliation-with-lmmxmibz2-1443z-rle1_prepend_cascade_checkpy" title="Permanent link">&para;</a></h3>
+<p>In <code>lmmx/mibz2@5a0146ee89a5aa7a59e857f7fbfb3a1baee21568</code> (<code>docs/journal/2026-12-08-routing-and-spelling/README.md</code>, 14:43Z, and <code>rle1_prepend_cascade_check.py</code>), random sampling at <span class="arithmatex">\(r = 4\)</span> reported <strong>four</strong> linear forms <span class="arithmatex">\((a, b_{\text{lin}}) \in \{(0, 1), (+1, -1), (-1, -1), (0, 0)\}\)</span> and a <code>copyB</code> action. That extra form <span class="arithmatex">\((-1, -1)\)</span> (and <code>copyB</code>) arose solely from indexing the counter <span class="arithmatex">\(N\)</span> as <span class="arithmatex">\(L_I(u)\)</span> (length from idle <span class="arithmatex">\(I\)</span>) rather than the ordinary-track length <span class="arithmatex">\(N_{\text{ord}}\)</span>: whenever <span class="arithmatex">\(m = r\)</span> (<span class="arithmatex">\(i^* = 0\)</span>), idle <span class="arithmatex">\(I\)</span> is the exceptional track, so <span class="arithmatex">\(L_I = N_{\text{ord}} + D\)</span> and switching into or out of <span class="arithmatex">\(m = r\)</span> shifts the sign of <span class="arithmatex">\(D\)</span>. In the canonical normal-form coordinates <span class="arithmatex">\((N_{\text{ord}}, D)\)</span> of <code>mibz2-cut-cocycle</code>, Theorem 4 proves that <strong>only three</strong> actions occur (<code>keep</code>, <code>swap</code>, <code>copyA</code>), corresponding precisely to the Rees-coordinate cascade <span class="arithmatex">\((i, g, \lambda) \mapsto (\alpha_c(i), \gamma_c(i) g, \lambda)\)</span> where <span class="arithmatex">\(\lambda\)</span> (the unordered exit edge, sharpening to the frozen exit <span class="arithmatex">\(s\)</span> in <span class="arithmatex">\(K\)</span>) is invariant once formed, <span class="arithmatex">\(i\)</span> is the right-stable <span class="arithmatex">\(\mathcal{R}\)</span>-index, and <span class="arithmatex">\((g, N, D)\)</span> is the active payload that synchronises on the first internal break of length <span class="arithmatex">\(m \not\equiv 0, r \pmod L\)</span>. Exhaustively verified over all 29,322 transitions of lengths <span class="arithmatex">\(2 \le |w| \le 7\)</span> across <span class="arithmatex">\(r \in \{2, 3, 4\}\)</span> in Check 6 of <code>rle-summary-monoid-check</code>.</p>
+<h2 id="record-details">Record details<a class="headerlink" href="#record-details" title="Permanent link">&para;</a></h2>
+<dl class="record-meta">
+<dt>Library identifier</dt><dd><a href="/automata-theory/rle-summary-monoid-greens-structure/">rle-summary-monoid-greens-structure</a></dd>
+<dt>Record type</dt><dd markdown="block">
+
+`law`
+
+
+</dd>
+<dt>Notation</dt><dd markdown="block">
+
+Threshold $r \ge 2$, cycle length $L = r + 1$, alphabet $A$ with $|A| = q \ge 2$, weight function $w : A \to \mathbb{Z}_{\ge 0}$, state bouquet $G_r(A)$ of $q$ $L$-cycles sharing idle vertex $I$, five finite monoids $M_r^{\text{tag}}, M_r^{\text{wtag}}, T(\mathcal{A}_{\text{byte}}^{(r)}), M_r^{\text{wtag-len}}, T(\mathcal{A}_{\text{len}}^{(r)})$ as defined in `run-length-summary-monoid.md`; Green's relations $\mathcal{J}, \mathcal{D}, \mathcal{R}, \mathcal{L}, \mathcal{H}$; cyclic group $C_m$; Rees matrix semigroup $\mathcal{M}^0(G; I, \Lambda; P)$; idempotent set $E(M)$ and idempotent-generated submonoid $\langle E(M) \rangle$; pseudovariety $\mathbf{EA}$ of finite monoids whose idempotent-generated submonoid is aperiodic.
+
+
+</dd>
+<dt>Hypotheses</dt><dd markdown="block">
+
+$r \ge 2$, $L = r + 1$, $q = |A| \ge 2$, $w : A \to \mathbb{Z}_{\ge 0}$.
+
+
+</dd>
+<dt>Source locators</dt><dd markdown="block">
+
+- `mibz2-cut-cocycle` (`lmmx/mibz2@0f095e397fbddd94cd295439a6784f917b0d9dd8`, `research/synthesis/cut-cocycle-decoder/README.md`, Sections 1–2)
+- `mibz2-p1-p3` (`lmmx/mibz2@6ddc0cf2b30e733ec49be759811eabb8de414371`, `docs/journal/2026-12-08-routing-and-spelling/README.md`, 13:45Z)
+- Commissioning lead `docs/campaigns/2026-12-08.md` line 38 ("a complete Green's-relation picture of the RLE1 summary monoid")
+- Reconciled with newer journal notes: `lmmx/mibz2@5a0146ee89a5aa7a59e857f7fbfb3a1baee21568`, `docs/journal/2026-12-08-routing-and-spelling/README.md` (14:01Z, 14:28Z, 14:43Z) and `rle1_prepend_cascade_check.py`
+- Reference theory: Jean-Éric Pin, *Mathematical Foundations of Automata Theory* (`pin-mfat` in `sources/registry.tsv`; standard Rees theorem, Green's relations, and Graham's theorem on idempotent-generated subsemigroups; section numbers not cited without retrieved bytes)
+
+
+</dd>
+<dt>Dependencies</dt><dd markdown="block">
+
+- `library/structures/run-length-summary-monoid.md`
+- `library/constructions/rle-summary-monoid-check/`
+
+
+</dd>
+</dl>
+
+<p><a href="https://github.com/spin-arb/automata-theory/blob/b476d77b1ff45f49b27782b98d47c46a5337deef/library/laws/rle-summary-monoid-greens-structure.md">Library file at its recorded revision</a> · <a href="https://github.com/spin-arb/automata-theory/pull/14">Integration #14</a> · <a href="../sources/">Sources and standing</a></p>
+<h2 id="read-alongside">Read alongside<a class="headerlink" href="#read-alongside" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../run-length-summary-monoid/">Structure: Threshold-r run-length transducer and its five-monoid summary diamond</a></li>
+</ul>
+<h2 id="used-by">Used by<a class="headerlink" href="#used-by" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../rle-summary-monoid-check/">Construction: Exact checker for the threshold-r run-length summary monoid family</a></li>
+<li><a href="../rle-syntactic-transition-transducer-comparison/">Derivation: Syntactic congruence, transition monoid, finite-tag monoids, and minimal sequential transducer on the threshold-r run-length pilot</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Automata theory · Independent mathematical research
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.top","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.c47bb847.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a2388154.min.js"></script>
+      
+        <script src="../assets/vendor/katex.min.js"></script>
+      
+        <script src="../assets/math.js"></script>
+      
+    
+  </body>
+</html>
