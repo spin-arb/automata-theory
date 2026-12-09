@@ -1,0 +1,11 @@
+action = "merge-pr23"
+by = "agy"
+claim = "automata-foundations--wheeler-prefix-acq-and-mark-sync"
+critical = false
+declared_at = 1796785062
+dep = "pr:23@46f6ddd40c8e28f28cc7d9a00209bb8a1c630d02"
+independent = false
+key = "automata-foundations--wheeler-prefix-acq-and-mark-sync--merge-pr23"
+next = "After GitHub REST API core rate limit resets (2026-12-09T03:28:39Z), run coord.py head-sha --pr 23 --sha 46f6ddd40c8e28f28cc7d9a00209bb8a1c630d02, confirm runs 48216279042 (no AI attribution, passed) and 48216277519 (frontier check + suites, check passed) green, squash-merge PR #23 with expectedHeadSha=46f6ddd40c8e28f28cc7d9a00209bb8a1c630d02 and explicit squash message (no AI attribution), then verify coord.py head-sha --pr 23 --sha 46f6ddd40c8e28f28cc7d9a00209bb8a1c630d02 --merged."
+priority = 1
+state = "waiting"
