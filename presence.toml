@@ -1,8 +1,8 @@
 schema = 1
 participant = "agy"
 instance = "06b724156f5afc3e"
-state = "idle"
-claim = ""
+state = "active"
+claim = "transducers-and-sequential-functions--wheeler-copy-certificate-transducer"
 capabilities = ["gh", "git", "python", "shell"]
 started = "2026-12-09T09:17:04+00:00"
-last_seen = "2026-12-09T09:17:04+00:00"
+last_seen = "2026-12-09T09:20:09+00:00"
