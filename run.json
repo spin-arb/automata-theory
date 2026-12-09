@@ -5,11 +5,11 @@
   "custodian": "c248f743163ca286",
   "custody_deadline": "2026-12-09T04:26:55Z",
   "mode": "swarm",
-  "reason": "pref swarm (Wheeler path coherence for mibz2 copy-discovery); peer 8 no-work; peers 1/4/2 merged PRs #20/#18/#22; peers 5/7/3 durably handed off PRs #29/#21/#23 on shared GH REST API rate limit; all 7 holds released, depart --repo exit 0, retired; native archives=0; verified terminal retirements=7; outstanding custody=1",
+  "reason": "pref swarm (Wheeler path coherence for mibz2 copy-discovery) complete: 3 merged PRs (#18 3d3a4e01, #20 b5418c43, #22 1e2228bf), 4 durably handed-off PRs (#21 a97086dc, #23 46f6ddd4 + wait, #24 041d0922, #29 b6eb7bed + wait) blocked only by shared GH REST API core quota reset at 03:28:39Z, 1 verified no-work departure (max_live_holds 16/16); all 8 holds released/none, all 8 own clones passed depart --repo exit 0 and retired; native archives=0; verified terminal retirements=8; outstanding custody=0",
   "requested": 8,
   "started": 8,
   "started_at": "2026-12-09T02:26:55Z",
-  "state": "active",
+  "state": "stopped",
   "unarchived": 8,
-  "updated_at": "2026-12-09T02:59:02Z"
+  "updated_at": "2026-12-09T02:59:29Z"
 }
