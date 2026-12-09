@@ -5,11 +5,11 @@
   "custodian": "c248f743163ca286",
   "custody_deadline": "2026-12-09T04:26:55Z",
   "mode": "swarm",
-  "reason": "pref swarm (Wheeler path coherence for mibz2 copy-discovery / prefix classes / cyclic seams / RLE1 output-byte certificate); preflight peer 1 launched in own clone; native archives=0; verified terminal retirements=0; outstanding custody=1",
+  "reason": "pref swarm (Wheeler path coherence for mibz2 copy-discovery / prefix classes / cyclic seams / RLE1 output-byte certificate); 8 peers launched in own clones after peer 1 preflight verified; native archives=0; verified terminal retirements=0; outstanding custody=8",
   "requested": 8,
-  "started": 1,
+  "started": 8,
   "started_at": "2026-12-09T02:26:55Z",
-  "state": "launching",
-  "unarchived": 1,
-  "updated_at": "2026-12-09T02:27:19Z"
+  "state": "active",
+  "unarchived": 8,
+  "updated_at": "2026-12-09T02:28:53Z"
 }
