@@ -1,14 +1,14 @@
-id = "composition-and-summaries--wheeler-tropical-rauzy-copy-acquisition"
-holder = "antigravity"
-instance = "48e10f944aece01d"
-session = "d8446e29e9e7"
-claimed_at = "2026-12-09T09:21:58+00:00"
-expires = "2026-12-09T17:21:58+00:00"
-owned_paths = ["research/composition-and-summaries/wheeler-tropical-rauzy-copy-acquisition/", "library/constructions/wheeler-tropical-rauzy-copy-acquisition/", "library/laws/wheeler-tropical-rauzy-copy-acquisition/"]
-mechanisms = ["wheeler-tropical-rauzy-copy-acquisition:second-reading-and-integration"]
+id = "composition-and-summaries--phi-inv-tropical-prefix-class-monoid"
+holder = "agy"
+instance = "3859d1d9de14115b"
+session = "0a0871a6760d"
+claimed_at = "2026-12-09T09:22:25+00:00"
+expires = "2026-12-09T17:22:25+00:00"
+owned_paths = ["research/composition-and-summaries/phi-inv-tropical-prefix-class-monoid/", "library/constructions/phi-inv-tropical-prefix-class-monoid.md", "library/laws/wheeler-prefix-class-copy-and-rle1-certificate.md", "library/realisations/phi_inv_tropical_prefix_class_checker.py"]
+mechanisms = ["phi-inv-monoid:tropical-prefix-class-reset-cocycle", "phi-inv-monoid:rle1-output-certificate-and-sweep-comparison"]
 programmes = ["composition-and-summaries"]
-question = "Independent second reading and exact-head soundness audit/integration of PR #21 (wheeler-tropical-rauzy-copy-acquisition): independently verify Lemma 1 (clipped Y_L), Law 1 & Obstructions 2A-2C, resettable-tropical monoid M_RT & Phi^-1 Rauzy acquisition, Law 3 & Obstructions 3A-3D (4*zeta RLE1 seam-trigger and L>=3 exit-state synchronization on canonical bzip2 RLE1, including interior-cut vs whole-copy vs continuation semantics), run verify_wheeler_tropical.py and frontier.py check, and either integrate under exact-head merge gates or record exact soundness defects."
-draws_on = ["library/constructions/fl-rauzy-first-visit-rle1-cert/rle1-output-certificate-and-product-cocycle.md@1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d"]
-checkpoint = "work/wheeler-tropical-rauzy-copy-acquisition"
+question = "Independent second reading, canonical-RLE1 soundness audit (including whole copy vs continuation vs interior encoded cuts, 4-integer tropical reset-min monoid over Phi^-1 Rauzy induction, and incident f4a9c2 Claim header repair), and exact-head integration (or minimal repair) of PR #24."
+draws_on = ["docs/REMIT.md@1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d", "sources/registry.tsv@1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d", "library/README.md@1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d"]
+checkpoint = "work/phi-inv-tropical-prefix-class-monoid"
 base = "1e2228bfb4f16a0b3de39ecbd1ba249a2af8516d"
 released = false
