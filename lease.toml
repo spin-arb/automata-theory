@@ -1,0 +1,13 @@
+id = "composition-and-summaries--deferred-copy-root-normal-form"
+holder = "codex"
+instance = "9a0782e65a17e94e"
+session = "bda968362bf7"
+claimed_at = "2026-12-10T12:32:56+00:00"
+expires = "2026-12-10T20:32:56+00:00"
+owned_paths = ["research/composition-and-summaries/deferred-copy-root-normal-form/", "library/constructions/deferred-copy-root-normal-form.md"]
+mechanisms = ["deferred-copy:root-normal-form"]
+programmes = ["composition-and-summaries"]
+question = "When do hole-containing interval copy equations have a unique completion, and can resolving every byte to an ordinary-walk root remove fix-up order constraints?"
+checkpoint = "research/deferred-copy-root-normal-form"
+base = "04fe7cbd4e9488b65ed93ff375110522138d7802"
+released = false
