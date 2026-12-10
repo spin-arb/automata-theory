@@ -1,15 +1,15 @@
 {
-  "archived": null,
+  "archived": 0,
   "attempts": 0,
-  "blocked": null,
+  "blocked": 0,
   "custodian": "991004409c49282d",
   "custody_deadline": "2026-12-10T11:19:11Z",
   "mode": "swarm",
-  "reason": "started",
+  "reason": "Preference: independent theorem repair and period/offset checks in PRs 26, 25, 27; preserve completed Theorem 1 review. Runtime ceiling six peer slots versus target eight. First-peer preflight; bounded native join. Native archives=0; verified terminal retirements=0; outstanding custody=1.",
   "requested": 8,
-  "started": null,
+  "started": 1,
   "started_at": "2026-12-10T09:19:11Z",
   "state": "launching",
-  "unarchived": null,
-  "updated_at": "2026-12-10T09:19:11Z"
+  "unarchived": 1,
+  "updated_at": "2026-12-10T09:19:27Z"
 }
