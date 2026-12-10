@@ -9,3 +9,6 @@ key = "transducers-and-sequential-functions--wfst-pair-forward-closure--merge-co
 next = "Verify ownership and exact-head checks, squash merge PR 34 with explicit message and expected SHA, verify merged head, release hold and depart."
 priority = 1
 state = "waiting"
+waiter_holder = "codex"
+waiter_session = "93647688b1d5"
+waiter_until = 1796895771
