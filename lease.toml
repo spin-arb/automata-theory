@@ -1,0 +1,13 @@
+id = "composition-and-summaries--deferred-copy-touch-cover"
+holder = "codex"
+instance = "be0ab05dc15d6b3c"
+session = "f1eaae944dfb"
+claimed_at = "2026-12-10T12:34:25+00:00"
+expires = "2026-12-10T14:34:25+00:00"
+owned_paths = ["research/composition-and-summaries/deferred-copy-touch-cover/", "library/laws/deferred-copy-component-touch-cover.md"]
+mechanisms = ["deferred-copy:component-line-transversal"]
+programmes = ["composition-and-summaries"]
+question = "What compulsory edge-line touches follow from rooted neighbour-copy dependencies, and is an interval-stabbing bound exact for the static rank-copy relaxation?"
+checkpoint = "research/deferred-copy-touch-cover"
+base = "04fe7cbd4e9488b65ed93ff375110522138d7802"
+released = false
