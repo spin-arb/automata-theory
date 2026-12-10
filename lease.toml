@@ -10,4 +10,4 @@ programmes = ["composition-and-summaries"]
 question = "What finite-state publication invariant ensures that readers obtain one valid deferred-copy certificate under out-of-order replacement, and what minimal witnesses separate atomic flags, coherent snapshots, version lifetime and epoch validity?"
 checkpoint = "work/deferred-copy-publication-coherence"
 base = "04fe7cbd4e9488b65ed93ff375110522138d7802"
-released = false
+released = true
