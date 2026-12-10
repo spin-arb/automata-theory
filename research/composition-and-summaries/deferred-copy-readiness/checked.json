@@ -1,0 +1,160 @@
+{
+  "interval": {
+    "first_rooted_byte_graph_with_cyclic_job_graph": {
+      "jobs": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        [
+          [
+            2,
+            4
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "n": 4
+    },
+    "instances": 908,
+    "orders": 1816
+  },
+  "scalar": {
+    "instances": 8476,
+    "max_positions": 5,
+    "orders": 466156
+  },
+  "witnesses": {
+    "future_donor_needs_reverse": [
+      [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ],
+    "interval_granularity_cycle": [
+      [
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      [
+        [
+          3,
+          5
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    ],
+    "later_text_ordinary_donor": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    ],
+    "overlap_snapshot_fails": [
+      [
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    ],
+    "reverse_issue_fails": [
+      [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "unrooted_cycle": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    ]
+  }
+}
