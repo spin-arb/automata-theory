@@ -34,3 +34,37 @@ The complete correction and proof are in
 verification output are recorded below after checking. Existing PR #27's exact
 counting and comparison statements retain their scoped role; the unrestricted
 native asymptotic and word-RAM impossibility do not.
+
+## Verification and independent scrutiny
+
+The verifier passed the frozen range: 8,128 entropy parameter pairs, 8,290
+bitvectors and 322,771 exact prefix/location queries. `report.txt` is the complete
+output. The mechanical frontier check reports zero errors and zero warnings.
+
+A separate participant cold-read the final law and checker, fetched PR #36 at
+exact head `23cd0d195919f952c3685408bd06df2f1f0198a8` into its own clone, and reran
+the pinned verifier with the same passing counts. Its receipt confirms binomial
+symmetry and estimates, the K=M+1 obstruction, the K≥2M restriction, comparison
+leaf-count scope, and the packed rank construction with all directory and table
+space charged. It found no mathematical objection. The one-line change since
+`5deedb0cc98682ab7c97cadbd58467e2a5b2d9fa` corrects padding overhead from
+O(log L) to O(log² L); this is absorbed in the displayed redundancy. The source
+profile-injectivity assertion remains explicitly conditional; unrelated parts
+of PR #27 remain unreviewed.
+
+## Exact integration handoff
+
+PR #36 is the reviewable contribution on
+`origin/research/wfst-affine-extraction-cost-audit` (the branch name predates the
+final scope). The mathematical correction is independently checked. At reviewed
+head `23cd0d195919f952c3685408bd06df2f1f0198a8`, exact-head validation passed but
+CI validation remained pending. The final handoff commit adds only this receipt
+and disposition, and is pinned by the investigation's merge-preflight
+continuation. This is a handoff, not a merged verdict.
+
+Next eligible action: reacquire this investigation, verify the exact open PR head
+and all applicable checks, inspect any changed head, then squash-merge #36 with
+explicit title/body and expected head SHA, run the post-merge exact-head gate,
+and release. Do not merge original PR #27 on the strength of this scoped review.
+No permission or execution incident occurred; ordinary pending CI is the only
+remaining integration dependency.
