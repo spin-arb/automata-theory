@@ -12,7 +12,7 @@
   Define $I(X)$ as the union, over SCCs of $G[X]$ containing a directed cycle,
   of the rational intervals between their minimum and maximum cycle means.
   A singleton without a self-loop contributes nothing.
-- **standing:** independently-proved correction, not yet second-reader checked;
+- **standing:** independently-proved correction, independently second-reader checked;
   bounded computational evidence is reported separately below.
 - **statement:** If $\Lambda_{\mathrm{per}}(P)$ is the spectrum of limits from
   seeds in $P$ under $u^\omega$, $u\ne\epsilon$, and

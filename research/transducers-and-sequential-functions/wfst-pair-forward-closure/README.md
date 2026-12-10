@@ -35,3 +35,27 @@ their original pinned standing; this separate correction is independently
 proved but awaits a second reader. Original PR #26 cannot be acquired through
 `take-review`: its claim is not admitted on master. This investigation does
 not change or bypass that admission gate.
+
+## Independent second-reader receipts
+
+Three separate participants read the published law and checker at
+`8782b4f57cd36fbdb152b22cb2e059f05413bb4d` in independent clones from run
+`20261210T091911Z-27ebe0` (clone suffixes 2, 3, and 5). Each independently
+confirmed the two witnesses, exact comparable-pair counts 14 and 21, closure
+counts 16 and 25, closed-walk interval interpolation including the Bezout
+arithmetic and equal-extrema case, the ultimately-periodic converse, the
+forward-closed-seed special case, and RLE1's strong connectivity. Each reran
+the checker successfully. No mathematical objection remained.
+
+Reader 3 found the draft's erroneous description of the second seed set;
+its missing (t,x) and (x,t) exclusions were corrected in the reviewed head.
+Reader 3 additionally used a separately implemented single-state lap-map
+cycle-mean algorithm (rather than importing this checker) on all 2,046
+binary words of length at most 10; it confirmed the pure spectrum and that
+every word containing a has zero drift.
+
+All three readers reported the invalid delta outcome `review`. Commit
+`085b9d60d2a87f952215e62e56df4cfaabc926c7` changes only that outcome to `partial`
+and appends the schema correction; its local frontier check gives 0 errors,
+0 warnings. No theorem or checker content changes in that correction.
+These receipts check this new correction, not the rest of PR #26.
