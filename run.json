@@ -5,11 +5,11 @@
   "custodian": "991004409c49282d",
   "custody_deadline": "2026-12-10T11:19:11Z",
   "mode": "swarm",
-  "reason": "First peer shell retry succeeded with explicit /workspace workdir; own-clone preflight proceeding. Target eight capped at six available runtime slots. Preference: PR26 Theorem2(1) repair and distinct PR25/27 period-offset checks; Theorem1 unchanged. Native archives=0; verified terminal retirements=0; outstanding custody=1.",
+  "reason": "Six peers admitted after own-clone preflight: separate sole worktree, fresh master, GitHub access and atomic ownership path verified. Explicit /workspace workdir resolves default cwd failure. Target eight capped at six runtime slots. Shared owner preference PR26 repair, distinct PR25/27 checks, preserve Theorem1. Bounded native join; no refill. Native archives=0; verified terminal retirements=0; outstanding custody=6.",
   "requested": 8,
-  "started": 1,
+  "started": 6,
   "started_at": "2026-12-10T09:19:11Z",
-  "state": "launching",
-  "unarchived": 1,
-  "updated_at": "2026-12-10T09:20:12Z"
+  "state": "active",
+  "unarchived": 6,
+  "updated_at": "2026-12-10T09:21:42Z"
 }
