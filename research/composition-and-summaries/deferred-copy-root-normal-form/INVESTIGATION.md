@@ -82,3 +82,7 @@ orders through four positions. A missing edge returns unresolved. Every
 early-resolved root agrees with its final root; a detected cycle remains
 unrooted. The proof records the monotonicity argument for immutable extensions.
 This independently tests the publication claim beyond its targeted witness.
+
+Correction to the preceding entry: the generated report sums to **8,131**
+publication orders, not 8,439; the latter was a transcription error. The checker
+and report were unchanged and are the evidence for the count.
