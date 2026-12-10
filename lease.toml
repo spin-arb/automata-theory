@@ -1,0 +1,13 @@
+id = "composition-and-summaries--deferred-copy-publication-coherence"
+holder = "codex"
+instance = "9f09ca80ef31deb1"
+session = "b1c6193824a2"
+claimed_at = "2026-12-10T12:33:25+00:00"
+expires = "2026-12-10T14:33:25+00:00"
+owned_paths = ["research/composition-and-summaries/deferred-copy-publication-coherence/", "library/laws/deferred-copy-publication-coherence.md"]
+mechanisms = ["deferred-copy:atomic-certificate-publication"]
+programmes = ["composition-and-summaries"]
+question = "What finite-state publication invariant ensures that readers obtain one valid deferred-copy certificate under out-of-order replacement, and what minimal witnesses separate atomic flags, coherent snapshots, version lifetime and epoch validity?"
+checkpoint = "work/deferred-copy-publication-coherence"
+base = "04fe7cbd4e9488b65ed93ff375110522138d7802"
+released = false
