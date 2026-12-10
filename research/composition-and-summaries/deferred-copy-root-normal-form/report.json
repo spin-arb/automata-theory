@@ -1,0 +1,61 @@
+{
+  "exhaustive": [
+    {
+      "binary_assignments": 1,
+      "maps": 1,
+      "n": 0,
+      "rooted_maps": 1
+    },
+    {
+      "binary_assignments": 4,
+      "maps": 2,
+      "n": 1,
+      "rooted_maps": 1
+    },
+    {
+      "binary_assignments": 36,
+      "maps": 9,
+      "n": 2,
+      "rooted_maps": 3
+    },
+    {
+      "binary_assignments": 512,
+      "maps": 64,
+      "n": 3,
+      "rooted_maps": 16
+    },
+    {
+      "binary_assignments": 10000,
+      "maps": 625,
+      "n": 4,
+      "rooted_maps": 125
+    },
+    {
+      "binary_assignments": 248832,
+      "maps": 7776,
+      "n": 5,
+      "rooted_maps": 1296
+    },
+    {
+      "binary_assignments": 7529536,
+      "maps": 117649,
+      "n": 6,
+      "rooted_maps": 16807
+    }
+  ],
+  "witnesses": {
+    "incomplete_metadata_status": "unresolved, never implicit base",
+    "overlapping_snapshot": [
+      7,
+      7,
+      null
+    ],
+    "raw_reverse_chain": [
+      7,
+      7,
+      null
+    ],
+    "self_loop_completions_binary": 2,
+    "two_cycle_completions_binary": 2
+  }
+}

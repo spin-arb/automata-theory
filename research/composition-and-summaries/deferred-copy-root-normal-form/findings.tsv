@@ -1,0 +1,4 @@
+kind	statement	evidence	assumptions
+operation	A finite single-source byte equation system has exactly alphabet_size^rootless_components completions for each fixed base labelling.	library/constructions/deferred-copy-root-normal-form.md#the-exact-completion-count	Finite positions; unique immutable source per hole; explicit bases; alphabet size at least two.
+operation	Root substitution compiles rooted hole equations into immutable base reads, making disjoint repair writes order-independent.	library/constructions/deferred-copy-root-normal-form.md#root-substitution	All holes reach bases; base values remain visible and stable.
+obstruction	Absent source metadata is unresolved rather than evidence that a position is an ordinary root.	library/constructions/deferred-copy-root-normal-form.md#overlap-and-publication-boundaries	Metadata may arrive out of order; ownership and definitions are unique.

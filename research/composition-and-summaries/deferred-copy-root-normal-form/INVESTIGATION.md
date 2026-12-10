@@ -32,3 +32,45 @@ Completeness: all finite byte-equality systems having one defining source per
 hole and fixed root values; arbitrary alphabets of cardinality at least two.
 Exclude conflicting/multiple hole writers and changing source equations. Proofs
 and finite checks must distinguish this exact class from implementation claims.
+
+## Scope refinement and fresh source (before checks)
+
+A concurrent investigation `deferred-copy-provenance-normal-form` independently
+chose overlapping root flattening. Its holder will own compressed interval
+representations, sharp fragmentation bounds, and job-cycle/cell-acyclic examples.
+This investigation retains exact solution count, unique rooted completion,
+normalisation proof, and incomplete-publication classification. No interval-cost
+claim is included here. This narrows the original acceptance scope, preserving
+its original rule; the finite-map and direct overlap checks remain.
+
+The new paired proof appeared during this run at mibz2
+440cdb3a117fd8fdf58b818e7600d21b1c4eca32,
+`docs/journal/2026-12-08-exchange/2026-12-10-paired-jump-chatgpt.md`, sections
+Which donor is safe? and Two nine-byte tests. Read its exact source: the donor
+old-hole exclusion yields strictly increasing issue IDs along any dependency,
+so reverse issue suffices. It explicitly limits arbitrary order to completed
+ordinary donors and does not assert bytewise cycles in the job-cycle witness.
+The newer source corrects the absence of this file at the earlier checked pin;
+absence at that pin was never evidence against unobserved newer work.
+
+## Result
+
+The functional graph gives exactly |Σ|^c solutions for every fixed base
+labelling, where c counts rootless components. Rooted systems have a unique
+base-root substitution that permits arbitrary repair order. This is stronger
+than merely establishing acyclicity of whole jobs, and intentionally includes
+single-command overlapping byte equations.
+
+`check.py` passed all 126,126 maps through six positions and counted 7,788,921
+binary full assignments. Direct solution counts agree for every base labelling.
+All root-write permutations were tested through four positions, with forward
+and reverse orders through six. Source-policy audit: ordinary donors already
+satisfy the root form; paired-jump strict issue increase implies rootedness and
+reverse-issue sufficiency. No counterexample to its stated hypotheses was found;
+raw-order and overlap witnesses instead demonstrate why those hypotheses matter.
+
+Publication finding: a missing definition is unknown, not an implicit ordinary
+base. The graph and ownership map must be complete or explicitly marked partial.
+No performance claim and no second-reader status are asserted. Scope completed
+within the frozen budget; interval representation costs remain the distinct
+concurrent provenance-normal-form contribution.
