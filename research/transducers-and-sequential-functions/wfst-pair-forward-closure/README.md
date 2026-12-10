@@ -18,3 +18,20 @@ Enumeration may refute a statement but never establish its universal proof.
 Deliver a standalone correction and executable checker; preserve the source
 verdict instead of silently editing it. Material objection review remains an
 independent-reader gate for changing the original claim.
+
+## Results under the frozen rule
+
+The four-state witness refutes the induced-graph formula. The five-state
+binary witness refutes forward closure as a repair for purely periodic
+inputs; it has exact pure spectrum {-1,0,1}, but closure cycle means add ±2.
+The accompanying law proves a sandwich, the exact ultimately-periodic
+closure theorem, and equality for forward-closed admissible pair sets.
+RLE1 satisfies that last hypothesis because its state graph is strongly
+connected. Theorem 1 was not reviewed or edited.
+
+Validation: `report.txt` records all 4,092 binary periods checked, exact
+rational arithmetic, and seven RLE1 alphabets. The source assertions retain
+their original pinned standing; this separate correction is independently
+proved but awaits a second reader. Original PR #26 cannot be acquired through
+`take-review`: its claim is not admitted on master. This investigation does
+not change or bypass that admission gate.
