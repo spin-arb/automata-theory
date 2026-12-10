@@ -2,7 +2,7 @@
 
 **id:** deferred-copy-interval-normal-form  
 **kind:** construction, law, counterexample  
-**standing:** independently-proved below; bounded computational evidence in `results.json`; no independent-reader claim yet  
+**standing:** independently-proved below; bounded computational evidence in `results.json`; independently second-read at `fade5fbe0016781ba8a0ebd14e69715c88e16cf0` with byte-for-byte checker reproduction (receipt in `LOG.md`)  
 **notation:** `[a,b)` denotes integer positions; a job `(d,s,l)` states `X[d+k]=X[s+k]` for `0<=k<l`.  
 **statement:** A rooted copy dependency has a unique minimal partition into contiguous copies from immutable ordinary bytes. The number of pieces can be exponential in the original number of nonoverlapping copy jobs, or linear in output length for one internally overlapping job.  
 **hypotheses:** finite output; each position is either a base byte or belongs to exactly one hole; every hole has one source pointer; all pointer chains terminate at base positions; base storage remains immutable and addressable through repair.  

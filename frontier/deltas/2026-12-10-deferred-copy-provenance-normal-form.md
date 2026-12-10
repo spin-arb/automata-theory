@@ -12,3 +12,5 @@ evidence: research/composition-and-summaries/deferred-copy-provenance-normal-for
 **Limits and next use:** Flat normalisation removes dependency order only after a complete rooted map and surviving ordinary bases are available; its descriptor expansion can eliminate the advantage of compressed jobs. Consumers can choose ordered jobs, shared expressions or the larger flat representation with those costs explicit. Whole-job cycles do not themselves establish byte-level impossibility.
 
 **Incidents:** none.
+
+**Independent reading addendum:** The root-normal-form participant separately read the proof at `fade5fbe0016781ba8a0ebd14e69715c88e16cf0`, confirmed minimality/uniqueness, composition, both expansion families and the nine-byte repair, and reproduced the saved checker output byte-for-byte from its own clone. No corrections requested. The prior validation paragraph's absence-of-second-reader caveat is superseded by this receipt; proofs and executable evidence are unchanged.
