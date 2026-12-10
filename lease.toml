@@ -10,5 +10,5 @@ programmes = ["composition-and-summaries"]
 question = "For rooted deferred-copy provenance, what is the unique minimal interval-copy normal form, how far can its descriptor count expand beyond the original job graph, and when can interval refinement repair a cyclic whole-job graph?"
 draws_on = ["composition-and-summaries--deferred-copy-readiness"]
 base = "04fe7cbd4e9488b65ed93ff375110522138d7802"
-released = false
+released = true
 checkpoint = "research/deferred-copy-provenance-normal-form"
