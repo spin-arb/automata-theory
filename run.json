@@ -5,11 +5,11 @@
   "custodian": "fc6e8321df95173d",
   "custody_deadline": "2026-12-10T14:29:53Z",
   "mode": "swarm",
-  "reason": "Preference swarm: deferred-copy walk invariants and witnesses; runtime headroom six peers vs configured target eight. First-peer preflight pending. Native archives=0; verified terminal retirements=0; outstanding custody=1; finite bounded join, no refill.",
+  "reason": "Preference swarm: deferred-copy walk invariants and witnesses; six started, zero refused, runtime ceiling six peers vs target eight. First-peer independent clone, GitHub access and atomic hold verified. Native archives=0; verified terminal retirements=0; outstanding custody=6; finite bounded join until 14:29:53 UTC, no refill.",
   "requested": 8,
-  "started": 1,
+  "started": 6,
   "started_at": "2026-12-10T12:29:53Z",
-  "state": "launching",
-  "unarchived": 1,
-  "updated_at": "2026-12-10T12:30:22Z"
+  "state": "active",
+  "unarchived": 6,
+  "updated_at": "2026-12-10T12:31:46Z"
 }
