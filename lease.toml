@@ -1,0 +1,14 @@
+id = "transducers-and-sequential-functions--wfst-offset-lower-bound-regimes"
+holder = "codex"
+instance = "b84fbb2f8638fc4d"
+session = "766deee3f1b8"
+claimed_at = "2026-12-10T09:24:47+00:00"
+expires = "2026-12-10T17:24:47+00:00"
+owned_paths = ["research/transducers-and-sequential-functions/wfst-offset-lower-bound-regimes/", "library/laws/wfst-offset-lower-bound-regimes.md", "library/realisations/wfst_offset_lower_bound_regimes_check.py"]
+mechanisms = ["wfst-offset-lower-bound-parameter-regimes"]
+programmes = ["transducers-and-sequential-functions"]
+question = "Which parameter regimes and query models make PR27 native RLE1 offset-storage and stretch-location lower bounds valid?"
+draws_on = ["275d8ffc3f3fa7811a161cc3308547e772117f18:library/laws/wfst-affine-bit-bounds-and-bwt-cochain.md"]
+checkpoint = "research/wfst-affine-extraction-cost-audit"
+base = "04fe7cbd4e9488b65ed93ff375110522138d7802"
+released = false
