@@ -1,0 +1,13 @@
+id = "composition-and-summaries--deferred-copy-donor-capacity"
+holder = "codex"
+instance = "9f09ca80ef31deb1"
+session = "e12fb8f797c9"
+claimed_at = "2026-12-10T12:34:59+00:00"
+expires = "2026-12-10T14:04:59+00:00"
+owned_paths = ["research/composition-and-summaries/deferred-copy-donor-capacity/", "library/laws/deferred-copy-donor-capacity.md"]
+mechanisms = ["deferred-copy:donor-capacity-visit-ceilings"]
+programmes = ["composition-and-summaries"]
+question = "Which visit-saving ceilings survive bounded reuse of ordinary walked donors, and can a valid primitive BWT paired-jump family approach full skipping when jumped donors are admitted?"
+checkpoint = "work/deferred-copy-donor-capacity"
+base = "04fe7cbd4e9488b65ed93ff375110522138d7802"
+released = false
