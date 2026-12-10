@@ -30,3 +30,23 @@ to live readiness, root-normal-form or publication investigations.
 Completion: a locally intelligible provisional law, standalone checker and exact
 report, findings, delta, repository validation and author-owned integration under
 the existing gates. A second reader has not yet checked this contribution.
+
+## Results
+
+The first full checker run passed: 511 neighbour graphs, 5,110 line configurations,
+174,762 ordinary-root subsets, 31,519 rooted forests and 9,895 minimum-cover
+forests. It compared greedy interval stabbing with independent brute-force
+hitting sets and disjoint interval packings. The smallest aligned width-two
+collective obstruction has seven ranks, not the eight-rank preliminary example:
+components [0,2], [3,4], [5,6]. This correction tightened the witness without
+changing the frozen criterion or any previously published verdict.
+
+The law proves the general root-component invariant and the exact static
+rank-copy relaxation, while explicitly excluding claims of paired-schedule
+attainability and cache-miss savings. The two-rank witnesses are abstract scalar
+copy witnesses; the seven-rank example additionally has a single-cycle labelled
+permutation. No BWT provenance is asserted for it. The source paired suite was
+not rerun; a sibling independently owns source issue-order testing.
+
+Validation before publication: `frontier.py check` reported zero errors and zero
+warnings. Record standing remains provisional pending a separate reader.
