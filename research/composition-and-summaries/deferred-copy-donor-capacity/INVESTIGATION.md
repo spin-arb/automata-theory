@@ -30,3 +30,33 @@ acyclic dependency order, does not reimplement those mechanisms, and asks what
 that order permits quantitatively. An initial publication-coherence lease was
 released before files or substantive investigation because a concurrently
 acquired lease already covered it.
+
+## Run 1 — completed 2026-12-10
+
+Derived D≤bV for ordinary donor rank capacity b; adjacent pairs give b≤2,
+and left-only donors b≤1. Derived the sharper path-depth bound
+V≥Σ ceil(component length/(2H+1)), or denominator H+1 for left-only donors.
+Built a primitive-BWT staircase with future donor holes that meets the pinned
+paired-jump old-hole test. Its exact counts exceed the half ceiling at m=33
+(gross) / m=45 (net), and approach (k−1)/k with 2k fixed symbols as h grows.
+Growing k gives a limit one over growing finite alphabets; this is deliberately
+not claimed for a fixed byte alphabet.
+
+Standalone checker: 478 family cases, including 27 sampled source-replay cases;
+10,945 valid acyclic adjacent-parent forests from exhaustive ternary assignments
+at lengths 1..10. All assertions passed; checked output is results.json.
+The universal bounds have proofs in the library record, not merely enumeration.
+
+Audit discrepancy and resolution: direct replay of an unrestricted greedy
+source policy added anchor-start copies for k≥4, changing the prescribed
+schedule (at k=20,h=8000: D=87985 instead of 151791). Excluding anchor starts
+matches ordinary segment startup and the family schedule. With this stated
+restriction the pinned source builder/player agrees exactly on 27 V,D,J and
+final-output comparisons. No rule or verdict was relaxed: the family is an
+existence witness for admissible schedules, not a claim about every policy.
+The adapter loads only pairs/play from the pinned file; its unrelated imported
+AT-1 helpers are not called. Supplementary temporary source dependencies came
+from the unchanged shared seed checkout; the standalone checker imports none.
+
+No production, corpus, cache or timing claims. Readiness, tuple coherence and
+root/provenance normalisation mechanisms remain outside this contribution.

@@ -1,0 +1,1 @@
+Pinned paired_jump.py replay with anchor starts excluded: 27 schedules agree exactly on V,D,J and final bytes.
