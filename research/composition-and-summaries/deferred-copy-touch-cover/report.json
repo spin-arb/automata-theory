@@ -1,0 +1,58 @@
+{
+  "bounds": {
+    "all_alignment_offsets": true,
+    "max_ranks": 9,
+    "widths": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "counts": {
+    "graphs": 511,
+    "line_configurations": 5110,
+    "minimum_cover_forests": 9895,
+    "root_subsets": 174762,
+    "rooted_forests": 31519
+  },
+  "scope": "static rank-copy relaxation; no lane or cache simulation",
+  "smallest_collective_width2_aligned": {
+    "components": [
+      [
+        0,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "intervals": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "mask": 43,
+    "minimum": 2,
+    "n": 7
+  },
+  "witnesses": {
+    "future_root_ranks": 2,
+    "single_cycle_collective_ranks": 7,
+    "ungrounded_cycle_ranks": 2
+  }
+}
