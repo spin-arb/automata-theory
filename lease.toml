@@ -1,0 +1,13 @@
+id = "composition-and-summaries--deferred-copy-publication"
+holder = "codex"
+instance = "3d9074820c089f3b"
+session = "276688c7b845"
+claimed_at = "2026-12-10T12:33:03+00:00"
+expires = "2026-12-10T14:33:03+00:00"
+owned_paths = ["research/composition-and-summaries/deferred-copy-publication/", "library/laws/deferred-copy-publication-refinement.md"]
+mechanisms = ["deferred-copy:coherent-certificate-publication"]
+programmes = ["composition-and-summaries"]
+question = "Which coherent snapshot and coverage invariants make concurrent out-of-order publication a refinement of an abstract deferred-copy walk, and which minimal torn-publication witnesses invalidate fieldwise publication?"
+checkpoint = "research/deferred-copy-publication"
+base = "04fe7cbd4e9488b65ed93ff375110522138d7802"
+released = false
