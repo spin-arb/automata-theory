@@ -9,5 +9,5 @@ mechanisms = ["deferred-copy:readiness-and-issue-order"]
 programmes = ["composition-and-summaries"]
 question = "When do parallel-walk deferred copies admit arbitrary, issue, reverse-issue or text order, and which minimal witnesses separate ordinary-walk donors from jump-containing donors?"
 base = "04fe7cbd4e9488b65ed93ff375110522138d7802"
-released = false
+released = true
 checkpoint = "research/deferred-copy-readiness"
