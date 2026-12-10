@@ -45,3 +45,7 @@ No claim is made that every algorithm returning only three scalar parameters mus
 The checker loads the exact source from Git without modifying it. If that commit is absent from a checkout, first run `git fetch origin de5ecd5cf954ed9ec80d76e040d4cda1c030e87f`. It deliberately checks the source extractor, not a replacement implementation that merely follows the corrected accounting.
 
 Independent scrutiny and integration disposition are recorded below when completed. The original source assertions and the frozen investigation rule remain unchanged.
+
+### Independent second reading (2026-12-10)
+
+A separate participant read this record through verification and compared it with the pinned source's statement (3), Theorem 2(2), and summary row. The reader independently confirmed that the residual streams prove `mu_D=tau_min=N`, `h_D=p_min=1`, `K_min=0`; that the explicit prefix needs `N+1` words; and that the corrected total bound and separate acquisition ledger have the stated scope. No correction was requested. The executable measurements remain computational evidence from this investigation, rather than a claimed independent rerun.
