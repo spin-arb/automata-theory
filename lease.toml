@@ -11,4 +11,4 @@ question = "Which parameter regimes and query models make PR27 native RLE1 offse
 draws_on = ["275d8ffc3f3fa7811a161cc3308547e772117f18:library/laws/wfst-affine-bit-bounds-and-bwt-cochain.md"]
 checkpoint = "research/wfst-affine-extraction-cost-audit"
 base = "04fe7cbd4e9488b65ed93ff375110522138d7802"
-released = false
+released = true
