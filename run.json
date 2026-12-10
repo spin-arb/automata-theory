@@ -5,11 +5,11 @@
   "custodian": "fc6e8321df95173d",
   "custody_deadline": "2026-12-10T14:29:53Z",
   "mode": "swarm",
-  "reason": "Six started, no refusal/refill. Native archives=0; verified terminal retirements=2 (clean independent depart checks, released holds, completed turns, no active clone processes); outstanding custody=4. PR38 and PR41 merged. Bounded join continues.",
+  "reason": "Complete: six peers started vs configured eight, actual runtime ceiling six; zero refused, no refill. PR37-42 merged. Native archives=0; verified terminal retirements=6; outstanding custody=0. Independently verified completed turns, released holds, clean preserved clones via depart, no clone processes. No wakeups armed; finite join closed.",
   "requested": 8,
   "started": 6,
   "started_at": "2026-12-10T12:29:53Z",
-  "state": "active",
+  "state": "stopped",
   "unarchived": 6,
-  "updated_at": "2026-12-10T12:42:09Z"
+  "updated_at": "2026-12-10T12:47:49Z"
 }
