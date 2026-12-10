@@ -1,0 +1,97 @@
+{
+  "bound": "binary words length 1..7; donors strictly before destination",
+  "first_byte_failure": {
+    "dst": 3,
+    "mixed": [
+      1,
+      2,
+      4,
+      1
+    ],
+    "new": [
+      0,
+      2,
+      5,
+      2
+    ],
+    "old": [
+      1,
+      1,
+      4,
+      1
+    ],
+    "word": "00100"
+  },
+  "first_landing_failure": {
+    "dst": 2,
+    "mixed": [
+      0,
+      1,
+      3,
+      2
+    ],
+    "new": [
+      0,
+      2,
+      4,
+      2
+    ],
+    "old": [
+      0,
+      1,
+      3,
+      1
+    ],
+    "word": "0000"
+  },
+  "interleavings": {
+    "plain": {
+      "accepted": 70,
+      "first_bad": {
+        "result": [
+          0,
+          2,
+          5,
+          1
+        ],
+        "schedule": "WWWRRRRW"
+      },
+      "invalid": 37,
+      "schedules": 70
+    },
+    "ready": {
+      "accepted": 212,
+      "first_bad": {
+        "result": [
+          0,
+          2,
+          5,
+          1
+        ],
+        "schedule": "RWWWWRRRRWWR"
+      },
+      "invalid": 121,
+      "schedules": 924
+    },
+    "version": {
+      "accepted": 2,
+      "first_bad": null,
+      "invalid": 0,
+      "schedules": 924
+    }
+  },
+  "mixed_tuples": 133600,
+  "stale_epoch": {
+    "certificate": [
+      0,
+      2,
+      5,
+      2
+    ],
+    "dst": 3,
+    "new_word": "00101",
+    "old_word": "00100"
+  },
+  "valid_pairs": 8350,
+  "words": 254
+}
