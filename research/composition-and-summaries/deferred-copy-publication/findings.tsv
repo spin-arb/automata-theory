@@ -1,0 +1,4 @@
+kind	statement	evidence	assumptions
+operation	Arbitrary-order publication of immutable valid whole certificates refines the symbolic walk; byte repair remains a separate obligation.	library/laws/deferred-copy-publication-refinement.md §1	Fixed epoch; disjoint destination ownership; current lane bounds; sound replay contract.
+counterexample	Boolean ready checks around mutable field replacement admit torn valid-certificate mixtures even under sequential consistency: 121 invalid accepted schedules of 924.	research/composition-and-summaries/deferred-copy-publication/report.json	One reader and replacement writer; four scalar fields; ready false then true; unit-edge word 00100.
+operation	A one-shot immutable entry needs coherent publication and lifetime, not replacement versioning or publication in text order.	library/laws/deferred-copy-publication-refinement.md §4	One initialization per key per epoch; publication exposes initialized object; source lifetime retained.

@@ -42,3 +42,31 @@ consistent. A ready bit that stays true across replacements is insufficient.
 H3: dependency-free donor publication and dependency-containing donor publication
 have the same H1 geometry theorem but different replay obligations. Publication
 order alone proves neither forward nor reverse replay safety.
+
+## Reading and results (10 December 2026)
+
+New source arrived during the investigation: mibz2@440cdb3a117fd8fdf58b818e7600d21b1c4eca32,
+`docs/journal/2026-12-08-exchange/2026-12-10-paired-jump-chatgpt.md`, 12:30,
+and its `open_walk_skip/paired_jump.py`. Read the theorem, pair construction,
+play loop, and witnesses. The source explicitly serializes decisions; its
+primitive-cycle offers are one-shot by rank. No torn replacement flaw is
+attributed to that source. Generalizing its table to mutable reused fields
+needs the additional publication contract proved here.
+
+Source audit: fetched exact checker bytes, SHA256
+`e79e9203224b2a5edaff2547856bbeef8ac049bd03cc765754a7d561ccfda1e4`, and executed
+its five `witnesses()` groups with selective_phi dependencies from the pinned
+4bdc83fc checkout. All passed. Did not rerun its whole 371,598 schedule suite.
+
+H1 proved by erasing publications and expanding certified skips into ordinary
+paths, with an independent repair obligation. H2 witnessed even under SC; the
+ready-flag replacement protocol fails. H3 proved as a separation of the
+geometry simulation from repair dependencies, with the source witnesses
+rerun. One-shot immutable publication is a sufficient cheaper specialization;
+version counters are not required by the theorem.
+
+Own deterministic checker: 254 binary words, 8,350 valid ordered certificate
+pairs and 133,600 field mixtures. First geometry failure at length 4; first
+byte failure at length 5. All 70 plain and 924 Boolean/version interleavings
+examined. Version acceptance checked against whole-record identity, not merely
+output parity. See report.json for exact counts and schedules.
