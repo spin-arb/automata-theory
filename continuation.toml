@@ -1,0 +1,11 @@
+action = "merge-correction"
+by = "codex"
+claim = "transducers-and-sequential-functions--wfst-pair-forward-closure"
+critical = false
+declared_at = 1796894869
+dep = "pr:34@0d711df59bb673a7aa745a6afbd97594e5390320"
+independent = false
+key = "transducers-and-sequential-functions--wfst-pair-forward-closure--merge-correction"
+next = "Verify ownership and exact-head checks, squash merge PR 34 with explicit message and expected SHA, verify merged head, release hold and depart."
+priority = 1
+state = "waiting"
