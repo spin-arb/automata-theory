@@ -1,6 +1,6 @@
 claim: transducers-and-sequential-functions--wfst-offset-lower-bound-regimes
 by: codex
-outcome: handoff
+outcome: partial
 evidence: library/laws/wfst-offset-lower-bound-regimes.md; library/realisations/wfst_offset_lower_bound_regimes_check.py; research/transducers-and-sequential-functions/wfst-offset-lower-bound-regimes/README.md
 
 Audited PR #27 at `275d8ffc3f3fa7811a161cc3308547e772117f18`, Theorems 1–2 and its word-RAM remark. The native entropy simplification fails for K=M and K=M+1; the exact binomial count has the corrected all-regime smaller-side parameter d=min(M-1,K-M). The comparison lower bound remains valid for interval-index queries. An explicit class-encoded two-level rank dictionary refutes the unrestricted word-RAM impossibility in the dense-but-sublinear regime M=floor(L/log log L), with all table space charged.
