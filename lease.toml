@@ -11,4 +11,4 @@ question = "Does forward synchronous closure of reachable comparable pairs repai
 draws_on = ["48b39bb1926756b6d3fc06733584c148206619e0:library/laws/wfst-affine-slope-spectrum-and-covers.md"]
 checkpoint = "work/wfst-pair-forward-closure"
 base = "04fe7cbd4e9488b65ed93ff375110522138d7802"
-released = false
+released = true
