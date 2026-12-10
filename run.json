@@ -5,11 +5,11 @@
   "custodian": "991004409c49282d",
   "custody_deadline": "2026-12-10T11:19:11Z",
   "mode": "swarm",
-  "reason": "Six independent peers active in own clones; initial peer acquired its own atomic investigation. Custodian has no work hold. Shared preference unchanged. Native bounded join; native archives=0; verified terminal retirements=0; outstanding custody=6.",
+  "reason": "Six peers active: two distinct investigations acquired, independent readers checking proposed records. All native turns ongoing; no retirement yet. Custodian has no work hold; bounded native join. Native archives=0; verified terminal retirements=0; outstanding custody=6.",
   "requested": 8,
   "started": 6,
   "started_at": "2026-12-10T09:19:11Z",
   "state": "active",
   "unarchived": 6,
-  "updated_at": "2026-12-10T09:22:28Z"
+  "updated_at": "2026-12-10T09:24:25Z"
 }
