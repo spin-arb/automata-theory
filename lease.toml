@@ -10,5 +10,5 @@ programmes = ["transducers-and-sequential-functions"]
 question = "Audit PR25 exact minimal affine parameter acquisition time, separating quotient construction, orbit discovery, transient trimming and cyclic period extraction; freeze a finite unary-tail counterexample and corrected bound."
 draws_on = ["de5ecd5cf954ed9ec80d76e040d4cda1c030e87f:library/laws/wfst-affine-period-collapse-and-minimal-cover.md"]
 base = "04fe7cbd4e9488b65ed93ff375110522138d7802"
-released = false
+released = true
 checkpoint = "work/wfst-period-acquisition-cost"
