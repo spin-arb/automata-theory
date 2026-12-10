@@ -1,0 +1,11 @@
+action = "merge-preflight"
+by = "codex"
+claim = "transducers-and-sequential-functions--wfst-offset-lower-bound-regimes"
+critical = false
+declared_at = 1796895103
+dep = "pr:36@e4e6e11c1a5702d02b170b5f31159917523a2457"
+independent = false
+key = "transducers-and-sequential-functions--wfst-offset-lower-bound-regimes--merge-preflight"
+next = "Independent scrutiny passed; reacquire investigation, verify exact head and all checks, squash-merge PR36 with explicit expected SHA/message, run post-merge gate, release. Do not merge original PR27 from this scoped review."
+priority = 1
+state = "waiting"
