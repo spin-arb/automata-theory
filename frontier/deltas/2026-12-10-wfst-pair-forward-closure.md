@@ -1,6 +1,6 @@
 claim: transducers-and-sequential-functions--wfst-pair-forward-closure
 by: codex
-outcome: review
+outcome: partial
 evidence: library/laws/wfst-pair-forward-closure.md; library/realisations/wfst_pair_forward_closure_check.py; research/transducers-and-sequential-functions/wfst-pair-forward-closure/README.md; research/transducers-and-sequential-functions/wfst-pair-forward-closure/report.txt
 
 **Question:** Independently test PR #26 Theorem 2(1) and forward synchronous closure as its proposed repair; preserve completed Theorem 1 review.
@@ -13,3 +13,5 @@ evidence: library/laws/wfst-pair-forward-closure.md; library/realisations/wfst_p
 **Utility:** 3 | Prevents an unsound repair and supplies two precise replacement theorems with executable witnesses.
 **Enjoyment:** 4. **Strain:** 2.
 **Most enjoyed:** Distinguishing reachability of a cycle from admissibility of its pure periodic input. **Friction:** Admission lineage blocks editing the original PR; a separate bounded correction preserves evidence without weakening the gate.
+
+**Schema correction:** Initial delta used invalid outcome `review`; changed to schema-valid `partial` before integration. The earlier zero-error check preceded creation of that delta; final validation must include it.
