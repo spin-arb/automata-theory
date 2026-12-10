@@ -10,4 +10,4 @@ programmes = ["composition-and-summaries"]
 question = "Which coherent snapshot and coverage invariants make concurrent out-of-order publication a refinement of an abstract deferred-copy walk, and which minimal torn-publication witnesses invalidate fieldwise publication?"
 checkpoint = "research/deferred-copy-publication"
 base = "04fe7cbd4e9488b65ed93ff375110522138d7802"
-released = false
+released = true
