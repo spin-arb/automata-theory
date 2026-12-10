@@ -10,4 +10,4 @@ programmes = ["composition-and-summaries"]
 question = "What compulsory edge-line touches follow from rooted neighbour-copy dependencies, and is an interval-stabbing bound exact for the static rank-copy relaxation?"
 checkpoint = "research/deferred-copy-touch-cover"
 base = "04fe7cbd4e9488b65ed93ff375110522138d7802"
-released = false
+released = true
