@@ -1,0 +1,4 @@
+Original induced-graph counterexample: (2046, 14, 16) pure={-1,0,1}; induced cycles={0}
+Closure-only repair counterexample: (2046, 21, 25) pure={-1,0,1}; closed cycles={-2,-1,0,1,2}
+RLE1: all state pairs comparable for q=2..8
+PASS: 4092 binary periods, exact rational drift, and 7 RLE1 alphabets
