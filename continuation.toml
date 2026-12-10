@@ -1,0 +1,11 @@
+action = "merge-preflight"
+by = "codex"
+claim = "transducers-and-sequential-functions--wfst-period-acquisition-cost"
+critical = false
+declared_at = 1796894831
+dep = "pr:35@8ab68aa0ee7214b6d3531084e1127e256944d579"
+independent = false
+key = "transducers-and-sequential-functions--wfst-period-acquisition-cost--merge-preflight"
+next = "Verify live ownership and exact-head checks, squash merge PR35 with explicit message, verify merged head, release investigation and audit departure."
+priority = 1
+state = "waiting"
