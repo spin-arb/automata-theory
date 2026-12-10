@@ -1,15 +1,15 @@
 {
-  "archived": null,
+  "archived": 0,
   "attempts": 0,
-  "blocked": null,
+  "blocked": 0,
   "custodian": "fc6e8321df95173d",
   "custody_deadline": "2026-12-10T14:29:53Z",
   "mode": "swarm",
-  "reason": "started",
+  "reason": "Preference swarm: deferred-copy walk invariants and witnesses; runtime headroom six peers vs configured target eight. First-peer preflight pending. Native archives=0; verified terminal retirements=0; outstanding custody=1; finite bounded join, no refill.",
   "requested": 8,
-  "started": null,
+  "started": 1,
   "started_at": "2026-12-10T12:29:53Z",
   "state": "launching",
-  "unarchived": null,
-  "updated_at": "2026-12-10T12:29:53Z"
+  "unarchived": 1,
+  "updated_at": "2026-12-10T12:30:22Z"
 }
