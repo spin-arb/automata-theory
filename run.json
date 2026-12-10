@@ -5,11 +5,11 @@
   "custodian": "609e59f64bde39eb",
   "custody_deadline": "2026-12-10T10:22:42Z",
   "mode": "swarm",
-  "reason": "Owner bound 1; preference: independent pair-orbit multiplier theorem review in PR 26 only, if unclaimed. Six native peer slots available; one started using own clone and bounded join. Native archives=0; verified terminal retirements=0; outstanding custody=1.",
+  "reason": "One requested peer completed its theorem-only read-only review at PR 26 head 48b39bb1926756b6d3fc06733584c148206619e0; published review independently verified. Native completed state observed, no active worker processes, clean own clone with no stashes and departure: work preserved. No hold acquired. Native archives=0; verified terminal retirements=1; outstanding custody=0. No refill.",
   "requested": 1,
   "started": 1,
   "started_at": "2026-12-10T08:22:42Z",
-  "state": "active",
+  "state": "stopped",
   "unarchived": 1,
-  "updated_at": "2026-12-10T08:22:57Z"
+  "updated_at": "2026-12-10T09:00:53Z"
 }
