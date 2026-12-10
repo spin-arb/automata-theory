@@ -60,3 +60,17 @@ from the unchanged shared seed checkout; the standalone checker imports none.
 
 No production, corpus, cache or timing claims. Readiness, tuple coherence and
 root/provenance normalisation mechanisms remain outside this contribution.
+
+## Run 2 — sharp ordinary-donor capacity
+
+The same frozen question justifies testing sharpness of the ordinary-donor
+bound, not only failure under nested donors. Added a two-/three-column primitive
+BWT with uniform prefix letters and distinct final letters, over at most four
+symbols. Complete ordinary left/middle donors yield limiting gross and net
+shares one-half/two-thirds respectively. Direct bidirectional reuse exceeds
+half gross at 15 ranks and half net at 27 ranks, with both repair orders passing.
+These are distinct family minima, not replacements for Run 1's staircase-grid
+minima. Anchor-start jumps are allowed in this ordinary family and explicitly
+excluded in the nested family. `capacity_check.py` checks 116 grid members plus
+one larger case, independently sorting rotations for all 117. No original
+rule or result was overwritten; capacity-results.json records this run.

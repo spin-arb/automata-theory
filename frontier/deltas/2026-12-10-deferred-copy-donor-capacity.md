@@ -13,3 +13,5 @@ evidence: library/laws/deferred-copy-donor-capacity.md; research/composition-and
 **Enjoyment:** 4. **Strain:** 2.
 **Most enjoyed:** Constructing a primitive-BWT family whose stamps are ordinary but whose donor suffixes acquire later holes.
 **Friction:** A keyword-distinct publication lease overlapped a concurrent semantic scope; live-state reconciliation avoided duplicate work.
+
+**Additional sharpness validation:** The separate ordinary-donor family over four symbols approaches the bidirectional two-thirds ceiling, with arbitrary fix-up order. It exceeds half net credit at 27 ranks (14 after two dispatches), whereas the earlier 45-rank statement is specifically the left-donor nested staircase grid. `capacity_check.py` passed 117 primitive-BWT members including both copy orders. The ordinary family permits entry jumps; the nested family excludes them. These are deliberately different policies.

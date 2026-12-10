@@ -35,6 +35,24 @@ Reusing one ordinary rank for both adjacent destinations invalidates the half
 bound even without dependencies; abstract path `copy ← walk → copy` is the
 smallest such rank witness. It does not claim a three-rank BWT jump of length≥2.
 
+### Sharpness with ordinary donors on a four-symbol BWT
+
+The two-thirds bound is attainable asymptotically even with complete,
+ordinarily walked donors and arbitrary repair order. Use k=3 columns of length
+h≥3 and the permutation of §3, with F=0 on every row except the last, whose
+letters are 1,2,3. Walk the middle column completely. Copy the first h−1 edges
+of each outer column from the middle; walk each outer final edge. Both paired
+paths land on their own distinct final letter. The same stable-sort argument
+as §3 proves this is a primitive BWT over four symbols.
+
+Here `m=3h, V=h+2, D=2h−2, J=2`. Either repair order is valid, and gross and
+net savings approach two-thirds. At h=5 (15 ranks), D=8 exceeds half gross;
+at h=9 (27 ranks), net credit is 14 and exceeds half. These are the first such
+members of this displayed ordinary-donor family. With k=2, walk the left
+column and copy the right prefix: `V=h+1,D=h−1,J=1`, approaching one-half.
+These sharpness families allow jumps at anchor starts, unlike the staircase
+policy in §3; both distinctions are explicit.
+
 ## 2. Depth gives a sharper bound than unrestricted branching
 
 Form the undirected graph G whose vertices are retained ranks and whose edges
@@ -190,3 +208,9 @@ standalone checker. Initial unrestricted-greedy replay disagreed on k≥4 becaus
 additional anchor-start copies changed the schedule; the corrected statement
 explicitly fixes that policy distinction rather than treating the counts as
 policy independent.
+
+An additional independent `capacity_check.py` checks 116 ordinary-donor family
+members (k=2,3 and 3≤h≤60), plus h=120,k=3, including rotation-sort BWT validity,
+pair landings and both repair orders. The saved output is `capacity-results.json`.
+This establishes concrete primitive-BWT sharpness for §1 separately from the
+nested-hole family and preserves the original grid verdicts.
