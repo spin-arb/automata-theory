@@ -9,3 +9,6 @@ key = "composition-and-summaries--deferred-copy-root-normal-form--merge-pr"
 next = "Recheck all checks at exact head, verify hold, merge PR 37 with expected head and explicit squash message, verify merge, release hold."
 priority = 2
 state = "waiting"
+waiter_holder = "codex"
+waiter_session = "f608c8a299a6"
+waiter_until = 1796907299
