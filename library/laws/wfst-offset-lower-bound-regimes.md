@@ -87,7 +87,7 @@ space is
 
     log₂ binom(L,M−1) + O(L log log L/log L)
 
-bits (the padding changes the logarithm by only O(log L)). This construction
+bits (padding changes the logarithm by at most O(log² L), absorbed in this redundancy). This construction
 uses word operations rather than comparisons alone.
 
 Choose M=floor(L/log₂ log₂ L) as L tends to infinity. Both M and L/M grow;
