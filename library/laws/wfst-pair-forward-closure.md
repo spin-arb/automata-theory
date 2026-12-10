@@ -46,7 +46,7 @@ Both letters have weight 1 at $y$ and weight 0 at every other state.
 All states are reachable. The only incomparable ordered pairs are $(x,y)$
 and $(y,x)$. The comparable pair $(s,t)$ leaves $P$ on $a$, reaching $(x,y)$;
 under $a^\omega$ it therefore has slope $+1$. Track swap gives $-1$ and a
- diagonal pair gives 0. Every run eventually absorbs, so these are all slopes.
+diagonal pair gives 0. Every run eventually absorbs, so these are all slopes.
 The only directed cycles of $G[P]$ are diagonal loops, all with mean 0.
 Consequently $I(P)=\{0\}$ but
 $\Lambda_{\mathrm{per}}(P)=\{-1,0,1\}$.
@@ -68,8 +68,9 @@ letter. Every $a$ edge has weight 0.
 | y | z | y | 2 |
 | z | z | z | 1 |
 
-Again $P$ consists of every pair except $(x,y),(y,x)$, and $(s,t)$ reaches
-$(x,y)$ on $a$. Thus $R=Q^2$. The $b$ loop at $(x,y)$ has mean 2; its reverse
+$P$ excludes exactly $(x,y),(y,x),(t,x),(x,t)$, so $|P|=21$. The pair
+$(s,t)$ reaches $(x,y)$ on $a$, while $(s,x)$ reaches $(t,x)$ on $b$;
+their reverses reach the reversed missing pairs. Thus $R=Q^2$. The $b$ loop at $(x,y)$ has mean 2; its reverse
 has mean $-2$.
 
 Nevertheless the exact purely periodic spectrum is only $\{-1,0,1\}$.
@@ -85,7 +86,7 @@ To see completeness without a length bound, split period words into two cases:
    Comparable pairs $(x,z)$ and $(z,x)$ realise $+1$ and $-1$.
 
 All state transitions either remain at a state or move down the acyclic
-order $s\to t\to\{x,y\}\to z$ (with the additional edge $s\to x$).
+levels $\{s\},\{t\},\{x,y\},\{z\}$, in that order.
 Thus every pair SCC containing a cycle is a singleton with a loop, and
 $I(R)=\{-2,-1,0,1,2\}$. In particular this is not the interval $[-2,2]$:
 no connectivity between the different loop SCCs is being assumed.
