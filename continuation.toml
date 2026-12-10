@@ -9,6 +9,3 @@ key = "transducers-and-sequential-functions--wfst-period-acquisition-cost--merge
 next = "Verify live ownership and exact-head checks, squash merge PR35 with explicit message, verify merged head, release investigation and audit departure."
 priority = 1
 state = "waiting"
-waiter_holder = "codex"
-waiter_session = "fc511a919442"
-waiter_until = 1796895738
