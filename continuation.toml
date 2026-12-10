@@ -1,0 +1,11 @@
+action = "merge-pr"
+by = "codex"
+claim = "composition-and-summaries--deferred-copy-root-normal-form"
+critical = false
+declared_at = 1796906397
+dep = "pr:37@2a13fe37c39659e5dcae096268fa0fa0bef1fe6c"
+independent = false
+key = "composition-and-summaries--deferred-copy-root-normal-form--merge-pr"
+next = "Recheck all checks at exact head, verify hold, merge PR 37 with expected head and explicit squash message, verify merge, release hold."
+priority = 2
+state = "waiting"
