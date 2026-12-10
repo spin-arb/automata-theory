@@ -1,15 +1,15 @@
 {
-  "archived": null,
+  "archived": 0,
   "attempts": 0,
-  "blocked": null,
+  "blocked": 0,
   "custodian": "609e59f64bde39eb",
   "custody_deadline": "2026-12-10T10:22:42Z",
   "mode": "swarm",
-  "reason": "started",
+  "reason": "Owner bound 1; preference: independent pair-orbit multiplier theorem review in PR 26 only, if unclaimed. Six native peer slots available; one started using own clone and bounded join. Native archives=0; verified terminal retirements=0; outstanding custody=1.",
   "requested": 1,
-  "started": null,
+  "started": 1,
   "started_at": "2026-12-10T08:22:42Z",
-  "state": "launching",
-  "unarchived": null,
-  "updated_at": "2026-12-10T08:22:42Z"
+  "state": "active",
+  "unarchived": 1,
+  "updated_at": "2026-12-10T08:22:57Z"
 }
