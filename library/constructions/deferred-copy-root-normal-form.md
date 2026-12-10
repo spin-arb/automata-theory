@@ -113,7 +113,11 @@ The graph must have an explicit ownership partition. Suppose metadata for
 p(2)=1 arrives first while p(1)=0 arrives later and B={0}. The absent definition
 of 1 is **unknown**, not evidence that 1 is ordinary. A normaliser must return
 unresolved for 2 until it reaches an explicitly certified base or receives the
-missing definition. Metadata arrival may be arbitrary when definitions are
+missing definition. Once a path reaches a certified base, an extension adding
+only missing definitions cannot change that root: every edge on the existing
+path and the terminal base declaration is immutable. Likewise an already
+observed cycle cannot disappear. These are monotonicity invariants under
+out-of-order publication, not assumptions about arrival order. Metadata arrival may be arbitrary when definitions are
 immutable, unique and complete before final normalisation. It does not confer
 arbitrary raw-copy execution order. In a concurrent implementation coherent
 publication of definitions and visibility/lifetime of base bytes remain
@@ -126,7 +130,10 @@ The saved `report.json` enumerates every map on 0 through 6 positions, each
 position independently either a base or pointing to any position. It counts
 binary solutions by every base labelling directly, then compares with the
 functional-graph count. It checks every root-write permutation through size 4
-and forward/reverse writes through size 6, for every base labelling. Targeted
+and forward/reverse writes through size 6, for every base labelling. Through
+size 4 it also tests every order of hole-definition arrival: early resolved
+roots agree with the final root, cycles remain unrooted, and the complete
+map has no unresolved positions. Targeted
 witnesses exercise raw reverse-chain failure, overlapping snapshot failure,
 cycles, and unresolved metadata. The general claim rests on the proof above,
 not on enumeration. There is no suffix-array acquisition, retained-walk

@@ -74,3 +74,11 @@ base. The graph and ownership map must be complete or explicitly marked partial.
 No performance claim and no second-reader status are asserted. Scope completed
 within the frozen budget; interval representation costs remain the distinct
 concurrent provenance-normal-form contribution.
+
+## Publication invariant follow-through
+
+Added an actual partial resolver and checked all 8,439 definition-arrival
+orders through four positions. A missing edge returns unresolved. Every
+early-resolved root agrees with its final root; a detected cycle remains
+unrooted. The proof records the monotonicity argument for immutable extensions.
+This independently tests the publication claim beyond its targeted witness.

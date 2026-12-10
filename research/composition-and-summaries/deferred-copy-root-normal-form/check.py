@@ -22,8 +22,22 @@ def roots_and_cycles(source):
     return rho, len(cycles)
 
 
+def partial_resolve(source, bases, start):
+    """Bases are explicit; absence from the partial source map means unknown."""
+    seen = set()
+    x = start
+    while x not in bases:
+        if x in seen:
+            return ("cycle", None)
+        if x not in source:
+            return ("unresolved", None)
+        seen.add(x)
+        x = source[x]
+    return ("root", x)
+
+
 def check_all(n):
-    maps = rooted = assignments_checked = 0
+    maps = rooted = assignments_checked = publication_orders = 0
     for source in itertools.product(range(-1, n), repeat=n):
         maps += 1
         bases = [x for x, p in enumerate(source) if p == -1]
@@ -36,6 +50,26 @@ def check_all(n):
                 counts[tuple(values[x] for x in bases)] += 1
         assert set(counts.values()) == {2 ** cycles}, (source, counts, cycles)
         assert (cycles == 0) == all(rho[x] is not None for x in holes)
+        if n <= 4:
+            for arrival in itertools.permutations(holes):
+                publication_orders += 1
+                partial = {}
+                prior_roots = {}
+                for x in arrival:
+                    partial[x] = source[x]
+                    for y in range(n):
+                        status, root = partial_resolve(partial, set(bases), y)
+                        if status == "root":
+                            assert root == rho[y]
+                            if y in prior_roots:
+                                assert root == prior_roots[y]
+                            prior_roots[y] = root
+                        elif status == "cycle":
+                            assert rho[y] is None
+                for y in range(n):
+                    status, root = partial_resolve(partial, set(bases), y)
+                    assert status != "unresolved"
+                    assert (status == "root") == (rho[y] is not None)
         if cycles == 0:
             rooted += 1
             # Immutable-root execution, checked for every binary root labelling.
@@ -48,7 +82,7 @@ def check_all(n):
                         out[x] = out[rho[x]]
                     assert all(out[x] == out[source[x]] for x in holes)
                     assert all(out[x] == known[x] for x in bases)
-    return dict(n=n, maps=maps, rooted_maps=rooted, binary_assignments=assignments_checked)
+    return dict(n=n, maps=maps, rooted_maps=rooted, binary_assignments=assignments_checked, publication_orders=publication_orders)
 
 
 def witnesses():
@@ -67,10 +101,10 @@ def witnesses():
     # Unknown metadata is not evidence of an ordinary base.
     partial_source = {2: 1}
     known_bases = {0: 7}
-    assert partial_source[2] not in known_bases
+    assert partial_resolve(partial_source, set(known_bases), 2) == ("unresolved", None)
     # The final definition 1 -> 0 makes the system rooted; arrival order changes none.
     completed_source = {**partial_source, 1: 0}
-    assert completed_source == {1: 0, 2: 1}
+    assert partial_resolve(completed_source, set(known_bases), 2) == ("root", 0)
     # Minimal self-loop and minimal cycle with distinct endpoints are underdetermined.
     assert roots_and_cycles((0,))[1] == 1
     assert roots_and_cycles((1, 0))[1] == 1
