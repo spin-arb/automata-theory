@@ -59,3 +59,10 @@ All three readers reported the invalid delta outcome `review`. Commit
 and appends the schema correction; its local frontier check gives 0 errors,
 0 warnings. No theorem or checker content changes in that correction.
 These receipts check this new correction, not the rest of PR #26.
+
+Readers 2 and 3 subsequently rechecked exact head
+`085b9d60d2a87f952215e62e56df4cfaabc926c7`: both report frontier check 0 errors,
+0 warnings, unchanged law/checker content, and no remaining scoped objection.
+Reader 2's independent direct lap-orbit test also passed 42,966 pair-period
+cases. The promotion of this correction's standing and these receipts make
+no further change to the mathematical claims or verifier.

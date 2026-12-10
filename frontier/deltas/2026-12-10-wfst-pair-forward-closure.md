@@ -15,3 +15,5 @@ evidence: library/laws/wfst-pair-forward-closure.md; library/realisations/wfst_p
 **Most enjoyed:** Distinguishing reachability of a cycle from admissibility of its pure periodic input. **Friction:** Admission lineage blocks editing the original PR; a separate bounded correction preserves evidence without weakening the gate.
 
 **Schema correction:** Initial delta used invalid outcome `review`; changed to schema-valid `partial` before integration. The earlier zero-error check preceded creation of that delta; final validation must include it.
+
+**Focused scrutiny completed:** Three independent readers checked the law and executable at 8782b4f57cd36fbdb152b22cb2e059f05413bb4d; two rechecked the schema-only correction at 085b9d60d2a87f952215e62e56df4cfaabc926c7. Their receipts, the corrected draft seed set, and independent lap-orbit cross-check are preserved in the investigation log. No scoped mathematical objection remains. PR #34 carries this standalone correction; exact-head merge checks remain the integration gate. The original PR #26 remains outside this integration.
