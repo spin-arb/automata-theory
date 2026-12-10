@@ -5,11 +5,11 @@
   "custodian": "991004409c49282d",
   "custody_deadline": "2026-12-10T11:19:11Z",
   "mode": "swarm",
-  "reason": "Readers 2,3,5 completed; independent depart audits exit0, clean sole worktrees/no stashes, no peer processes, no holds acquired, review receipts preserved at06c919b in PR34. Three producing peers remain active. Native archives=0; verified terminal retirements=3; outstanding custody=3.",
+  "reason": "Peers2,3,5 completed with preserved PR34 review receipts. Peer6 handed off PR35 at8ab68aa with exact-pin continuation while CI queued; independent depart exit0, released lease verified on origin, no peer processes. Peers1,4 active. Native archives=0; verified terminal retirements=4; outstanding custody=2.",
   "requested": 8,
   "started": 6,
   "started_at": "2026-12-10T09:19:11Z",
   "state": "active",
   "unarchived": 6,
-  "updated_at": "2026-12-10T09:27:01Z"
+  "updated_at": "2026-12-10T09:30:17Z"
 }
