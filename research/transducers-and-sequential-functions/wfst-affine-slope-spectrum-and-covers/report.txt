@@ -1,0 +1,31 @@
+[PASS] Suite 1 (h_max(n), Landau H_max(n), single-state factoring): {'n_checked': 60, 'h_max_6_10_14_30_40': (6, 21, 45, 221, 399), 'H_max_6_10_14_30_40': (6, 30, 84, 4620, 27720)}
+[PASS] Suite 2 (RLE1 exact pair-orbit collapse):
+       q=2_byte: {'states': 9, 'words': 2046, 'unary_pairs': [(1, 1), (1, 5)], 'non_unary_pairs': [(1, 1), (1, 2), (2, 1)]}
+       q=2_len: {'states': 8, 'words': 2046, 'unary_pairs': [(1, 1), (1, 5)], 'non_unary_pairs': [(1, 1), (1, 2), (2, 1)]}
+       q=3_byte: {'states': 13, 'words': 3279, 'unary_pairs': [(1, 1), (1, 5)], 'non_unary_pairs': [(1, 1), (2, 1)]}
+       q=3_len: {'states': 11, 'words': 3279, 'unary_pairs': [(1, 1), (1, 5)], 'non_unary_pairs': [(1, 1), (2, 1)]}
+[PASS] Suite 3 (Karp cycle mean, RLE1 SCCs, rational realisability, bridge & gap):
+       RLE1 SCCs: {2: {'nontrivial_sccs': 6, 'giant_size': 18, 'lambda_max': '1/8', 'unique_critical_cycle_len': 8}, 3: {'nontrivial_sccs': 8, 'giant_size': 26, 'lambda_max': '1/4', 'unique_critical_cycle_len': 8}, 4: {'nontrivial_sccs': 10, 'giant_size': 34, 'lambda_max': '3/8', 'unique_critical_cycle_len': 8}, 5: {'nontrivial_sccs': 12, 'giant_size': 42, 'lambda_max': '1/2', 'unique_critical_cycle_len': 8}}
+       rationals=75, bwt_chains=4, bridge_targets=15, gap_spectrum=['-2', '0', '2']
+[PASS] Suite 4 (O(mP) greedy & DP covers, greedy failure, shared-dict separation):
+       random_trials=500, greedy_failure={'arr': [0, 0, 1, 1], 'greedy_segs': [(0, 3, 3), (3, 4, 1)], 'greedy_cost': 6, 'dp_segs': [(0, 2, 1), (2, 4, 1)], 'dp_cost': 4}
+       rle1_greedy_failure={'word': '2^6 5^6', 'deltas': [1, 0, 0, 0, -1, 1, 0, 0, 0, 0, 0, 0], 'greedy_segs': [(0, 10, 10), (10, 12, 1)], 'greedy_cost': 13, 'dp_segs': [(0, 6, 5), (6, 12, 1)], 'dp_cost': 8}
+       shared_dict={'m_blocks': 20, 'dp_segments': 41, 'per_seg_table_words': 341, 'distinct_patterns': 6, 'shared_dict_table_words': 51}
+[PASS] Suite 5 (Infinite strict period-cap hierarchy inside RLE1):
+       t=1 (ell= 8), k= 3: r=11, H= 13, S*<=ell=1, S*<=P={5: 4}
+       t=1 (ell= 8), k= 6: r=11, H= 25, S*<=ell=1, S*<=P={5: 8}
+       t=1 (ell= 8), k=12: r=11, H= 49, S*<=ell=1, S*<=P={5: 16}
+       t=2 (ell=16), k= 3: r=14, H= 25, S*<=ell=1, S*<=P={5: 8, 8: 6}
+       t=2 (ell=16), k= 6: r=14, H= 49, S*<=ell=1, S*<=P={5: 16, 8: 12}
+       t=2 (ell=16), k=12: r=14, H= 97, S*<=ell=1, S*<=P={5: 32, 8: 24}
+       t=3 (ell=24), k= 3: r=17, H= 37, S*<=ell=1, S*<=P={5: 12, 8: 9, 16: 5}
+       t=3 (ell=24), k= 6: r=17, H= 73, S*<=ell=1, S*<=P={5: 24, 8: 18, 16: 9}
+       t=3 (ell=24), k=12: r=17, H=145, S*<=ell=1, S*<=P={5: 48, 8: 36, 16: 18}
+       t=4 (ell=32), k= 3: r=20, H= 49, S*<=ell=1, S*<=P={5: 16, 8: 12, 16: 6, 24: 4}
+       t=4 (ell=32), k= 6: r=20, H= 97, S*<=ell=1, S*<=P={5: 32, 8: 24, 16: 12, 24: 8}
+       t=4 (ell=32), k=12: r=20, H=193, S*<=ell=1, S*<=P={5: 64, 8: 48, 16: 24, 24: 16}
+[PASS] Suite 6 (Exhaustive RLE1 optimal covers vs r-1+2H + Model A queries):
+       binary_{0,5}: {'texts': 2046, 'queries_verified': 18434, 'sum_r_minus_1_plus_2H': 11661, 'sum_S_le_1': 10399, 'sum_S_le_5': 9869, 'sum_S_le_8': 9869, 'strict_s5_beats_bound': 848, 'strict_s8_beats_s5': 0}
+       ternary_{0,2,5}: {'texts': 3279, 'queries_verified': 21324, 'sum_r_minus_1_plus_2H': 15707, 'sum_S_le_1': 15138, 'sum_S_le_5': 15059, 'sum_S_le_8': 15059, 'strict_s5_beats_bound': 324, 'strict_s8_beats_s5': 0}
+       seeded_200_run_heavy: {'texts': 200, 'queries_verified': 12016, 'sum_r_minus_1_plus_2H': 7567, 'sum_S_le_5': 2861, 'sum_S_le_8': 2766}
+ALL 6 SUITES PASSED in 2.44s
