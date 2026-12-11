@@ -1,0 +1,3 @@
+entropy: 8128 parameter pairs; both near-diagonal families verified
+rank: 8290 vectors and 322771 exact prefix/location queries
+ALL CHECKS PASSED

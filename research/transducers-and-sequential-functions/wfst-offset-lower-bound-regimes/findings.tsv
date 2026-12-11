@@ -1,0 +1,4 @@
+kind	statement	evidence	assumptions
+counterexample	PR27 native entropy simplification fails at K=M+1: log binom(K-1,M-1)=log M while M log(5K/M)=Theta(M).	library/laws/wfst-offset-lower-bound-regimes.md section 1	K>=M>=2 and L=5K; exact fixed-width distinguishing code
+operation	With d=min(M-1,K-M)>0, native endpoint entropy is Theta(d log((K-1)/d)); it is zero for d=0.	library/laws/wfst-offset-lower-bound-regimes.md section 1	The source family has one distinct profile per composition
+counterexample	Arbitrary boundary sets with M=floor(L/log log L) admit constant-time rank/location in O(M log(L/M))=o(L) bits, including lookup tables.	library/laws/wfst-offset-lower-bound-regimes.md section 3	Word-RAM with Theta(log L)-bit words, arithmetic, shifts and table lookup; given chain coordinate
